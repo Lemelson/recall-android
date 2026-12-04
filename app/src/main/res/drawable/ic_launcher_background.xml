@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep aurora base gradient -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#1D4ED8"
+                    android:offset="0.0" />
+                <item
+                    android:color="#2E75F5"
+                    android:offset="0.48" />
+                <item
+                    android:color="#5B3CF6"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft top-left Liquid Glass aurora glow -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="26"
+                android:centerY="24"
+                android:gradientRadius="68"
+                android:type="radial">
+                <item
+                    android:color="#5960C5FF"
+                    android:offset="0.0" />
+                <item
+                    android:color="#0060C5FF"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle bottom-right teal caustic glow -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="84"
+                android:centerY="88"
+                android:gradientRadius="52"
+                android:type="radial">
+                <item
+                    android:color="#4022D3EE"
+                    android:offset="0.0" />
+                <item
+                    android:color="#0022D3EE"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

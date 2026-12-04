@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Recall</string>
+    <string name="widget_name">Recall Study</string>
+    <string name="widget_description">See today\'s due cards and study streak at a glance.</string>
+</resources>
