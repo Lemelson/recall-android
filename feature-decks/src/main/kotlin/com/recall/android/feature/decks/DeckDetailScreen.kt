@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -71,6 +74,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.recall.android.designsystem.adaptive.centeredGutter
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.components.CardStatePill
 import com.recall.android.designsystem.components.DeckProgressBar
 import com.recall.android.designsystem.components.EmptyStateGlassCard
@@ -362,13 +367,20 @@ fun DeckDetailScreen(
                 },
             )
 
+            // Clears the floating "Add cards" pill on every navigation mode (gesture or 3-button)
+            // and keeps the deck a centred reading column on the unfolded inner screen.
+            val windowSize = rememberRecallWindowSize()
+            val navigationBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+            val sideGutter = windowSize.screenPadding +
+                centeredGutter(windowSize.width - windowSize.screenPadding * 2, 720.dp)
+
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    start = RecallSpacing.m,
-                    end = RecallSpacing.m,
+                    start = sideGutter,
+                    end = sideGutter,
                     top = RecallSpacing.m,
-                    bottom = 104.dp,
+                    bottom = navigationBarInset + 82.dp,
                 ),
                 verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
             ) {

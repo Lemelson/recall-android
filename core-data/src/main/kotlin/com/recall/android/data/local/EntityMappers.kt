@@ -1,5 +1,6 @@
 package com.recall.android.data.local
 
+import com.recall.android.domain.model.AIProvider
 import com.recall.android.domain.model.AIUsageSummary
 import com.recall.android.domain.model.Card
 import com.recall.android.domain.model.CardContent
@@ -18,6 +19,7 @@ import com.recall.android.domain.model.ReviewStateSnapshot
 import com.recall.android.domain.model.SharedDeckPayload
 import com.recall.android.domain.model.StudySession
 import com.recall.android.domain.model.ThemeMode
+import com.recall.android.domain.model.TranscriptionProvider
 import com.recall.android.domain.model.UserProfile
 import com.recall.android.domain.model.UserSettings
 import com.recall.android.domain.scheduling.SchedulerConfig
@@ -254,6 +256,11 @@ object EntityMappers {
         hapticsEnabled = hapticsEnabled,
         ttsAutoPlay = ttsAutoPlay,
         allowPublishing = allowPublishing,
+        aiProvider = AIProvider.fromRaw(aiProviderRaw),
+        anthropicModel = anthropicModel,
+        transcriptionProvider = TranscriptionProvider.fromRaw(transcriptionProviderRaw),
+        deepgramModel = deepgramModel,
+        deepgramLanguageHints = deepgramLanguageHints,
     )
 
     fun UserSettings.toEntity(): UserSettingsEntity = UserSettingsEntity(
@@ -272,6 +279,11 @@ object EntityMappers {
         hapticsEnabled = hapticsEnabled,
         ttsAutoPlay = ttsAutoPlay,
         allowPublishing = allowPublishing,
+        aiProviderRaw = aiProvider.rawValue,
+        anthropicModel = anthropicModel,
+        transcriptionProviderRaw = transcriptionProvider.rawValue,
+        deepgramModel = deepgramModel,
+        deepgramLanguageHints = deepgramLanguageHints,
     )
 
     fun UserProfileEntity.toDomain(): UserProfile = UserProfile(

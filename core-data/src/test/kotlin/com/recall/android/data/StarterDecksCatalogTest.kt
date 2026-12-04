@@ -47,7 +47,7 @@ class StarterDecksCatalogTest {
     fun serbianTravelDecksLoadAndPassStrictValidation() {
         assertNull("All bundled Serbian resources should load cleanly", StarterDecksCatalog.availabilityNotice)
         val serbian = StarterDecksCatalog.serbianDecks
-        assertEquals(3, serbian.size)
+        assertTrue("Expected at least 3 Serbian decks, got ${serbian.size}", serbian.size >= 3)
 
         val countsById = serbian.associate { it.id to it.cardCount }
         assertEquals(90, countsById["serbian-01-survival"])

@@ -15,6 +15,7 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -24,12 +25,14 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -64,6 +67,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
@@ -75,7 +79,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.components.EmptyStateGlassCard
 import com.recall.android.designsystem.components.RecallGlassIconButton
 import com.recall.android.designsystem.components.RecallPrimaryButton
@@ -326,12 +334,19 @@ private fun StudyActiveSessionContent(
     val swipeThresholdPx = with(density) { 110.dp.toPx() }
     var crossedThresholdDirection by remember(uiState.currentIndex) { mutableStateOf(0) }
 
+    // Adaptive metrics: tight gutters on the folded cover screen, a centred reading column
+    // (card ≤ 560dp) with balanced margins on the unfolded inner screen.
+    val windowSize = rememberRecallWindowSize()
+    val gutter = windowSize.screenPadding
+    val cardMaxWidth = windowSize.readingMaxWidth
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
             .navigationBarsPadding()
             .imePadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         // Thin animated session progress bar
         StudyProgressBar(progress = uiState.progressFraction)
@@ -343,16 +358,24 @@ private fun StudyActiveSessionContent(
             onUndo = controller::undo,
             onToggleTypedMode = controller::toggleTypedMode,
             onOpenCardActions = onOpenCardActions,
+            compact = windowSize.isCompactCover,
+            modifier = Modifier
+                .widthIn(max = 720.dp)
+                .padding(horizontal = gutter, vertical = RecallSpacing.xs),
         )
 
         // Center 3D-flippable, swipe-to-rate Liquid Glass Flashcard
-        Box(
+        BoxWithConstraints(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .padding(horizontal = RecallSpacing.m, vertical = RecallSpacing.xs),
+                .padding(horizontal = gutter, vertical = RecallSpacing.xs),
             contentAlignment = Alignment.Center,
         ) {
+            // The card claims most of the free height so short prompts sit in generous,
+            // centred whitespace instead of a small box floating mid-screen.
+            val cardMinHeight = (maxHeight * 0.72f).coerceAtLeast(240.dp).let { if (it > 540.dp) 540.dp else it }
+
             val swipeProgress = (abs(dragOffsetX.value) / swipeThresholdPx).coerceIn(0f, 1f)
             val swipeHintRating: Rating? = when {
                 dragOffsetX.value < -18f -> Rating.AGAIN
@@ -410,6 +433,7 @@ private fun StudyActiveSessionContent(
 
             Box(
                 modifier = Modifier
+                    .widthIn(max = cardMaxWidth)
                     .fillMaxWidth()
                     .graphicsLayer {
                         translationX = dragOffsetX.value
@@ -419,6 +443,7 @@ private fun StudyActiveSessionContent(
             ) {
                 FlippableStudyCard(
                     item = currentItem,
+                    minHeight = cardMinHeight,
                     isRevealed = uiState.isRevealed,
                     swipeGlowTint = swipeGlowTint,
                     typedEvaluation = uiState.typedEvaluation,
@@ -460,8 +485,9 @@ private fun StudyActiveSessionContent(
             onReveal = controller::reveal,
             onRate = controller::grade,
             modifier = Modifier
+                .widthIn(max = cardMaxWidth + gutter * 2)
                 .fillMaxWidth()
-                .padding(horizontal = RecallSpacing.m, vertical = RecallSpacing.s),
+                .padding(horizontal = gutter, vertical = RecallSpacing.s),
         )
     }
 }
@@ -480,14 +506,17 @@ private fun StudyProgressBar(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(4.dp)
+            .height(3.dp)
             .background(palette.separator),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth(animatedProgress)
                 .fillMaxHeight()
-                .background(palette.learning),
+                .background(
+                    brush = Brush.horizontalGradient(listOf(palette.accent, palette.learning)),
+                    shape = RoundedCornerShape(topEndPercent = 50, bottomEndPercent = 50),
+                ),
         )
     }
 }
@@ -499,21 +528,24 @@ private fun StudyTopBar(
     onUndo: () -> Unit,
     onToggleTypedMode: () -> Unit,
     onOpenCardActions: () -> Unit,
+    modifier: Modifier = Modifier,
+    compact: Boolean = false,
 ) {
     val palette = LocalRecallColors.current
     val breakdown = uiState.remainingBreakdown
+    // Folded cover screen: slightly smaller controls so the queue pill is never squeezed.
+    val actionSize = if (compact) 36.dp else 40.dp
 
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = RecallSpacing.m, vertical = RecallSpacing.xs),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else RecallSpacing.xs),
     ) {
         RecallGlassIconButton(
             icon = Icons.Rounded.Close,
             contentDescription = "End study session",
             onClick = onClose,
+            size = if (compact) 38.dp else 44.dp,
         )
 
         // Center remaining queue pill (position + new / learning / review)
@@ -531,9 +563,13 @@ private fun StudyTopBar(
             ) {
                 Text(
                     text = "${uiState.currentPosition}/${uiState.totalCount}",
-                    style = RecallTypography.caption.copy(fontWeight = FontWeight.Bold),
+                    style = RecallTypography.caption.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                    ),
                     color = palette.textPrimary,
                     maxLines = 1,
+                    softWrap = false,
                 )
                 Spacer(modifier = Modifier.width(RecallSpacing.xs))
                 Box(
@@ -544,13 +580,13 @@ private fun StudyTopBar(
                 Spacer(modifier = Modifier.width(RecallSpacing.xs))
                 QueueBucketCount(count = breakdown.newCount, color = palette.accent)
                 Text(
-                    text = " / ",
+                    text = " · ",
                     style = RecallTypography.caption2,
                     color = palette.textTertiary,
                 )
                 QueueBucketCount(count = breakdown.learningCount, color = palette.rating.hard)
                 Text(
-                    text = " / ",
+                    text = " · ",
                     style = RecallTypography.caption2,
                     color = palette.textTertiary,
                 )
@@ -564,7 +600,7 @@ private fun StudyTopBar(
             tint = if (uiState.canUndo) palette.textPrimary else palette.textTertiary,
             enabled = uiState.canUndo,
             onClick = onUndo,
-            size = 40.dp,
+            size = actionSize,
         )
 
         RecallGlassIconButton(
@@ -576,14 +612,14 @@ private fun StudyTopBar(
             },
             selected = uiState.isTypedModeEnabled,
             onClick = onToggleTypedMode,
-            size = 40.dp,
+            size = actionSize,
         )
 
         RecallGlassIconButton(
             icon = Icons.Rounded.MoreHoriz,
             contentDescription = "Card actions",
             onClick = onOpenCardActions,
-            size = 40.dp,
+            size = actionSize,
         )
     }
 }
@@ -604,6 +640,7 @@ private fun QueueBucketCount(
 @Composable
 private fun FlippableStudyCard(
     item: StudyQueueItem,
+    minHeight: Dp,
     isRevealed: Boolean,
     swipeGlowTint: Color?,
     typedEvaluation: TypedAnswerEvaluation?,
@@ -645,10 +682,14 @@ private fun FlippableStudyCard(
         )
     }
 
+    val cardPadding = if (rememberRecallWindowSize().isCompactCover) RecallSpacing.l else RecallSpacing.xl
+    // Inner min height (card minus its padding): header pins to the top, the footer hint to
+    // the bottom, and the content block is centred in whatever is left.
+    val faceMinHeight = (minHeight - cardPadding * 2).coerceAtLeast(0.dp)
+
     LiquidGlassCard(
         modifier = Modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = 320.dp)
             .graphicsLayer {
                 rotationY = flipRotation
                 cameraDistance = 14f * density
@@ -660,16 +701,17 @@ private fun FlippableStudyCard(
             ),
         elevated = true,
         tint = swipeGlowTint,
-        contentPadding = PaddingValues(RecallSpacing.xl),
+        contentPadding = PaddingValues(cardPadding),
     ) {
         if (!showingBack) {
             // FRONT FACE (Prompt)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = faceMinHeight)
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(RecallSpacing.l),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 CardMetaHeader(
                     deckName = item.deck.name,
@@ -677,44 +719,47 @@ private fun FlippableStudyCard(
                     faceTag = "PROMPT",
                 )
 
-                Spacer(modifier = Modifier.height(RecallSpacing.xs))
-
-                CardFaceContentView(
-                    blueprint = blueprint,
-                    values = item.card.fieldValues,
-                    face = presentation.promptFace,
-                    isPrompt = true,
-                    isCloze = presentation.isCloze,
-                    clozeActiveGroup = presentation.clozeActiveGroup,
-                    isRevealed = false,
-                )
-
-                // Show Listen + Speak on prompt face when explicit prompt speech is defined
-                // (e.g. Reverse Serbian Travel cards where Serbian is the prompt)
-                if (presentation.promptSpeech != null && promptSpeech != null) {
-                    val expectedForPrompt = listOf(promptSpeech.text)
-                    PronunciationControls(
-                        speech = promptSpeech,
-                        isTtsAvailable = controller.isSpeechLanguageAvailable(promptSpeech.languageCode),
-                        isSpeechRecognitionAvailable = speechLauncher.isAvailable,
-                        pronunciationState = pronunciationState,
-                        onListen = { controller.speakText(promptSpeech.text, promptSpeech.languageCode) },
-                        onSpeakToggle = {
-                            if (pronunciationState is PronunciationCheckState.Listening) {
-                                speechLauncher.stopListening()
-                            } else {
-                                speechLauncher.startListening(promptSpeech.languageCode, expectedForPrompt)
-                            }
-                        },
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = RecallSpacing.xl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(RecallSpacing.l),
+                ) {
+                    CardFaceContentView(
+                        blueprint = blueprint,
+                        values = item.card.fieldValues,
+                        face = presentation.promptFace,
+                        isPrompt = true,
+                        isCloze = presentation.isCloze,
+                        clozeActiveGroup = presentation.clozeActiveGroup,
+                        isRevealed = false,
                     )
-                }
 
-                Spacer(modifier = Modifier.height(RecallSpacing.xs))
+                    // Show Listen + Speak on prompt face when explicit prompt speech is defined
+                    // (e.g. Reverse Serbian Travel cards where Serbian is the prompt)
+                    if (presentation.promptSpeech != null && promptSpeech != null) {
+                        val expectedForPrompt = listOf(promptSpeech.text)
+                        PronunciationControls(
+                            speech = promptSpeech,
+                            isTtsAvailable = controller.isSpeechLanguageAvailable(promptSpeech.languageCode),
+                            isSpeechRecognitionAvailable = speechLauncher.isAvailable,
+                            pronunciationState = pronunciationState,
+                            onListen = { controller.speakText(promptSpeech.text, promptSpeech.languageCode) },
+                            onSpeakToggle = {
+                                if (pronunciationState is PronunciationCheckState.Listening) {
+                                    speechLauncher.stopListening()
+                                } else {
+                                    speechLauncher.startListening(promptSpeech.languageCode, expectedForPrompt)
+                                }
+                            },
+                        )
+                    }
+                }
 
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier.alpha(0.65f),
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Flip,
@@ -734,10 +779,11 @@ private fun FlippableStudyCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(min = faceMinHeight)
                     .graphicsLayer { rotationY = 180f }
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 CardMetaHeader(
                     deckName = item.deck.name,
@@ -745,78 +791,92 @@ private fun FlippableStudyCard(
                     faceTag = "ANSWER",
                 )
 
-                // Compact prompt reminder above answer divider
-                if (!presentation.isCloze) {
-                    Text(
-                        text = item.card.frontPreview.takeIf { item.reviewState.direction == ReviewDirection.FORWARD }
-                            ?: item.card.backPreview,
-                        style = RecallTypography.callout,
-                        color = palette.textSecondary,
-                        textAlign = TextAlign.Center,
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.fillMaxWidth(),
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = RecallSpacing.xl),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
+                ) {
+                    // Quiet prompt reminder, then one fading hairline: question above, answer below
+                    if (!presentation.isCloze) {
+                        Text(
+                            text = item.card.frontPreview.takeIf { item.reviewState.direction == ReviewDirection.FORWARD }
+                                ?: item.card.backPreview,
+                            style = RecallTypography.callout.copy(fontSize = 15.sp, lineHeight = 21.sp),
+                            color = palette.textSecondary,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        PromptAnswerHairline(
+                            modifier = Modifier.padding(top = RecallSpacing.xxs, bottom = RecallSpacing.xs),
+                        )
+                    }
+
+                    // Typed answer match/diff feedback
+                    if (typedEvaluation != null) {
+                        TypedAnswerFeedbackBadge(evaluation = typedEvaluation)
+                    }
+
+                    // Full answer content (Markdown, Cloze revealed, Serbian Travel fields)
+                    CardFaceContentView(
+                        blueprint = blueprint,
+                        values = item.card.fieldValues,
+                        face = presentation.answerFace,
+                        isPrompt = false,
+                        isCloze = presentation.isCloze,
+                        clozeActiveGroup = presentation.clozeActiveGroup,
+                        isRevealed = true,
                     )
 
-                    // Dual capsule divider matching iOS StudyView `answerLines`
-                    Column(
-                        modifier = Modifier.fillMaxWidth(0.75f),
-                        verticalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(1.5.dp)
-                                .background(palette.separator, CircleShape),
-                        )
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(1.5.dp)
-                                .background(palette.separator, CircleShape),
+                    // Loopky-inspired Listen + Speak pronunciation practice
+                    if (answerSpeech != null) {
+                        val expectedCandidates = remember(answerSpeech, presentation.acceptedAnswers) {
+                            (listOf(answerSpeech.text) + presentation.acceptedAnswers).distinct()
+                        }
+                        PronunciationControls(
+                            speech = answerSpeech,
+                            isTtsAvailable = controller.isSpeechLanguageAvailable(answerSpeech.languageCode),
+                            isSpeechRecognitionAvailable = speechLauncher.isAvailable,
+                            pronunciationState = pronunciationState,
+                            onListen = { controller.speakText(answerSpeech.text, answerSpeech.languageCode) },
+                            onSpeakToggle = {
+                                if (pronunciationState is PronunciationCheckState.Listening) {
+                                    speechLauncher.stopListening()
+                                } else {
+                                    speechLauncher.startListening(answerSpeech.languageCode, expectedCandidates)
+                                }
+                            },
                         )
                     }
                 }
 
-                // Typed answer match/diff feedback
-                if (typedEvaluation != null) {
-                    TypedAnswerFeedbackBadge(evaluation = typedEvaluation)
-                }
-
-                // Full answer content (Markdown, Cloze revealed, Serbian Travel fields)
-                CardFaceContentView(
-                    blueprint = blueprint,
-                    values = item.card.fieldValues,
-                    face = presentation.answerFace,
-                    isPrompt = false,
-                    isCloze = presentation.isCloze,
-                    clozeActiveGroup = presentation.clozeActiveGroup,
-                    isRevealed = true,
-                )
-
-                // Loopky-inspired Listen + Speak pronunciation practice
-                if (answerSpeech != null) {
-                    val expectedCandidates = remember(answerSpeech, presentation.acceptedAnswers) {
-                        (listOf(answerSpeech.text) + presentation.acceptedAnswers).distinct()
-                    }
-                    PronunciationControls(
-                        speech = answerSpeech,
-                        isTtsAvailable = controller.isSpeechLanguageAvailable(answerSpeech.languageCode),
-                        isSpeechRecognitionAvailable = speechLauncher.isAvailable,
-                        pronunciationState = pronunciationState,
-                        onListen = { controller.speakText(answerSpeech.text, answerSpeech.languageCode) },
-                        onSpeakToggle = {
-                            if (pronunciationState is PronunciationCheckState.Listening) {
-                                speechLauncher.stopListening()
-                            } else {
-                                speechLauncher.startListening(answerSpeech.languageCode, expectedCandidates)
-                            }
-                        },
-                    )
-                }
+                // Balances the header so the answer block is optically centred
+                Spacer(modifier = Modifier.height(RecallSpacing.m))
             }
         }
     }
+}
+
+/**
+ * Single hairline between the prompt reminder and the answer. It fades out at both ends, so it
+ * reads as a breath between question and answer rather than a ruled border.
+ */
+@Composable
+private fun PromptAnswerHairline(modifier: Modifier = Modifier) {
+    val palette = LocalRecallColors.current
+    val ink = palette.textTertiary.copy(alpha = if (palette.isDark) 0.55f else 0.50f)
+    Box(
+        modifier = modifier
+            .fillMaxWidth(0.46f)
+            .height(1.dp)
+            .background(
+                Brush.horizontalGradient(listOf(Color.Transparent, ink, Color.Transparent)),
+            ),
+    )
 }
 
 @Composable
@@ -833,7 +893,7 @@ private fun CardMetaHeader(
     ) {
         Text(
             text = deckName,
-            style = RecallTypography.caption2,
+            style = RecallTypography.caption.copy(fontWeight = FontWeight.Medium),
             color = palette.textTertiary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -841,11 +901,22 @@ private fun CardMetaHeader(
         )
         Spacer(modifier = Modifier.width(RecallSpacing.xs))
         val tag = if (direction == ReviewDirection.REVERSE) "$faceTag · REV" else faceTag
+        // Tinted capsule: tells the faces apart at a glance without a heavy label
         Text(
             text = tag,
-            style = RecallTypography.caption2.copy(fontWeight = FontWeight.SemiBold),
-            color = palette.accent.copy(alpha = 0.85f),
+            style = RecallTypography.caption2.copy(
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.9.sp,
+            ),
+            color = palette.accent,
             maxLines = 1,
+            softWrap = false,
+            modifier = Modifier
+                .background(
+                    color = palette.accent.copy(alpha = if (palette.isDark) 0.18f else 0.10f),
+                    shape = CircleShape,
+                )
+                .padding(horizontal = 9.dp, vertical = 4.dp),
         )
     }
 }

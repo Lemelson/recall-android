@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.components.RecallPrimaryButton
 import com.recall.android.designsystem.glass.LiquidGlassBackground
 import com.recall.android.designsystem.glass.LiquidGlassCard
@@ -130,13 +132,19 @@ fun OnboardingScreen(
 
     val isLastPage = pagerState.currentPage == pages.lastIndex
 
+    // Tighter gutters on the folded cover screen; a centred column on the unfolded inner screen.
+    val windowSize = rememberRecallWindowSize()
+    val gutter = if (windowSize.isCompactCover) RecallSpacing.m else RecallSpacing.l
+
     LiquidGlassBackground(modifier = modifier) {
         Column(
             modifier = Modifier
+                .align(Alignment.TopCenter)
+                .widthIn(max = 600.dp)
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding()
-                .padding(horizontal = RecallSpacing.l, vertical = RecallSpacing.m),
+                .padding(horizontal = gutter, vertical = RecallSpacing.m),
         ) {
             // Top brand row + Skip pill
             Row(

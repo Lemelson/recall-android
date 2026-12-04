@@ -17,6 +17,7 @@ import com.recall.android.domain.model.DeckRating
 import com.recall.android.domain.model.DeckStatistics
 import com.recall.android.domain.model.ForecastDay
 import com.recall.android.domain.model.LeaderboardEntry
+import com.recall.android.domain.model.NoteTypeBlueprint
 import com.recall.android.domain.model.NoteTypeIdentifier
 import com.recall.android.domain.model.ProfileUpdate
 import com.recall.android.domain.model.PublishedDeck
@@ -205,10 +206,21 @@ interface SharingRepository {
 }
 
 /**
- * AI card generation, voice dictation transcription, and usage quota tracking.
+ * AI card generation, AI card editing, voice dictation transcription, and usage quota tracking.
  */
 interface AICardService {
     suspend fun generateCards(request: AICardGenerationRequest): AIGenerationResult
+
+    /**
+     * Edits an existing card's fields according to a natural-language user [instruction]
+     * (typed or dictated), returning the updated [CardFieldValues] conforming to [blueprint].
+     */
+    suspend fun editCard(
+        existingFields: CardFieldValues,
+        blueprint: NoteTypeBlueprint,
+        instruction: String,
+    ): CardFieldValues = throw UnsupportedOperationException("AI card editing is not supported by this service.")
+
     suspend fun transcribeAudio(audioBytes: ByteArray, mimeType: String = "audio/mp4"): AIDictationResult
     suspend fun getQuotaStatus(): AIQuotaStatus
     suspend fun getWeeklyUsage(): AIUsageSummary
@@ -272,6 +284,8 @@ interface SecureKeyStore {
 
     companion object {
         const val KEY_OPENROUTER_API_KEY = "openrouter_api_key"
+        const val KEY_ANTHROPIC_API_KEY = "anthropic_api_key"
+        const val KEY_DEEPGRAM_API_KEY = "deepgram_api_key"
         const val KEY_AUTH_ACCESS_TOKEN = "auth_access_token"
         const val KEY_AUTH_REFRESH_TOKEN = "auth_refresh_token"
     }

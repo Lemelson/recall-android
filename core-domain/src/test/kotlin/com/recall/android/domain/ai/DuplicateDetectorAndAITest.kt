@@ -1,7 +1,12 @@
 package com.recall.android.domain.ai
 
+import com.recall.android.domain.model.AIProvider
+import com.recall.android.domain.model.CardContent
 import com.recall.android.domain.model.NoteTypeBlueprint
+import com.recall.android.domain.model.TranscriptionProvider
+import com.recall.android.domain.model.UserSettings
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -88,5 +93,99 @@ class DuplicateDetectorAndAITest {
             rejectedStress = true
         }
         assertTrue(rejectedStress)
+    }
+
+    @Test
+    fun aiPromptsSupportRichBilingualFieldsAndCardEditing() {
+        val basicPrompt = AIPrompts.systemPrompt(NoteTypeBlueprint.BASIC.fields)
+        assertTrue(basicPrompt.contains("exampleFront"))
+        assertTrue(basicPrompt.contains("exampleBack"))
+        assertTrue(basicPrompt.contains("explanation"))
+
+        val serbianPrompt = AIPrompts.systemPrompt(NoteTypeBlueprint.SERBIAN_TRAVEL.fields)
+        assertTrue(serbianPrompt.contains("exampleSR"))
+        assertTrue(serbianPrompt.contains("exampleRU"))
+
+        val richBasicJson = """
+            {"cards":[{"fields":{
+                "front":"Resilient",
+                "back":"Устойчивый",
+                "exampleFront":"Belgrade has a resilient café culture.",
+                "exampleBack":"В Белграде устойчивая культура кофеен.",
+                "explanation":"Used for people, systems, or habits recovering quickly."
+            }}]}
+        """.trimIndent()
+        val parsedBasic = AIPrompts.parseCards(richBasicJson, fields = NoteTypeBlueprint.BASIC.fields)
+        assertEquals(1, parsedBasic.size)
+        assertEquals("Belgrade has a resilient café culture.", parsedBasic[0].exampleFront)
+        assertEquals("В Белграде устойчивая культура кофеен.", parsedBasic[0].exampleBack)
+        assertTrue(parsedBasic[0].explanation.contains("recovering quickly"))
+
+        val existing = mapOf(
+            "front" to CardContent(text = "Kafa", imageReference = "img://kafa.png"),
+            "back" to CardContent.text("Кофе"),
+        )
+        val editUserPrompt = AIPrompts.buildCardEditPrompt(
+            existingFields = existing,
+            blueprint = NoteTypeBlueprint.BASIC,
+            instruction = "Add a Belgrade example sentence and explain domaća kafa",
+        )
+        assertTrue(editUserPrompt.contains("Kafa"))
+        assertTrue(editUserPrompt.contains("domaća kafa"))
+
+        val editedResponse = """
+            ```json
+            {"fields":{
+                "front":"Kafa",
+                "back":"Кофе",
+                "exampleFront":"Hoćemo li na domaću kafu?",
+                "exampleBack":"Пойдём выпьем домашнего кофе?",
+                "explanation":"Domaća kafa is traditional Serbian Turkish-style coffee."
+            }}
+            ```
+        """.trimIndent()
+        val edited = AIPrompts.parseEditedCard(
+            content = editedResponse,
+            blueprint = NoteTypeBlueprint.BASIC,
+            existingFields = existing,
+        )
+        assertEquals("img://kafa.png", edited["front"]?.imageReference)
+        assertEquals("Hoćemo li na domaću kafu?", edited["exampleFront"]?.text)
+        assertEquals("Пойдём выпьем домашнего кофе?", edited["exampleBack"]?.text)
+        assertTrue(edited["explanation"]!!.text.contains("Turkish-style"))
+    }
+
+    @Test
+    fun aiModelCatalogListsAnthropicAndOpenRouterModelsWithDefaults() {
+        assertEquals("claude-opus-5-5", AIModelCatalog.DEFAULT_ANTHROPIC_MODEL_ID)
+        assertEquals(AIProvider.ANTHROPIC, UserSettings().aiProvider)
+        assertEquals("claude-opus-5-5", UserSettings().anthropicModel)
+        assertEquals(TranscriptionProvider.DEEPGRAM, UserSettings().transcriptionProvider)
+        assertEquals("nova-3", UserSettings().deepgramModel)
+        assertEquals("ru,en,sr", UserSettings().deepgramLanguageHints)
+
+        val anthropicIds = AIModelCatalog.modelsFor(AIProvider.ANTHROPIC).map { it.id }
+        assertEquals(
+            listOf(
+                "claude-opus-5-5",
+                "claude-sonnet-5-5",
+                "claude-haiku-5-5",
+                "claude-fable-5-2",
+                "claude-opus-4-6",
+                "claude-sonnet-4-6",
+            ),
+            anthropicIds,
+        )
+        val openRouterIds = AIModelCatalog.modelsFor(AIProvider.OPENROUTER).map { it.id }
+        assertEquals(
+            listOf(
+                "deepseek/deepseek-v4-flash-0731",
+                "anthropic/claude-opus-5-5",
+                "openai/gpt-4.1-mini",
+            ),
+            openRouterIds,
+        )
+        assertNotNull(AIModelCatalog.findById("claude-opus-5-5"))
+        assertTrue(AIModelCatalog.findById("claude-opus-5-5")!!.isDefault)
     }
 }

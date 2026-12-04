@@ -18,9 +18,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -68,7 +73,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -86,6 +90,10 @@ import com.recall.android.designsystem.components.EmptyStateGlassCard
 import com.recall.android.designsystem.components.RecallPrimaryButton
 import com.recall.android.designsystem.components.RecallSheetHeader
 import com.recall.android.designsystem.components.StreakFlameBadge
+import com.recall.android.designsystem.adaptive.centeredGutter
+import com.recall.android.designsystem.adaptive.rememberRecallScreenInsets
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
+import com.recall.android.designsystem.components.RecallDeckBadge
 import com.recall.android.designsystem.glass.LiquidGlassBackground
 import com.recall.android.designsystem.glass.LiquidGlassCard
 import com.recall.android.designsystem.glass.LiquidGlassPill
@@ -257,6 +265,8 @@ fun LibraryScreen(
         }
     }
 
+    val screenInsets = rememberRecallScreenInsets()
+
     LiquidGlassBackground(modifier = modifier) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -296,8 +306,14 @@ fun LibraryScreen(
                         selectedTab = tab
                     },
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = RecallSpacing.m, vertical = RecallSpacing.s),
+                        .padding(
+                            start = screenInsets.start,
+                            end = screenInsets.end,
+                            top = RecallSpacing.s,
+                            bottom = RecallSpacing.s,
+                        )
+                        .widthIn(max = 520.dp)
+                        .fillMaxWidth(),
                 )
 
                 AnimatedContent(
@@ -353,7 +369,11 @@ fun LibraryScreen(
                 hostState = snackbarHostState,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 84.dp, start = RecallSpacing.m, end = RecallSpacing.m),
+                    .padding(
+                        bottom = screenInsets.floatingBottom,
+                        start = screenInsets.start,
+                        end = screenInsets.end,
+                    ),
             )
         }
     }
@@ -402,7 +422,7 @@ private fun LibrarySegmentedTabs(
         modifier = modifier
             .clip(CircleShape)
             .background(palette.glassSurface)
-            .border(1.dp, palette.separator, CircleShape)
+            .border(1.dp, palette.glassEdge, CircleShape)
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -453,25 +473,30 @@ private fun StarterDecksTabContent(
     onQuickAddDeck: (PublishedDeck) -> Unit,
 ) {
     val palette = LocalRecallColors.current
+    val windowSize = rememberRecallWindowSize()
+    val screenInsets = rememberRecallScreenInsets(windowSize)
+    val fullWidth: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
 
-    LazyColumn(
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(windowSize.gridColumns),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = RecallSpacing.m,
-            end = RecallSpacing.m,
+            start = screenInsets.start,
+            end = screenInsets.end,
             top = RecallSpacing.xs,
-            bottom = 104.dp,
+            bottom = screenInsets.bottom,
         ),
-        verticalArrangement = Arrangement.spacedBy(RecallSpacing.s),
+        verticalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
+        horizontalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
     ) {
         if (catalogError != null) {
-            item(key = "catalog_error") {
+            item(key = "catalog_error", span = fullWidth) {
                 CatalogNoticeBanner(text = catalogError)
             }
         }
 
         // Category filter pills
-        item(key = "category_chips") {
+        item(key = "category_chips", span = fullWidth) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -497,7 +522,7 @@ private fun StarterDecksTabContent(
             }
         }
 
-        item(key = "starter_header") {
+        item(key = "starter_header", span = fullWidth) {
             val heading = selectedCategory ?: "Starter decks"
             RecallSectionHeader(
                 title = "$heading (${decks.size})",
@@ -505,7 +530,7 @@ private fun StarterDecksTabContent(
             )
         }
 
-        items(items = decks, key = { it.id }) { deck ->
+        gridItems(items = decks, key = { it.id }) { deck ->
             StarterDeckCardRow(
                 deck = deck,
                 isInstalled = deck.id in installedIds,
@@ -576,19 +601,7 @@ private fun StarterDeckCardRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(RecallSpacing.s),
         ) {
-            Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(
-                        Brush.linearGradient(
-                            colors = listOf(accent, accent.copy(alpha = 0.72f)),
-                        ),
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(text = emoji, fontSize = 24.sp)
-            }
+            RecallDeckBadge(label = emoji, accentColor = accent, size = 48.dp, solid = true)
 
             Column(
                 modifier = Modifier.weight(1f),
@@ -609,6 +622,9 @@ private fun StarterDeckCardRow(
                         text = deck.category,
                         style = RecallTypography.caption,
                         color = accent,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
                     )
                     Text(
                         text = "·",
@@ -619,6 +635,8 @@ private fun StarterDeckCardRow(
                         text = "${deck.cardCount} cards",
                         style = RecallTypography.caption,
                         color = palette.textSecondary,
+                        maxLines = 1,
+                        softWrap = false,
                     )
                 }
                 if (!deck.summary.isNullOrBlank()) {
@@ -673,19 +691,24 @@ private fun CommunityCatalogTabContent(
     onOpenUserDeck: (String) -> Unit,
 ) {
     val palette = LocalRecallColors.current
+    val windowSize = rememberRecallWindowSize()
+    val screenInsets = rememberRecallScreenInsets(windowSize)
+    val fullWidth: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
 
-    LazyColumn(
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(windowSize.gridColumns),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = RecallSpacing.m,
-            end = RecallSpacing.m,
+            start = screenInsets.start,
+            end = screenInsets.end,
             top = RecallSpacing.xs,
-            bottom = 104.dp,
+            bottom = screenInsets.bottom,
         ),
-        verticalArrangement = Arrangement.spacedBy(RecallSpacing.s),
+        verticalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
+        horizontalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
     ) {
         // Search field
-        item(key = "community_search") {
+        item(key = "community_search", span = fullWidth) {
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = onSearchChange,
@@ -728,14 +751,14 @@ private fun CommunityCatalogTabContent(
         }
 
         if (catalogError != null) {
-            item(key = "community_error") {
+            item(key = "community_error", span = fullWidth) {
                 CatalogNoticeBanner(text = catalogError)
             }
         }
 
         // User's own published decks (matching iOS `publishedSection`)
         if (userPublishedDecks.isNotEmpty() && searchQuery.isBlank()) {
-            item(key = "published_header") {
+            item(key = "published_header", span = fullWidth) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     RecallSectionHeader(title = "Your published decks (${userPublishedDecks.size})")
                     Text(
@@ -750,7 +773,7 @@ private fun CommunityCatalogTabContent(
                 }
             }
 
-            items(items = userPublishedDecks, key = { "published_${it.id}" }) { localDeck ->
+            gridItems(items = userPublishedDecks, key = { "published_${it.id}" }) { localDeck ->
                 LiquidGlassCard(
                     modifier = Modifier.fillMaxWidth(),
                     tint = palette.learning.copy(alpha = if (palette.isDark) 0.14f else 0.08f),
@@ -787,7 +810,7 @@ private fun CommunityCatalogTabContent(
             }
         }
 
-        item(key = "catalog_header") {
+        item(key = "catalog_header", span = fullWidth) {
             RecallSectionHeader(
                 title = if (searchQuery.isNotBlank()) {
                     "Results (${decks.size})"
@@ -799,7 +822,7 @@ private fun CommunityCatalogTabContent(
         }
 
         if (decks.isEmpty()) {
-            item(key = "community_empty") {
+            item(key = "community_empty", span = fullWidth) {
                 EmptyStateGlassCard(
                     title = if (searchQuery.isNotBlank()) "No matching decks" else "Catalog is empty",
                     message = if (searchQuery.isNotBlank()) {
@@ -811,7 +834,7 @@ private fun CommunityCatalogTabContent(
                 )
             }
         } else {
-            items(items = decks, key = { "catalog_${it.id}" }) { deck ->
+            gridItems(items = decks, key = { "catalog_${it.id}" }) { deck ->
                 CommunityCatalogCardRow(
                     deck = deck,
                     isInstalled = deck.id in installedIds,
@@ -841,15 +864,7 @@ private fun CommunityCatalogCardRow(
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(RecallSpacing.s),
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.20f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(text = emoji, fontSize = 22.sp)
-            }
+            RecallDeckBadge(label = emoji, accentColor = accent, size = 44.dp)
 
             Column(
                 modifier = Modifier.weight(1f),
@@ -986,14 +1001,21 @@ private fun LeaderboardTabContent(
 ) {
     val palette = LocalRecallColors.current
     val freezeCyan = if (palette.isDark) Color(0xFF56CCF2) else Color(0xFF0E94C4)
+    val windowSize = rememberRecallWindowSize()
+    val screenInsets = rememberRecallScreenInsets(windowSize)
+    // A ranking is a reading column: keep it centred instead of stretching across the fold.
+    val centering = centeredGutter(
+        available = windowSize.width - screenInsets.start - screenInsets.end,
+        maxWidth = windowSize.listMaxWidth,
+    )
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            start = RecallSpacing.m,
-            end = RecallSpacing.m,
+            start = screenInsets.start + centering,
+            end = screenInsets.end + centering,
             top = RecallSpacing.xs,
-            bottom = 104.dp,
+            bottom = screenInsets.bottom,
         ),
         verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
     ) {

@@ -99,10 +99,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.recall.android.designsystem.components.RecallSheetHeader
+import com.recall.android.designsystem.adaptive.centeredGutter
+import com.recall.android.designsystem.adaptive.rememberRecallScreenInsets
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.glass.LiquidGlassBackground
 import com.recall.android.designsystem.glass.LiquidGlassCard
 import com.recall.android.designsystem.glass.LiquidGlassPill
@@ -113,8 +117,11 @@ import com.recall.android.designsystem.tokens.RecallRadii
 import com.recall.android.designsystem.tokens.RecallSpacing
 import com.recall.android.designsystem.tokens.RecallTypography
 import com.recall.android.designsystem.tokens.parseHexColor
+import com.recall.android.domain.ai.AIModelCatalog
 import com.recall.android.domain.ai.AIQuotaStatus
+import com.recall.android.domain.model.AIProvider
 import com.recall.android.domain.model.AIUsageSummary
+import com.recall.android.domain.model.TranscriptionProvider
 import com.recall.android.domain.model.UserProfile
 import com.recall.android.domain.model.UserSettings
 import com.recall.android.domain.repository.AICardService
@@ -182,12 +189,25 @@ fun SettingsScreen(
     var showingEraseConfirm by remember { mutableStateOf(false) }
     var showingEraseSuccess by remember { mutableStateOf(false) }
 
-    // AI Key & Quota state (raw key is NEVER logged)
-    var hasStoredKey by remember { mutableStateOf(false) }
-    var maskedSavedKey by remember { mutableStateOf<String?>(null) }
+    // AI Key & Quota state (raw keys are NEVER logged)
+    var hasStoredAnthropicKey by remember { mutableStateOf(false) }
+    var maskedAnthropicKey by remember { mutableStateOf<String?>(null) }
+    var hasStoredOpenRouterKey by remember { mutableStateOf(false) }
+    var maskedOpenRouterKey by remember { mutableStateOf<String?>(null) }
+    var hasStoredDeepgramKey by remember { mutableStateOf(false) }
+    var maskedDeepgramKey by remember { mutableStateOf<String?>(null) }
+
     var apiKeyDraft by remember { mutableStateOf("") }
     var showApiKeyDraft by remember { mutableStateOf(false) }
-    var customModelDraft by remember(settings.openRouterModel) { mutableStateOf(settings.openRouterModel) }
+    var deepgramKeyDraft by remember { mutableStateOf("") }
+    var showDeepgramKeyDraft by remember { mutableStateOf(false) }
+
+    val activeModelId = if (settings.aiProvider == AIProvider.ANTHROPIC) {
+        settings.anthropicModel
+    } else {
+        settings.openRouterModel
+    }
+    var customModelDraft by remember(settings.aiProvider, activeModelId) { mutableStateOf(activeModelId) }
     var quotaStatus by remember { mutableStateOf<AIQuotaStatus?>(null) }
     var weeklyUsage by remember { mutableStateOf<AIUsageSummary?>(null) }
 
@@ -195,11 +215,23 @@ fun SettingsScreen(
     var exportingCsv by remember { mutableStateOf(false) }
 
     suspend fun refreshAiState() {
-        val savedKey = runCatching {
+        val savedAnthropic = runCatching {
+            secureKeyStore.getSecret(SecureKeyStore.KEY_ANTHROPIC_API_KEY)
+        }.getOrNull()?.trim().orEmpty()
+        hasStoredAnthropicKey = savedAnthropic.isNotEmpty()
+        maskedAnthropicKey = if (savedAnthropic.isNotEmpty()) maskSecretKey(savedAnthropic) else null
+
+        val savedOpenRouter = runCatching {
             secureKeyStore.getSecret(SecureKeyStore.KEY_OPENROUTER_API_KEY)
         }.getOrNull()?.trim().orEmpty()
-        hasStoredKey = savedKey.isNotEmpty()
-        maskedSavedKey = if (savedKey.isNotEmpty()) maskSecretKey(savedKey) else null
+        hasStoredOpenRouterKey = savedOpenRouter.isNotEmpty()
+        maskedOpenRouterKey = if (savedOpenRouter.isNotEmpty()) maskSecretKey(savedOpenRouter) else null
+
+        val savedDeepgram = runCatching {
+            secureKeyStore.getSecret(SecureKeyStore.KEY_DEEPGRAM_API_KEY)
+        }.getOrNull()?.trim().orEmpty()
+        hasStoredDeepgramKey = savedDeepgram.isNotEmpty()
+        maskedDeepgramKey = if (savedDeepgram.isNotEmpty()) maskSecretKey(savedDeepgram) else null
 
         if (aiCardService != null) {
             quotaStatus = runCatching { aiCardService.getQuotaStatus() }.getOrNull()
@@ -235,6 +267,14 @@ fun SettingsScreen(
         String.format(Locale.US, "%02d:%02d", settings.reminderHour, settings.reminderMinute)
     }
 
+    val windowSize = rememberRecallWindowSize()
+    val screenInsets = rememberRecallScreenInsets(windowSize)
+    // Settings is a form: on the unfolded inner screen keep it a centred, comfortable column.
+    val centering = centeredGutter(
+        available = windowSize.width - screenInsets.start - screenInsets.end,
+        maxWidth = windowSize.listMaxWidth,
+    )
+
     LiquidGlassBackground(modifier = modifier) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -246,10 +286,10 @@ fun SettingsScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
-                        start = RecallSpacing.m,
-                        end = RecallSpacing.m,
+                        start = screenInsets.start + centering,
+                        end = screenInsets.end + centering,
                         top = RecallSpacing.m,
-                        bottom = 104.dp,
+                        bottom = screenInsets.bottom,
                     ),
                     verticalArrangement = Arrangement.spacedBy(RecallSpacing.l),
                 ) {
@@ -394,11 +434,183 @@ fun SettingsScreen(
                         }
                     }
 
-                    // 3. AI SETTINGS
+                    // 3. AI & VOICE SETTINGS (Claude API + OpenRouter + Deepgram Nova-3)
                     item(key = "section_ai") {
-                        SettingsSectionBlock(title = "AI SETTINGS") {
+                        SettingsSectionBlock(title = "AI & VOICE") {
                             LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
+                                val isAnthropic = settings.aiProvider == AIProvider.ANTHROPIC
+                                val activeKeyStoreId = if (isAnthropic) {
+                                    SecureKeyStore.KEY_ANTHROPIC_API_KEY
+                                } else {
+                                    SecureKeyStore.KEY_OPENROUTER_API_KEY
+                                }
+                                val hasStoredActiveKey = if (isAnthropic) hasStoredAnthropicKey else hasStoredOpenRouterKey
+                                val maskedActiveKey = if (isAnthropic) maskedAnthropicKey else maskedOpenRouterKey
+                                val providerLabel = if (isAnthropic) "Claude API (Anthropic)" else "OpenRouter"
+                                val keyHint = if (isAnthropic) "Paste sk-ant-… Anthropic key" else "Paste sk-or-… OpenRouter key"
+                                val keyConsoleUrl = if (isAnthropic) "https://console.anthropic.com/settings/keys" else "https://openrouter.ai/keys"
+                                val keyConsoleLabel = if (isAnthropic) "Get a key at console.anthropic.com" else "Get a key at openrouter.ai/keys"
+                                val suggestedModels = AIModelCatalog.modelsFor(settings.aiProvider)
+
                                 Column(verticalArrangement = Arrangement.spacedBy(RecallSpacing.s)) {
+                                    // Provider selector
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.AutoAwesome,
+                                            contentDescription = null,
+                                            tint = palette.accent,
+                                            modifier = Modifier.size(19.dp),
+                                        )
+                                        Text(
+                                            text = "AI Provider",
+                                            style = RecallTypography.cardTitle,
+                                            color = palette.textPrimary,
+                                        )
+                                    }
+
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+                                    ) {
+                                        AIProvider.entries.forEach { provider ->
+                                            val selected = settings.aiProvider == provider
+                                            Box(
+                                                modifier = Modifier
+                                                    .weight(1f)
+                                                    .clip(CircleShape)
+                                                    .background(
+                                                        if (selected) {
+                                                            palette.accent.copy(alpha = if (palette.isDark) 0.28f else 0.16f)
+                                                        } else {
+                                                            palette.surfaceElevated.copy(alpha = 0.65f)
+                                                        },
+                                                    )
+                                                    .border(
+                                                        width = 1.dp,
+                                                        color = if (selected) palette.accent else palette.separator,
+                                                        shape = CircleShape,
+                                                    )
+                                                    .clickable(role = Role.Button) {
+                                                        hapticsService?.selection()
+                                                        apiKeyDraft = ""
+                                                        scope.launch {
+                                                            settingsRepository.updateSettings { it.copy(aiProvider = provider) }
+                                                            refreshAiState()
+                                                        }
+                                                    }
+                                                    .padding(horizontal = RecallSpacing.s, vertical = 8.dp),
+                                                contentAlignment = Alignment.Center,
+                                            ) {
+                                                Text(
+                                                    text = if (provider == AIProvider.ANTHROPIC) "Claude API" else "OpenRouter",
+                                                    style = RecallTypography.caption.copy(
+                                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                                    ),
+                                                    color = if (selected) palette.accent else palette.textSecondary,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    // Model Selector chips
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .horizontalScroll(rememberScrollState()),
+                                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+                                    ) {
+                                        suggestedModels.forEach { option ->
+                                            val isSelected = activeModelId == option.id
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(CircleShape)
+                                                    .background(
+                                                        if (isSelected) {
+                                                            palette.accent.copy(alpha = if (palette.isDark) 0.28f else 0.16f)
+                                                        } else {
+                                                            palette.surfaceElevated.copy(alpha = 0.65f)
+                                                        },
+                                                    )
+                                                    .border(
+                                                        width = 1.dp,
+                                                        color = if (isSelected) palette.accent else palette.separator,
+                                                        shape = CircleShape,
+                                                    )
+                                                    .clickable(role = Role.Button) {
+                                                        hapticsService?.selection()
+                                                        customModelDraft = option.id
+                                                        scope.launch {
+                                                            settingsRepository.updateSettings { current ->
+                                                                if (isAnthropic) {
+                                                                    current.copy(anthropicModel = option.id)
+                                                                } else {
+                                                                    current.copy(openRouterModel = option.id)
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    .padding(horizontal = RecallSpacing.s, vertical = 6.dp),
+                                            ) {
+                                                Text(
+                                                    text = if (option.isDefault) "${option.displayName} (Default)" else option.displayName,
+                                                    style = RecallTypography.caption.copy(
+                                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                                    ),
+                                                    color = if (isSelected) palette.accent else palette.textSecondary,
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+                                    ) {
+                                        OutlinedTextField(
+                                            value = customModelDraft,
+                                            onValueChange = { customModelDraft = it },
+                                            label = { Text(if (isAnthropic) "Claude model ID" else "OpenRouter model ID") },
+                                            singleLine = true,
+                                            textStyle = RecallTypography.caption.copy(
+                                                fontFamily = FontFamily.Monospace,
+                                                color = palette.textPrimary,
+                                            ),
+                                            shape = RoundedCornerShape(RecallRadii.control),
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                        val modelChanged = customModelDraft.trim().isNotEmpty() &&
+                                            customModelDraft.trim() != activeModelId
+                                        if (modelChanged) {
+                                            TextButton(
+                                                onClick = {
+                                                    val nextModel = customModelDraft.trim()
+                                                    scope.launch {
+                                                        settingsRepository.updateSettings { current ->
+                                                            if (isAnthropic) {
+                                                                current.copy(anthropicModel = nextModel)
+                                                            } else {
+                                                                current.copy(openRouterModel = nextModel)
+                                                            }
+                                                        }
+                                                        hapticsService?.notify(HapticsService.Notify.SUCCESS)
+                                                        snackbarHostState.showSnackbar("AI model updated.")
+                                                    }
+                                                },
+                                            ) {
+                                                Text("Apply", color = palette.accent, fontWeight = FontWeight.SemiBold)
+                                            }
+                                        }
+                                    }
+
+                                    HorizontalDivider(color = palette.separator, thickness = 1.dp)
+
+                                    // Active LLM API key
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
@@ -407,17 +619,16 @@ fun SettingsScreen(
                                             imageVector = Icons.Rounded.Key,
                                             contentDescription = null,
                                             tint = palette.accent,
-                                            modifier = Modifier.size(20.dp),
+                                            modifier = Modifier.size(18.dp),
                                         )
                                         Text(
-                                            text = "OpenRouter API key",
+                                            text = "$providerLabel key",
                                             style = RecallTypography.cardTitle,
                                             color = palette.textPrimary,
                                         )
                                     }
 
-                                    // Masked display of saved key
-                                    if (hasStoredKey && maskedSavedKey != null) {
+                                    if (hasStoredActiveKey && maskedActiveKey != null) {
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
@@ -434,7 +645,7 @@ fun SettingsScreen(
                                                     color = palette.learning,
                                                 )
                                                 Text(
-                                                    text = maskedSavedKey.orEmpty(),
+                                                    text = maskedActiveKey,
                                                     style = RecallTypography.caption.copy(fontFamily = FontFamily.Monospace),
                                                     color = palette.textSecondary,
                                                 )
@@ -443,12 +654,12 @@ fun SettingsScreen(
                                                 onClick = {
                                                     scope.launch {
                                                         runCatching {
-                                                            secureKeyStore.removeSecret(SecureKeyStore.KEY_OPENROUTER_API_KEY)
+                                                            secureKeyStore.removeSecret(activeKeyStoreId)
                                                         }.onSuccess {
                                                             apiKeyDraft = ""
                                                             refreshAiState()
                                                             hapticsService?.notify(HapticsService.Notify.WARNING)
-                                                            snackbarHostState.showSnackbar("Personal OpenRouter key removed.")
+                                                            snackbarHostState.showSnackbar("$providerLabel key removed.")
                                                         }.onFailure {
                                                             snackbarHostState.showSnackbar("Couldn't remove saved key.")
                                                         }
@@ -459,14 +670,15 @@ fun SettingsScreen(
                                             }
                                         }
                                     } else {
-                                        val statusText = when {
-                                            quotaStatus?.isConfigured == true -> "Using built-in key. Add your own key for unlimited access."
-                                            else -> "AI features are off until an OpenRouter key is added."
-                                        }
+                                        val isBundledReady = quotaStatus?.isConfigured == true
                                         Text(
-                                            text = statusText,
+                                            text = if (isBundledReady) {
+                                                "Ready — using device local key. Paste your own key below to override."
+                                            } else {
+                                                "Add your $providerLabel key to enable AI card generation & editing."
+                                            },
                                             style = RecallTypography.caption,
-                                            color = palette.textSecondary,
+                                            color = if (isBundledReady) palette.learning else palette.textSecondary,
                                         )
                                     }
 
@@ -475,7 +687,7 @@ fun SettingsScreen(
                                         onValueChange = { apiKeyDraft = it },
                                         placeholder = {
                                             Text(
-                                                text = if (hasStoredKey) "Paste new sk-or-… key to replace" else "Paste sk-or-… OpenRouter key",
+                                                text = if (hasStoredActiveKey) "Paste new key to replace" else keyHint,
                                                 color = palette.textTertiary,
                                             )
                                         },
@@ -525,13 +737,13 @@ fun SettingsScreen(
                                                 if (trimmed.isNotEmpty()) {
                                                     scope.launch {
                                                         runCatching {
-                                                            secureKeyStore.putSecret(SecureKeyStore.KEY_OPENROUTER_API_KEY, trimmed)
+                                                            secureKeyStore.putSecret(activeKeyStoreId, trimmed)
                                                         }.onSuccess {
                                                             apiKeyDraft = ""
                                                             showApiKeyDraft = false
                                                             refreshAiState()
                                                             hapticsService?.notify(HapticsService.Notify.SUCCESS)
-                                                            snackbarHostState.showSnackbar("OpenRouter key saved securely in Keystore.")
+                                                            snackbarHostState.showSnackbar("$providerLabel key saved in Keystore.")
                                                         }.onFailure {
                                                             hapticsService?.notify(HapticsService.Notify.ERROR)
                                                             snackbarHostState.showSnackbar("Couldn't save key to Android Keystore.")
@@ -556,7 +768,7 @@ fun SettingsScreen(
                                         Row(
                                             modifier = Modifier
                                                 .clickable(role = Role.Button) {
-                                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://openrouter.ai/keys")).apply {
+                                                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(keyConsoleUrl)).apply {
                                                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                                     }
                                                     runCatching { context.startActivity(intent) }
@@ -566,7 +778,7 @@ fun SettingsScreen(
                                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                                         ) {
                                             Text(
-                                                text = "Get a key at openrouter.ai/keys",
+                                                text = keyConsoleLabel,
                                                 style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
                                                 color = palette.accent,
                                             )
@@ -586,13 +798,13 @@ fun SettingsScreen(
                                                     val trimmed = apiKeyDraft.trim()
                                                     scope.launch {
                                                         runCatching {
-                                                            secureKeyStore.putSecret(SecureKeyStore.KEY_OPENROUTER_API_KEY, trimmed)
+                                                            secureKeyStore.putSecret(activeKeyStoreId, trimmed)
                                                         }.onSuccess {
                                                             apiKeyDraft = ""
                                                             showApiKeyDraft = false
                                                             refreshAiState()
                                                             hapticsService?.notify(HapticsService.Notify.SUCCESS)
-                                                            snackbarHostState.showSnackbar("OpenRouter key saved securely in Keystore.")
+                                                            snackbarHostState.showSnackbar("$providerLabel key saved in Keystore.")
                                                         }.onFailure {
                                                             hapticsService?.notify(HapticsService.Notify.ERROR)
                                                             snackbarHostState.showSnackbar("Couldn't save key to Android Keystore.")
@@ -609,45 +821,38 @@ fun SettingsScreen(
                                         }
                                     }
 
-                                    Text(
-                                        text = "Stored hardware-encrypted in Android Keystore, never logged, and never included in exported decks.",
-                                        style = RecallTypography.caption2,
-                                        color = palette.textTertiary,
-                                    )
-
                                     HorizontalDivider(color = palette.separator, thickness = 1.dp)
 
-                                    // Model Selector
+                                    // Voice Dictation (Deepgram Nova-3 / Spokenly parity)
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
                                     ) {
                                         Icon(
-                                            imageVector = Icons.Rounded.AutoAwesome,
+                                            imageVector = Icons.Rounded.Mic,
                                             contentDescription = null,
                                             tint = palette.accent,
                                             modifier = Modifier.size(18.dp),
                                         )
                                         Text(
-                                            text = "AI model",
+                                            text = "Voice Dictation (Spokenly)",
                                             style = RecallTypography.cardTitle,
                                             color = palette.textPrimary,
                                         )
                                     }
 
                                     Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .horizontalScroll(rememberScrollState()),
+                                        modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
                                     ) {
-                                        SUGGESTED_OPENROUTER_MODELS.forEach { (modelId, label) ->
-                                            val isSelected = settings.openRouterModel == modelId
+                                        TranscriptionProvider.entries.forEach { txProvider ->
+                                            val selected = settings.transcriptionProvider == txProvider
                                             Box(
                                                 modifier = Modifier
+                                                    .weight(1f)
                                                     .clip(CircleShape)
                                                     .background(
-                                                        if (isSelected) {
+                                                        if (selected) {
                                                             palette.accent.copy(alpha = if (palette.isDark) 0.28f else 0.16f)
                                                         } else {
                                                             palette.surfaceElevated.copy(alpha = 0.65f)
@@ -655,63 +860,140 @@ fun SettingsScreen(
                                                     )
                                                     .border(
                                                         width = 1.dp,
-                                                        color = if (isSelected) palette.accent else palette.separator,
+                                                        color = if (selected) palette.accent else palette.separator,
                                                         shape = CircleShape,
                                                     )
                                                     .clickable(role = Role.Button) {
                                                         hapticsService?.selection()
-                                                        customModelDraft = modelId
                                                         scope.launch {
-                                                            settingsRepository.updateSettings { it.copy(openRouterModel = modelId) }
+                                                            settingsRepository.updateSettings {
+                                                                it.copy(transcriptionProvider = txProvider)
+                                                            }
                                                         }
                                                     }
-                                                    .padding(horizontal = RecallSpacing.s, vertical = 6.dp),
+                                                    .padding(horizontal = RecallSpacing.s, vertical = 7.dp),
+                                                contentAlignment = Alignment.Center,
                                             ) {
                                                 Text(
-                                                    text = label,
+                                                    text = if (txProvider == TranscriptionProvider.DEEPGRAM) {
+                                                        "Deepgram Nova-3"
+                                                    } else {
+                                                        "OpenRouter Whisper"
+                                                    },
                                                     style = RecallTypography.caption.copy(
-                                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
                                                     ),
-                                                    color = if (isSelected) palette.accent else palette.textSecondary,
+                                                    color = if (selected) palette.accent else palette.textSecondary,
+                                                    maxLines = 1,
+                                                    overflow = TextOverflow.Ellipsis,
                                                 )
                                             }
                                         }
                                     }
 
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
-                                    ) {
-                                        OutlinedTextField(
-                                            value = customModelDraft,
-                                            onValueChange = { customModelDraft = it },
-                                            label = { Text("Custom OpenRouter model ID") },
-                                            singleLine = true,
-                                            textStyle = RecallTypography.caption.copy(
-                                                fontFamily = FontFamily.Monospace,
-                                                color = palette.textPrimary,
-                                            ),
-                                            shape = RoundedCornerShape(RecallRadii.control),
-                                            modifier = Modifier.weight(1f),
-                                        )
-                                        val modelChanged = customModelDraft.trim().isNotEmpty() &&
-                                            customModelDraft.trim() != settings.openRouterModel
-                                        if (modelChanged) {
-                                            TextButton(
-                                                onClick = {
-                                                    val nextModel = customModelDraft.trim()
-                                                    scope.launch {
-                                                        settingsRepository.updateSettings { it.copy(openRouterModel = nextModel) }
-                                                        hapticsService?.notify(HapticsService.Notify.SUCCESS)
-                                                        snackbarHostState.showSnackbar("AI model updated.")
+                                    if (settings.transcriptionProvider == TranscriptionProvider.DEEPGRAM) {
+                                        if (hasStoredDeepgramKey && maskedDeepgramKey != null) {
+                                            Row(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .clip(RoundedCornerShape(RecallRadii.small))
+                                                    .background(palette.learning.copy(alpha = if (palette.isDark) 0.16f else 0.10f))
+                                                    .padding(horizontal = RecallSpacing.s, vertical = RecallSpacing.xs),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                            ) {
+                                                Column(modifier = Modifier.weight(1f)) {
+                                                    Text(
+                                                        text = "Deepgram key active (Nova-3)",
+                                                        style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
+                                                        color = palette.learning,
+                                                    )
+                                                    Text(
+                                                        text = maskedDeepgramKey.orEmpty(),
+                                                        style = RecallTypography.caption.copy(fontFamily = FontFamily.Monospace),
+                                                        color = palette.textSecondary,
+                                                    )
+                                                }
+                                                TextButton(
+                                                    onClick = {
+                                                        scope.launch {
+                                                            runCatching {
+                                                                secureKeyStore.removeSecret(SecureKeyStore.KEY_DEEPGRAM_API_KEY)
+                                                            }.onSuccess {
+                                                                deepgramKeyDraft = ""
+                                                                refreshAiState()
+                                                                snackbarHostState.showSnackbar("Deepgram key removed.")
+                                                            }
+                                                        }
+                                                    },
+                                                ) {
+                                                    Text("Clear", color = palette.error)
+                                                }
+                                            }
+                                        } else {
+                                            OutlinedTextField(
+                                                value = deepgramKeyDraft,
+                                                onValueChange = { deepgramKeyDraft = it },
+                                                placeholder = {
+                                                    Text(
+                                                        text = "Optional Deepgram API key (auto-detect RU/EN/SR)",
+                                                        color = palette.textTertiary,
+                                                    )
+                                                },
+                                                singleLine = true,
+                                                visualTransformation = if (showDeepgramKeyDraft) {
+                                                    VisualTransformation.None
+                                                } else {
+                                                    PasswordVisualTransformation()
+                                                },
+                                                textStyle = RecallTypography.caption.copy(
+                                                    fontFamily = FontFamily.Monospace,
+                                                    color = palette.textPrimary,
+                                                ),
+                                                trailingIcon = {
+                                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                                        if (deepgramKeyDraft.trim().isNotEmpty()) {
+                                                            TextButton(
+                                                                onClick = {
+                                                                    val trimmed = deepgramKeyDraft.trim()
+                                                                    scope.launch {
+                                                                        runCatching {
+                                                                            secureKeyStore.putSecret(
+                                                                                SecureKeyStore.KEY_DEEPGRAM_API_KEY,
+                                                                                trimmed,
+                                                                            )
+                                                                        }.onSuccess {
+                                                                            deepgramKeyDraft = ""
+                                                                            refreshAiState()
+                                                                            hapticsService?.notify(HapticsService.Notify.SUCCESS)
+                                                                            snackbarHostState.showSnackbar("Deepgram key saved.")
+                                                                        }
+                                                                    }
+                                                                },
+                                                            ) {
+                                                                Text("Save", color = palette.accent, fontWeight = FontWeight.SemiBold)
+                                                            }
+                                                        }
+                                                        IconButton(onClick = { showDeepgramKeyDraft = !showDeepgramKeyDraft }) {
+                                                            Icon(
+                                                                imageVector = if (showDeepgramKeyDraft) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                                                                contentDescription = null,
+                                                                tint = palette.textSecondary,
+                                                            )
+                                                        }
                                                     }
                                                 },
-                                            ) {
-                                                Text("Apply", color = palette.accent, fontWeight = FontWeight.SemiBold)
-                                            }
+                                                shape = RoundedCornerShape(RecallRadii.control),
+                                                modifier = Modifier.fillMaxWidth(),
+                                            )
                                         }
                                     }
+
+                                    Text(
+                                        text = "All API keys are hardware-encrypted in Android Keystore, never logged, and never included in exported decks.",
+                                        style = RecallTypography.caption2,
+                                        color = palette.textTertiary,
+                                    )
 
                                     // Live Weekly AI Quota Usage Bar
                                     if (quotaStatus != null || weeklyUsage != null) {
@@ -994,11 +1276,8 @@ fun SettingsScreen(
                     // 6. VERSION FOOTER
                     item(key = "version_footer") {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = RecallSpacing.s),
+                            modifier = Modifier.fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             Text(
                                 text = "Recall Android · Version $appVersion ($buildNumber)",
@@ -1039,7 +1318,11 @@ fun SettingsScreen(
                 hostState = snackbarHostState,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 84.dp, start = RecallSpacing.m, end = RecallSpacing.m),
+                    .padding(
+                        bottom = screenInsets.floatingBottom,
+                        start = screenInsets.start,
+                        end = screenInsets.end,
+                    ),
             )
         }
     }
@@ -1466,9 +1749,12 @@ private fun SettingsSectionBlock(
     ) {
         Text(
             text = title,
-            style = RecallTypography.caption2.copy(fontWeight = FontWeight.SemiBold),
-            color = palette.textTertiary,
-            modifier = Modifier.padding(horizontal = RecallSpacing.xxs),
+            style = RecallTypography.caption2.copy(
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.9.sp,
+            ),
+            color = palette.textSecondary,
+            modifier = Modifier.padding(horizontal = RecallSpacing.xs),
         )
         content()
     }
@@ -1481,6 +1767,9 @@ private fun SettingsNavRow(
     value: String? = null,
 ) {
     val palette = LocalRecallColors.current
+    // The folded cover screen cannot fit a long title and its value on one line without
+    // clipping one of them ("Theme & Dynamic…"), so the value drops beneath the title there.
+    val stackValue = value != null && rememberRecallWindowSize().isCompactCover
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1494,22 +1783,46 @@ private fun SettingsNavRow(
             tint = palette.textPrimary,
             modifier = Modifier.size(21.dp),
         )
-        Text(
-            text = title,
-            style = RecallTypography.body,
-            color = palette.textPrimary,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        if (value != null) {
+        if (stackValue) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = title,
+                    style = RecallTypography.body,
+                    color = palette.textPrimary,
+                )
+                Text(
+                    text = value.orEmpty(),
+                    style = RecallTypography.caption,
+                    color = palette.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        } else {
+            // The title is measured first and is never truncated; the value takes what is
+            // left and is the one to ellipsize.
             Text(
-                text = value,
-                style = RecallTypography.caption,
-                color = palette.textSecondary,
-                maxLines = 1,
+                text = title,
+                style = RecallTypography.body,
+                color = palette.textPrimary,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = value == null),
             )
+            if (value != null) {
+                Text(
+                    text = value,
+                    style = RecallTypography.caption,
+                    color = palette.textSecondary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
         Icon(
             imageVector = Icons.Rounded.ChevronRight,

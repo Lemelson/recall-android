@@ -33,7 +33,12 @@ class RecallApplication : Application() {
         NoteTypeRegistry.shared.registerBuiltins()
         ImporterRegistry.shared.registerBuiltins()
 
-        container = RecallDataContainer(context = this)
+        container = RecallDataContainer(
+            context = this,
+            bundledAnthropicApiKey = BuildConfig.LOCAL_ANTHROPIC_API_KEY.takeIf { it.isNotBlank() },
+            bundledDeepgramApiKey = BuildConfig.LOCAL_DEEPGRAM_API_KEY.takeIf { it.isNotBlank() },
+            bundledOpenRouterApiKey = BuildConfig.LOCAL_OPENROUTER_API_KEY.takeIf { it.isNotBlank() },
+        )
 
         applicationScope.launch {
             runCatching {

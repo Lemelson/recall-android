@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -61,6 +62,8 @@ import com.recall.android.designsystem.components.DeckProgressBar
 import com.recall.android.designsystem.components.DueCountChip
 import com.recall.android.designsystem.components.RecallGlassIconButton
 import com.recall.android.designsystem.components.RecallSecondaryButton
+import com.recall.android.designsystem.adaptive.rememberRecallScreenInsets
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.glass.LiquidGlassBackground
 import com.recall.android.designsystem.glass.LiquidGlassCard
 import com.recall.android.designsystem.glass.LiquidGlassPill
@@ -187,6 +190,163 @@ fun StatsScreen(
         }
     }
 
+    val windowSize = rememberRecallWindowSize()
+    val screenInsets = rememberRecallScreenInsets(windowSize)
+
+    // Sections are shared by the phone list and the unfolded two-column dashboard.
+    val streakSection: @Composable () -> Unit = {
+        HeroStreakCard(
+            streak = streak,
+            freezesAvailable = settings.streakFreezesAvailable,
+            allTimeReviews = allTimeReviews,
+        )
+    }
+    val todaySection: @Composable () -> Unit = {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(RecallSpacing.s),
+        ) {
+            TodayStatTile(
+                value = reviewsToday.toString(),
+                label = "Reviews today",
+                icon = Icons.Rounded.Style,
+                tint = palette.accent,
+                modifier = Modifier.weight(1f),
+            )
+            TodayStatTile(
+                value = studyMinutesTodayDisplay,
+                label = "Minutes today",
+                icon = Icons.Rounded.Schedule,
+                tint = palette.learning,
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+    val heatmapSection: @Composable () -> Unit = {
+        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
+            RecallSectionHeader(
+                title = "Activity",
+                trailing = if (streak.longest > 0) {
+                    {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.EmojiEvents,
+                                contentDescription = null,
+                                tint = palette.warning,
+                                modifier = Modifier.size(15.dp),
+                            )
+                            Text(
+                                text = "Best: ${streak.longest}d",
+                                style = RecallTypography.caption,
+                                color = palette.textSecondary,
+                            )
+                        }
+                    }
+                } else {
+                    null
+                },
+            )
+            Spacer(modifier = Modifier.height(RecallSpacing.m))
+            ActivityHeatmapChart(
+                dailyCounts = dailyCounts,
+                weeks = 16,
+                today = today,
+            )
+        }
+    }
+    val forecastSection: @Composable () -> Unit = {
+        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
+            RecallSectionHeader(title = "Upcoming reviews")
+            Spacer(modifier = Modifier.height(RecallSpacing.m))
+            if (forecastDays.isEmpty() || forecastDays.all { it.dueCount == 0 }) {
+                Text(
+                    text = "Nothing scheduled yet — study a deck and the forecast will fill in.",
+                    style = RecallTypography.body,
+                    color = palette.textSecondary,
+                )
+            } else {
+                DueForecastChart(forecastDays = forecastDays)
+            }
+        }
+    }
+    val answersSection: @Composable () -> Unit = {
+        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
+            RecallSectionHeader(
+                title = "Answers · 30 days",
+                trailing = retentionPercent?.let { pct ->
+                    {
+                        Text(
+                            text = "$pct% recalled",
+                            style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
+                            color = palette.learning,
+                        )
+                    }
+                },
+            )
+            Spacer(modifier = Modifier.height(RecallSpacing.m))
+            if (recentTotal == 0) {
+                Text(
+                    text = "No reviews in the last 30 days.",
+                    style = RecallTypography.body,
+                    color = palette.textSecondary,
+                )
+            } else {
+                RatingBreakdownSection(distribution = ratingDistribution)
+                Spacer(modifier = Modifier.height(RecallSpacing.s))
+                Text(
+                    text = "$allTimeReviews reviews all time",
+                    style = RecallTypography.caption,
+                    color = palette.textTertiary,
+                )
+            }
+        }
+    }
+    val deckBreakdownSection: @Composable () -> Unit = {
+        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
+            RecallSectionHeader(title = "Decks")
+            Spacer(modifier = Modifier.height(RecallSpacing.s))
+            deckBreakdown.forEachIndexed { index, stat ->
+                DeckBreakdownRow(
+                    stat = stat,
+                    onClick = {
+                        hapticsService?.selection()
+                        if (onOpenDeckStats != null) {
+                            onOpenDeckStats(stat.deckId)
+                        } else {
+                            inlineSelectedDeckId = stat.deckId
+                        }
+                    },
+                )
+                if (index < deckBreakdown.lastIndex) {
+                    HorizontalDivider(
+                        color = palette.separator,
+                        thickness = 1.dp,
+                        modifier = Modifier.padding(vertical = RecallSpacing.xs),
+                    )
+                }
+            }
+        }
+    }
+    val exportSection: @Composable () -> Unit = {
+        Box(modifier = Modifier
+                .widthIn(max = 420.dp)
+                .fillMaxWidth(), contentAlignment = Alignment.Center) {
+        RecallSecondaryButton(
+            text = if (exportingCsv) "Exporting CSV…" else "Export study history CSV",
+            icon = Icons.Rounded.FileDownload,
+            tint = palette.accent,
+            enabled = allTimeReviews > 0 && !exportingCsv,
+            onClick = ::exportCsv,
+            modifier = Modifier
+                .widthIn(max = 420.dp)
+                .fillMaxWidth(),
+        )
+        }
+    }
+
     LiquidGlassBackground(modifier = modifier) {
         Box(modifier = Modifier.fillMaxSize()) {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -206,12 +366,12 @@ fun StatsScreen(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
-                        start = RecallSpacing.m,
-                        end = RecallSpacing.m,
+                        start = screenInsets.start,
+                        end = screenInsets.end,
                         top = RecallSpacing.m,
-                        bottom = 104.dp,
+                        bottom = screenInsets.bottom,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
+                    verticalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
                 ) {
                     if (allTimeReviews == 0 && dailyCounts.isEmpty()) {
                         item(key = "first_run_nudge") {
@@ -219,167 +379,44 @@ fun StatsScreen(
                         }
                     }
 
-                    // Hero Streak Card with Streak Freeze display
-                    item(key = "hero_streak_card") {
-                        HeroStreakCard(
-                            streak = streak,
-                            freezesAvailable = settings.streakFreezesAvailable,
-                            allTimeReviews = allTimeReviews,
-                        )
-                    }
-
-                    // Today's quick KPI row
-                    item(key = "today_tiles") {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(RecallSpacing.s),
-                        ) {
-                            TodayStatTile(
-                                value = reviewsToday.toString(),
-                                label = "Reviews today",
-                                icon = Icons.Rounded.Style,
-                                tint = palette.accent,
-                                modifier = Modifier.weight(1f),
-                            )
-                            TodayStatTile(
-                                value = studyMinutesTodayDisplay,
-                                label = "Minutes today",
-                                icon = Icons.Rounded.Schedule,
-                                tint = palette.learning,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    }
-
-                    // 16-Week Activity Heatmap
-                    item(key = "heatmap") {
-                        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
-                            RecallSectionHeader(
-                                title = "Activity",
-                                trailing = if (streak.longest > 0) {
-                                    {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.EmojiEvents,
-                                                contentDescription = null,
-                                                tint = palette.warning,
-                                                modifier = Modifier.size(15.dp),
-                                            )
-                                            Text(
-                                                text = "Best: ${streak.longest}d",
-                                                style = RecallTypography.caption,
-                                                color = palette.textSecondary,
-                                            )
-                                        }
-                                    }
-                                } else {
-                                    null
-                                },
-                            )
-                            Spacer(modifier = Modifier.height(RecallSpacing.m))
-                            ActivityHeatmapChart(
-                                dailyCounts = dailyCounts,
-                                weeks = 16,
-                                today = today,
-                            )
-                        }
-                    }
-
-                    // 7-Day Due Forecast
-                    item(key = "forecast") {
-                        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
-                            RecallSectionHeader(title = "Upcoming reviews")
-                            Spacer(modifier = Modifier.height(RecallSpacing.m))
-                            if (forecastDays.isEmpty() || forecastDays.all { it.dueCount == 0 }) {
-                                Text(
-                                    text = "Nothing scheduled yet — study a deck and the forecast will fill in.",
-                                    style = RecallTypography.body,
-                                    color = palette.textSecondary,
-                                )
-                            } else {
-                                DueForecastChart(forecastDays = forecastDays)
-                            }
-                        }
-                    }
-
-                    // 30-Day Answer Breakdown
-                    item(key = "answers") {
-                        LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
-                            RecallSectionHeader(
-                                title = "Answers · 30 days",
-                                trailing = retentionPercent?.let { pct ->
-                                    {
-                                        Text(
-                                            text = "$pct% recalled",
-                                            style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
-                                            color = palette.learning,
-                                        )
-                                    }
-                                },
-                            )
-                            Spacer(modifier = Modifier.height(RecallSpacing.m))
-                            if (recentTotal == 0) {
-                                Text(
-                                    text = "No reviews in the last 30 days.",
-                                    style = RecallTypography.body,
-                                    color = palette.textSecondary,
-                                )
-                            } else {
-                                RatingBreakdownSection(distribution = ratingDistribution)
-                                Spacer(modifier = Modifier.height(RecallSpacing.s))
-                                Text(
-                                    text = "$allTimeReviews reviews all time",
-                                    style = RecallTypography.caption,
-                                    color = palette.textTertiary,
-                                )
-                            }
-                        }
-                    }
-
-                    // Per-Deck Breakdown
-                    if (deckBreakdown.isNotEmpty()) {
-                        item(key = "decks_breakdown") {
-                            LiquidGlassCard(modifier = Modifier.fillMaxWidth()) {
-                                RecallSectionHeader(title = "Decks")
-                                Spacer(modifier = Modifier.height(RecallSpacing.s))
-                                deckBreakdown.forEachIndexed { index, stat ->
-                                    DeckBreakdownRow(
-                                        stat = stat,
-                                        onClick = {
-                                            hapticsService?.selection()
-                                            if (onOpenDeckStats != null) {
-                                                onOpenDeckStats(stat.deckId)
-                                            } else {
-                                                inlineSelectedDeckId = stat.deckId
-                                            }
-                                        },
-                                    )
-                                    if (index < deckBreakdown.lastIndex) {
-                                        HorizontalDivider(
-                                            color = palette.separator,
-                                            thickness = 1.dp,
-                                            modifier = Modifier.padding(vertical = RecallSpacing.xs),
-                                        )
-                                    }
+                    if (windowSize.isUnfolded) {
+                        // Unfolded dashboard: momentum on the left, outlook on the right.
+                        item(key = "dashboard") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
+                                verticalAlignment = Alignment.Top,
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
+                                ) {
+                                    streakSection()
+                                    todaySection()
+                                    heatmapSection()
+                                }
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
+                                ) {
+                                    forecastSection()
+                                    answersSection()
                                 }
                             }
                         }
+                    } else {
+                        item(key = "hero_streak_card") { streakSection() }
+                        item(key = "today_tiles") { todaySection() }
+                        item(key = "heatmap") { heatmapSection() }
+                        item(key = "forecast") { forecastSection() }
+                        item(key = "answers") { answersSection() }
                     }
 
-                    // Export Study History CSV button
-                    item(key = "export_csv") {
-                        RecallSecondaryButton(
-                            text = if (exportingCsv) "Exporting CSV…" else "Export study history CSV",
-                            icon = Icons.Rounded.FileDownload,
-                            tint = palette.accent,
-                            enabled = allTimeReviews > 0 && !exportingCsv,
-                            onClick = ::exportCsv,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                    if (deckBreakdown.isNotEmpty()) {
+                        item(key = "decks_breakdown") { deckBreakdownSection() }
                     }
+
+                    item(key = "export_csv") { exportSection() }
                 }
             }
 
@@ -387,7 +424,11 @@ fun StatsScreen(
                 hostState = snackbarHostState,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
-                    .padding(bottom = 84.dp, start = RecallSpacing.m, end = RecallSpacing.m),
+                    .padding(
+                        bottom = screenInsets.floatingBottom,
+                        start = screenInsets.start,
+                        end = screenInsets.end,
+                    ),
             )
         }
     }

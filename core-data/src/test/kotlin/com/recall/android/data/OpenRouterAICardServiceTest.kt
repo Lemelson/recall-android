@@ -6,6 +6,7 @@ import com.recall.android.data.services.InMemorySecureKeyStore
 import com.recall.android.domain.ai.AICardGenerationMode
 import com.recall.android.domain.ai.AICardGenerationRequest
 import com.recall.android.domain.ai.AIException
+import com.recall.android.domain.model.CardContent
 import com.recall.android.domain.model.NoteTypeBlueprint
 import com.recall.android.domain.model.UserSettings
 import com.recall.android.domain.repository.SecureKeyStore
@@ -230,5 +231,38 @@ class OpenRouterAICardServiceTest {
         val bodyObj = json.parseToJsonElement(recorded.body.readUtf8()).jsonObject
         assertEquals(UserSettings.DEFAULT_TRANSCRIPTION_MODEL, bodyObj["model"]!!.jsonPrimitive.content)
         assertEquals("m4a", bodyObj["input_audio"]!!.jsonObject["format"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun editCard_updatesBasicCardWithExamplesAndRecordsUsage() = runTest {
+        val editedJson = """{"fields":{"front":"Serendipity","back":"Счастливая случайность","exampleFront":"Finding that bookshop in Belgrade was pure serendipity.","exampleBack":"Найти тот книжный магазин в Белграде было чистой счастливой случайностью.","explanation":"Used for pleasant, unexpected discoveries."}}"""
+        val escapedInner = json.encodeToString(String.serializer(), editedJson)
+        server.enqueue(
+            MockResponse()
+                .setResponseCode(200)
+                .setBody("""{"choices":[{"message":{"content":$escapedInner}}],"usage":{"prompt_tokens":90,"completion_tokens":70,"total_tokens":160}}"""),
+        )
+
+        val keyStore = InMemorySecureKeyStore(mapOf(SecureKeyStore.KEY_OPENROUTER_API_KEY to "sk-or-edit"))
+        val service = OpenRouterAICardService(
+            keyStore = keyStore,
+            usageTracker = InMemoryAIUsageTracker(),
+            baseUrl = server.url("/api/v1").toString(),
+            retryDelayMillis = 0L,
+        )
+
+        val updated = service.editCard(
+            existingFields = mapOf(
+                "front" to CardContent.text("Serendipity"),
+                "back" to CardContent.text("Счастливая случайность"),
+            ),
+            blueprint = NoteTypeBlueprint.BASIC,
+            instruction = "Add an example sentence and explanation",
+        )
+
+        assertEquals("Finding that bookshop in Belgrade was pure serendipity.", updated["exampleFront"]?.text)
+        assertEquals("Найти тот книжный магазин в Белграде было чистой счастливой случайностью.", updated["exampleBack"]?.text)
+        assertTrue(updated["explanation"]!!.text.contains("unexpected discoveries"))
+        assertEquals(160, service.getWeeklyUsage().tokensUsed)
     }
 }

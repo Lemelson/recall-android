@@ -1,6 +1,7 @@
 package com.recall.android.designsystem.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,10 +11,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddBox
 import androidx.compose.material.icons.rounded.LocalFireDepartment
@@ -25,7 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -34,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.recall.android.designsystem.glass.LiquidGlassCard
 import com.recall.android.designsystem.glass.LiquidGlassPill
 import com.recall.android.designsystem.tokens.LocalRecallColors
@@ -60,6 +64,72 @@ enum class CardLearningBucket(
 }
 
 /**
+ * Deck / catalog identity tile: an emoji or initial on a jewel-tinted squircle.
+ *
+ * - soft (default): translucent accent wash with a hairline accent edge — for the user's decks
+ * - [solid]: saturated accent gradient with a top specular edge — for catalog / starter tiles
+ */
+@Composable
+fun RecallDeckBadge(
+    label: String,
+    accentColor: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 46.dp,
+    solid: Boolean = false,
+) {
+    val palette = LocalRecallColors.current
+    val shape = RoundedCornerShape(size * 0.30f)
+    val fill = if (solid) {
+        Brush.linearGradient(
+            colors = listOf(
+                lerp(accentColor, Color.White, 0.16f),
+                accentColor,
+                lerp(accentColor, Color.Black, 0.14f),
+            ),
+        )
+    } else {
+        Brush.linearGradient(
+            colors = listOf(
+                accentColor.copy(alpha = if (palette.isDark) 0.34f else 0.20f),
+                accentColor.copy(alpha = if (palette.isDark) 0.16f else 0.09f),
+            ),
+        )
+    }
+    val edge = if (solid) {
+        Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.46f), Color.White.copy(alpha = 0.04f)))
+    } else {
+        Brush.verticalGradient(
+            listOf(
+                accentColor.copy(alpha = if (palette.isDark) 0.52f else 0.30f),
+                accentColor.copy(alpha = if (palette.isDark) 0.14f else 0.10f),
+            ),
+        )
+    }
+
+    Box(
+        modifier = modifier
+            .size(size)
+            .clip(shape)
+            .background(fill)
+            .border(1.dp, edge, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        // Emoji / multi-codepoint glyphs render a touch larger than a single initial
+        val isGlyph = label.length > 1
+        Text(
+            text = label,
+            style = RecallTypography.sectionTitle.copy(
+                fontSize = (size.value * if (isGlyph) 0.48f else 0.42f).sp,
+                lineHeight = (size.value * 0.62f).sp,
+                fontWeight = FontWeight.Bold,
+            ),
+            color = if (solid) Color.White else accentColor,
+            maxLines = 1,
+        )
+    }
+}
+
+/**
  * 3-segment deck mastery progress bar (`mastered` / `learning` / `notStudied`),
  * matching iOS `DeckProgressBar` 1:1.
  */
@@ -69,7 +139,7 @@ fun DeckProgressBar(
     learning: Int,
     mastered: Int,
     modifier: Modifier = Modifier,
-    height: Dp = 8.dp,
+    height: Dp = 6.dp,
 ) {
     val palette = LocalRecallColors.current
     val safeMastered = mastered.coerceAtLeast(0)
@@ -85,7 +155,7 @@ fun DeckProgressBar(
             .fillMaxWidth()
             .height(height)
             .clip(CircleShape)
-            .background(palette.surfaceElevated, CircleShape)
+            .background(palette.textTertiary.copy(alpha = if (palette.isDark) 0.22f else 0.16f), CircleShape)
             .semantics { contentDescription = a11yDescription },
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
@@ -95,7 +165,7 @@ fun DeckProgressBar(
                     modifier = Modifier
                         .weight(safeMastered.toFloat())
                         .fillMaxHeight()
-                        .background(palette.mastered),
+                        .background(palette.mastered, CircleShape),
                 )
             }
             if (safeLearning > 0) {
@@ -103,7 +173,7 @@ fun DeckProgressBar(
                     modifier = Modifier
                         .weight(safeLearning.toFloat())
                         .fillMaxHeight()
-                        .background(palette.learning),
+                        .background(palette.learning, CircleShape),
                 )
             }
             if (safeNotStudied > 0) {
@@ -111,7 +181,7 @@ fun DeckProgressBar(
                     modifier = Modifier
                         .weight(safeNotStudied.toFloat())
                         .fillMaxHeight()
-                        .background(palette.notStudied),
+                        .background(palette.notStudied.copy(alpha = 0.55f), CircleShape),
                 )
             }
         }
@@ -335,10 +405,20 @@ fun EmptyStateGlassCard(
         ) {
             Box(
                 modifier = Modifier
-                    .size(56.dp)
+                    .size(60.dp)
                     .background(
-                        color = palette.accent.copy(alpha = if (palette.isDark) 0.20f else 0.12f),
+                        brush = Brush.linearGradient(
+                            listOf(
+                                palette.accent.copy(alpha = if (palette.isDark) 0.32f else 0.18f),
+                                palette.accent.copy(alpha = if (palette.isDark) 0.12f else 0.07f),
+                            ),
+                        ),
                         shape = CircleShape,
+                    )
+                    .border(
+                        1.dp,
+                        palette.accent.copy(alpha = if (palette.isDark) 0.36f else 0.22f),
+                        CircleShape,
                     ),
                 contentAlignment = Alignment.Center,
             ) {

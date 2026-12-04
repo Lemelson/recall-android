@@ -1,0 +1,773 @@
+{
+  "authorName" : "Recall — curated Serbian travel set",
+  "cards" : [
+    {
+      "fields" : {
+        "cueEN" : "I'm looking for an apartment to rent.",
+        "cueRU" : "Я ищу квартиру в аренду.",
+        "exampleRU" : "**Я ищу квартиру в аренду** на Врачаре, до пятисот евро.",
+        "exampleSR" : "**Tražim stan za izdavanje** na Vračaru, do petsto evra.",
+        "pronunciation" : "≈ трАжим стан за издАваньэ.",
+        "serbianCyrillic" : "Тражим стан за издавање.",
+        "serbianLatin" : "Tražim stan za izdavanje.",
+        "usage" : "«Izdavanje» — сдача внаём. В объявлениях: «Izdajem stan» (сдаю), «Izdaje se» (сдаётся). Главные сайты — Halo oglasi, 4zida, Nekretnine.rs."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "How much is the rent?",
+        "cueRU" : "Какая арендная плата?",
+        "exampleRU" : "**Какая аренда** у этой двухкомнатной квартиры?",
+        "exampleSR" : "**Kolika je kirija** za ovaj dvosoban stan?",
+        "pronunciation" : "≈ кОлика йэ кИрийа?",
+        "serbianCyrillic" : "Колика је кирија?",
+        "serbianLatin" : "Kolika je kirija?",
+        "usage" : "«Kirija» — плата за аренду (ж. р., поэтому «kolika»). Цену почти всегда называют в евро, а платят часто наличными или в динарах по курсу."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Are utilities included?",
+        "cueRU" : "Коммуналка включена?",
+        "exampleRU" : "Пятьсот евро — **коммуналка включена**?",
+        "exampleSR" : "Petsto evra — **da li su režije uračunate**?",
+        "pronunciation" : "≈ да ли су рЭжийэ Урачунатэ?",
+        "serbianCyrillic" : "Да ли су режије урачунате?",
+        "serbianLatin" : "Da li su režije uračunate?",
+        "usage" : "«Režije» — коммунальные платежи: struja (электричество), Infostan (вода, мусор, отопление в Белграде), интернет. Зимой с отоплением сумма заметная — спросите до подписания."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "How much is the deposit?",
+        "cueRU" : "Какой залог?",
+        "exampleRU" : "**Какой залог**, и возвращается ли он в конце?",
+        "exampleSR" : "**Koliki je depozit**, i da li se vraća na kraju?",
+        "pronunciation" : "≈ кОлики йэ дэпОзит?",
+        "serbianCyrillic" : "Колики је депозит?",
+        "serbianLatin" : "Koliki je depozit?",
+        "usage" : "«Depozit» — м. р., поэтому «koliki». Обычно это одна месячная аренда плюс первый месяц вперёд; агентство берёт ещё «provizija» — часто 50% от аренды."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Is the apartment furnished?",
+        "cueRU" : "Квартира с мебелью?",
+        "exampleRU" : "**Квартира с мебелью**, или мне придётся покупать кровать?",
+        "exampleSR" : "**Da li je stan namešten**, ili moram da kupim krevet?",
+        "pronunciation" : "≈ да ли йэ стан нАмэштэн?",
+        "serbianCyrillic" : "Да ли је стан намештен?",
+        "serbianLatin" : "Da li je stan namešten?",
+        "usage" : "«Namešten» — меблированный, «polunamešten» — частично, «prazan» — пустой. В Белграде почти всё сдают с мебелью."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "What kind of heating is there?",
+        "cueRU" : "Какое здесь отопление?",
+        "exampleRU" : "Прежде чем подпишу: **какое здесь отопление** — центральное или электрическое?",
+        "exampleSR" : "Pre nego što potpišem, **kakvo je grejanje**, centralno ili na struju?",
+        "pronunciation" : "≈ кАкво йэ грЭйаньэ?",
+        "serbianCyrillic" : "Какво је грејање?",
+        "serbianLatin" : "Kakvo je grejanje?",
+        "usage" : "Главный вопрос перед зимой: «centralno» (центральное, дешевле всего), «etažno» (своё на квартиру), «TA peć» (электронакопитель — дорого по счетам)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "When can I move in?",
+        "cueRU" : "Когда я могу въехать?",
+        "exampleRU" : "Мне нравится квартира — **когда я могу въехать**?",
+        "exampleSR" : "Sviđa mi se stan, **kada mogu da se uselim**?",
+        "pronunciation" : "≈ кАда мОгу да сэ усЭлим?",
+        "serbianCyrillic" : "Када могу да се уселим?",
+        "serbianLatin" : "Kada mogu da se uselim?",
+        "usage" : "«Useliti se» — въехать, «iseliti se» — выехать. Возвратное «se» обязательно, как в русском «вселиться»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Can we sign a contract?",
+        "cueRU" : "Можем подписать договор?",
+        "exampleRU" : "Прежде чем я заплачу, **можем подписать договор**?",
+        "exampleSR" : "Pre nego što platim, **možemo li da potpišemo ugovor**?",
+        "pronunciation" : "≈ мОжэмо ли да потпИшэмо Уговор?",
+        "serbianCyrillic" : "Можемо ли да потпишемо уговор?",
+        "serbianLatin" : "Možemo li da potpišemo ugovor?",
+        "usage" : "Письменный «ugovor» нужен для регистрации иностранца и ВНЖ. Некоторые хозяева сдают «na crno» (без договора) — для вас это риск."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "rent",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I'd like to open an account.",
+        "cueRU" : "Я бы хотел открыть счёт.",
+        "exampleRU" : "Добрый день, **я бы хотел открыть счёт** — динарский и валютный.",
+        "exampleSR" : "Dobar dan, **želeo bih da otvorim račun**, dinarski i devizni.",
+        "pronunciation" : "≈ жЭлэо бих да Отворим рАчун.",
+        "serbianCyrillic" : "Желео бих да отворим рачун.",
+        "serbianLatin" : "Želeo bih da otvorim račun.",
+        "usage" : "«Račun» — тот же «чек/счёт», здесь банковский счёт. Женщина говорит «želela bih». Иностранцу понадобятся паспорт и обычно регистрация (prijava boravka)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "bank",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Where's the nearest ATM?",
+        "cueRU" : "Где ближайший банкомат?",
+        "exampleRU" : "Извините, **где ближайший банкомат**? Мне нужна наличка.",
+        "exampleSR" : "Izvinite, **gde je najbliži bankomat**? Treba mi keš.",
+        "pronunciation" : "≈ гдэ йэ нАйближи банкОмат?",
+        "serbianCyrillic" : "Где је најближи банкомат?",
+        "serbianLatin" : "Gde je najbliži bankomat?",
+        "usage" : "«Najbliži» — превосходная степень с «naj-». Чужие банкоматы берут комиссию — ищите банкомат своего банка."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "bank",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "The ATM swallowed my card.",
+        "cueRU" : "Банкомат съел мою карту.",
+        "exampleRU" : "Помогите! **Банкомат съел мою карту**, что мне делать?",
+        "exampleSR" : "Pomoć! **Bankomat mi je progutao karticu**, šta da radim?",
+        "pronunciation" : "≈ банкОмат ми йэ прогУтао кАртицу.",
+        "serbianCyrillic" : "Банкомат ми је прогутао картицу.",
+        "serbianLatin" : "Bankomat mi je progutao karticu.",
+        "usage" : "«Progutati» — проглотить: сербы говорят так же образно, как мы. Звоните в банк по номеру, указанному на самом банкомате."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "bank",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Where can I exchange money?",
+        "cueRU" : "Где можно поменять деньги?",
+        "exampleRU" : "**Где можно поменять деньги**? Есть поблизости обменник?",
+        "exampleSR" : "**Gde mogu da promenim novac**? Ima li neka menjačnica u blizini?",
+        "pronunciation" : "≈ гдэ мОгу да промЭним нОвац?",
+        "serbianCyrillic" : "Где могу да променим новац?",
+        "serbianLatin" : "Gde mogu da promenim novac?",
+        "usage" : "Лучший курс обычно в «menjačnica» — частных обменниках, а не в банке. Комиссии там нет, сравнивайте только курс."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "bank",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "What's the euro exchange rate?",
+        "cueRU" : "Какой курс евро?",
+        "exampleRU" : "**Какой курс евро** сегодня?",
+        "exampleSR" : "**Koji je kurs za evro** danas?",
+        "pronunciation" : "≈ кОйи йэ курс за Эвро?",
+        "serbianCyrillic" : "Који је курс за евро?",
+        "serbianLatin" : "Koji je kurs za evro?",
+        "usage" : "«Kurs» — курс. Евро стабильно около 117 динаров; жильё, машины и аренду в Сербии считают в евро."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "bank",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I need a bank statement.",
+        "cueRU" : "Мне нужна выписка со счёта.",
+        "exampleRU" : "Для ВНЖ **мне нужна выписка со счёта** за последние три месяца.",
+        "exampleSR" : "Za boravak **treba mi izvod sa računa** za poslednja tri meseca.",
+        "pronunciation" : "≈ трЭба ми Извод са рАчуна.",
+        "serbianCyrillic" : "Треба ми извод са рачуна.",
+        "serbianLatin" : "Treba mi izvod sa računa.",
+        "usage" : "«Izvod» — выписка. Её просят для ВНЖ, визы и аренды как доказательство средств."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "bank",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Where's the nearest pharmacy?",
+        "cueRU" : "Где ближайшая аптека?",
+        "exampleRU" : "**Где ближайшая аптека**, которая работает ночью?",
+        "exampleSR" : "**Gde je najbliža apoteka** koja radi noću?",
+        "pronunciation" : "≈ гдэ йэ нАйближа апОтэка?",
+        "serbianCyrillic" : "Где је најближа апотека?",
+        "serbianLatin" : "Gde je najbliža apoteka?",
+        "usage" : "«Apoteka» — аптека. В каждом городе есть круглосуточная «dežurna apoteka» — дежурная аптека."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Do you have something for a sore throat?",
+        "cueRU" : "У вас есть что-нибудь от горла?",
+        "exampleRU" : "У меня со вчера болит горло — **есть что-нибудь от горла**?",
+        "exampleSR" : "Boli me grlo od juče, **imate li nešto za grlo**?",
+        "pronunciation" : "≈ Иматэ ли нЭшто за гРло?",
+        "serbianCyrillic" : "Имате ли нешто за грло?",
+        "serbianLatin" : "Imate li nešto za grlo?",
+        "usage" : "Формула «nešto za + что болит»: za glavu, za stomak, za kašalj (кашель). Многие лекарства продают без рецепта."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Do I need a prescription?",
+        "cueRU" : "Мне нужен рецепт?",
+        "exampleRU" : "Для этого лекарства **мне нужен рецепт**?",
+        "exampleSR" : "Za ovaj lek, **da li mi je potreban recept**?",
+        "pronunciation" : "≈ да ли ми йэ пОтрэбан рЭцэпт?",
+        "serbianCyrillic" : "Да ли ми је потребан рецепт?",
+        "serbianLatin" : "Da li mi je potreban recept?",
+        "usage" : "«Recept» — рецепт. Антибиотики продают строго по рецепту; по остальному фармацевт часто советует сам."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I have a fever.",
+        "cueRU" : "У меня температура.",
+        "exampleRU" : "**У меня температура** с утра, около тридцати восьми.",
+        "exampleSR" : "**Imam temperaturu** od jutros, oko trideset osam.",
+        "pronunciation" : "≈ Имам тэмпэратУру.",
+        "serbianCyrillic" : "Имам температуру.",
+        "serbianLatin" : "Imam temperaturu.",
+        "usage" : "Как в русском: «imam temperaturu» = повышенная. Простыл — «prehlađen sam» (ж. — prehlađena)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I'd like to book an appointment.",
+        "cueRU" : "Я бы хотел записаться на приём.",
+        "exampleRU" : "**Я бы хотел записаться на приём** к стоматологу.",
+        "exampleSR" : "**Želeo bih da zakažem pregled** kod stomatologa.",
+        "pronunciation" : "≈ жЭлэо бих да закАжэм прЭглэд.",
+        "serbianCyrillic" : "Желео бих да закажем преглед.",
+        "serbianLatin" : "Želeo bih da zakažem pregled.",
+        "usage" : "«Zakazati pregled» — записаться к врачу. Частные клиники (privatna ordinacija) принимают быстро; в государственной системе всё идёт через «izabrani lekar» — участкового."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "How many times a day?",
+        "cueRU" : "Сколько раз в день?",
+        "exampleRU" : "Эти таблетки — **сколько раз в день** их пить?",
+        "exampleSR" : "Ove tablete — **koliko puta dnevno** treba da ih pijem?",
+        "pronunciation" : "≈ кОлико пУта днЭвно?",
+        "serbianCyrillic" : "Колико пута дневно?",
+        "serbianLatin" : "Koliko puta dnevno?",
+        "usage" : "Вопрос о дозировке. Типичный ответ: «Dva puta dnevno, posle jela» — дважды в день, после еды."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I have private insurance.",
+        "cueRU" : "У меня частная страховка.",
+        "exampleRU" : "**У меня частная страховка**, вы её принимаете?",
+        "exampleSR" : "**Imam privatno osiguranje**, da li ga primate?",
+        "pronunciation" : "≈ Имам прИватно осигУраньэ.",
+        "serbianCyrillic" : "Имам приватно осигурање.",
+        "serbianLatin" : "Imam privatno osiguranje.",
+        "usage" : "«Osiguranje» — страховка; для ВНЖ иностранцу она обязательна. В частных клиниках спросят: «Da li imate osiguranje?»"
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "health",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Could you turn on the meter?",
+        "cueRU" : "Можете включить счётчик?",
+        "exampleRU" : "Извините, **можете включить счётчик**?",
+        "exampleSR" : "Izvinite, **da li možete da uključite taksimetar**?",
+        "pronunciation" : "≈ да ли мОжэтэ да Укльучитэ таксИмэтар?",
+        "serbianCyrillic" : "Да ли можете да укључите таксиметар?",
+        "serbianLatin" : "Da li možete da uključite taksimetar?",
+        "usage" : "Главная защита от переплаты. Официальное такси обязано включать «taksimetar»; надёжнее заказывать через приложение или диспетчера."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "taxi",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Stop here, please.",
+        "cueRU" : "Остановите здесь, пожалуйста.",
+        "exampleRU" : "**Остановите здесь, пожалуйста**, у того здания.",
+        "exampleSR" : "**Stanite ovde, molim**, kod one zgrade.",
+        "pronunciation" : "≈ стАнитэ Овдэ, мОлим.",
+        "serbianCyrillic" : "Станите овде, молим.",
+        "serbianLatin" : "Stanite ovde, molim.",
+        "usage" : "Вежливый императив на «вы». Ровеснику-таксисту можно «Stani ovde» или просто «Može ovde»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "taxi",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Roughly how long is the ride?",
+        "cueRU" : "Примерно сколько ехать?",
+        "exampleRU" : "До аэропорта — **примерно сколько ехать**?",
+        "exampleSR" : "Do aerodroma, **koliko otprilike traje vožnja**?",
+        "pronunciation" : "≈ кОлико Отприликэ трАйэ вОжньа?",
+        "serbianCyrillic" : "Колико отприлике траје вожња?",
+        "serbianLatin" : "Koliko otprilike traje vožnja?",
+        "usage" : "«Otprilike» — примерно, «vožnja» — поездка. В час пик через белградские мосты «десять минут» легко становятся сорока."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "taxi",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I ordered food (delivery).",
+        "cueRU" : "Я заказал еду.",
+        "exampleRU" : "Сегодня не готовлю — **я заказал еду** через Wolt.",
+        "exampleSR" : "Ne kuvam večeras, **poručio sam hranu** preko Wolta.",
+        "pronunciation" : "≈ порУчио сам хрАну.",
+        "serbianCyrillic" : "Поручио сам храну.",
+        "serbianLatin" : "Poručio sam hranu.",
+        "usage" : "«Poručiti» — заказать. Женщина говорит «poručila sam». Доставка в Сербии — в основном Wolt и Glovo."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "taxi",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "The courier is outside the building.",
+        "cueRU" : "Курьер у подъезда.",
+        "exampleRU" : "**Курьер у подъезда**, спустись за пиццей.",
+        "exampleSR" : "**Dostavljač je ispred zgrade**, siđi po picu.",
+        "pronunciation" : "≈ дОставльач йэ Испрэд згрАдэ.",
+        "serbianCyrillic" : "Достављач је испред зграде.",
+        "serbianLatin" : "Dostavljač je ispred zgrade.",
+        "usage" : "«Ispred» — перед, «zgrada» — здание/дом. Курьеры часто звонят и говорят «Ja sam ispred, siđite» — я внизу, спускайтесь."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "taxi",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Can you wait for me? I'll be right back.",
+        "cueRU" : "Подождите меня? Я сейчас вернусь.",
+        "exampleRU" : "**Можете меня подождать? Я сейчас вернусь**, только возьму чемодан.",
+        "exampleSR" : "**Možete li da me sačekate? Odmah se vraćam**, samo da uzmem kofer.",
+        "pronunciation" : "≈ мОжэтэ ли да мэ сачЭкатэ? Одмах сэ врАчам.",
+        "serbianCyrillic" : "Можете ли да ме сачекате? Одмах се враћам.",
+        "serbianLatin" : "Možete li da me sačekate? Odmah se vraćam.",
+        "usage" : "«Odmah» — сразу, сейчас. Ожидание в такси обычно платное — уточните: «Da li se čekanje plaća?»"
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "taxi",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Where do I register my stay?",
+        "cueRU" : "Где оформляется регистрация?",
+        "exampleRU" : "Извините, **где оформляется регистрация** для иностранцев?",
+        "exampleSR" : "Izvinite, **gde se prijavljuje boravak** za strance?",
+        "pronunciation" : "≈ гдэ сэ прийАвльуйэ бОравак?",
+        "serbianCyrillic" : "Где се пријављује боравак?",
+        "serbianLatin" : "Gde se prijavljuje boravak?",
+        "usage" : "«Prijava boravka» — обязательная регистрация иностранца в течение 24 часов после заезда (в полиции или через хозяина жилья). Без неё будут проблемы с ВНЖ."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I've applied for temporary residence.",
+        "cueRU" : "Я подал заявление на ВНЖ.",
+        "exampleRU" : "**Я подал заявление на ВНЖ**, теперь жду ответа.",
+        "exampleSR" : "**Podneo sam zahtev za privremeni boravak**, sad čekam odgovor.",
+        "pronunciation" : "≈ пОднэо сам зАхтэв за прИврэмэни бОравак.",
+        "serbianCyrillic" : "Поднео сам захтев за привремени боравак.",
+        "serbianLatin" : "Podneo sam zahtev za privremeni boravak.",
+        "usage" : "«Privremeni boravak» — временное проживание (ВНЖ), «zahtev» — заявление. Женщина говорит «podnela sam». Многое теперь подаётся онлайн."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Which documents should I bring?",
+        "cueRU" : "Какие документы нужно взять с собой?",
+        "exampleRU" : "Для ВНЖ — **какие документы нужно взять с собой**?",
+        "exampleSR" : "Za privremeni boravak, **koja dokumenta treba da ponesem**?",
+        "pronunciation" : "≈ кОйа докУмэнта трЭба да пОнэсэм?",
+        "serbianCyrillic" : "Која документа треба да понесем?",
+        "serbianLatin" : "Koja dokumenta treba da ponesem?",
+        "usage" : "В Сербии говорят «dokumenta» (мн. ч. среднего рода), в Хорватии — «dokumenti». Почти везде нужны паспорт, копии и квитанция о «taksa» (пошлине)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Where do I pay the fee?",
+        "cueRU" : "Где оплатить пошлину?",
+        "exampleRU" : "**Где оплатить пошлину** — на почте или в банке?",
+        "exampleSR" : "**Gde da uplatim taksu**, u pošti ili u banci?",
+        "pronunciation" : "≈ гдэ да Уплатим тАксу?",
+        "serbianCyrillic" : "Где да уплатим таксу?",
+        "serbianLatin" : "Gde da uplatim taksu?",
+        "usage" : "«Taksa» — госпошлина. Платят в банке или на почте по «uplatnica» (платёжный бланк) или в банковском приложении по QR-коду."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Who's last in line?",
+        "cueRU" : "Кто последний в очереди?",
+        "exampleRU" : "Добрый день, **кто последний в очереди**?",
+        "exampleSR" : "Dobar dan, **ko je poslednji u redu**?",
+        "pronunciation" : "≈ ко йэ пОслэдньи у рЭду?",
+        "serbianCyrillic" : "Ко је последњи у реду?",
+        "serbianLatin" : "Ko je poslednji u redu?",
+        "usage" : "Ровно как по-русски! «Red» — очередь (и порядок). Во многих учреждениях очередь по талонам: «Uzmite broj» — возьмите номерок."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I need a certified copy.",
+        "cueRU" : "Мне нужна заверенная копия.",
+        "exampleRU" : "Для университета **мне нужна заверенная копия** диплома.",
+        "exampleSR" : "Za fakultet **treba mi overena kopija** diplome.",
+        "pronunciation" : "≈ трЭба ми Овэрэна кОпийа.",
+        "serbianCyrillic" : "Треба ми оверена копија.",
+        "serbianLatin" : "Treba mi overena kopija.",
+        "usage" : "«Overiti» — заверить. Копии и подписи заверяют у «javni beležnik» (нотариус) или в общине (opština)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "When will it be ready?",
+        "cueRU" : "Когда будет готово?",
+        "exampleRU" : "Я сдал все бумаги — **когда будет готово**?",
+        "exampleSR" : "Predao sam sve papire, **kada će biti gotovo**?",
+        "pronunciation" : "≈ кАда чэ бИти гОтово?",
+        "serbianCyrillic" : "Када ће бити готово?",
+        "serbianLatin" : "Kada će biti gotovo?",
+        "usage" : "«Gotovo» — готово (и «всё, конец»). В учреждениях ответ «Javićemo vam» значит «мы вам сообщим» — наберитесь терпения."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "papers",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "How much are the tomatoes?",
+        "cueRU" : "Почём помидоры?",
+        "exampleRU" : "**Почём помидоры** — вон те домашние?",
+        "exampleSR" : "**Po čemu je paradajz**, onaj domaći?",
+        "pronunciation" : "≈ по чЭму йэ пАрадайз?",
+        "serbianCyrillic" : "По чему је парадајз?",
+        "serbianLatin" : "Po čemu je paradajz?",
+        "usage" : "«Po čemu je...?» — рыночное «почём?». На pijaci цена — за кило; «paradajz» — помидоры, собирательно в ед. ч."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "market",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Give me half a kilo of cheese.",
+        "cueRU" : "Дайте мне полкило сыра.",
+        "exampleRU" : "**Дайте мне полкило сыра** и немного каймака.",
+        "exampleSR" : "**Dajte mi pola kile sira** i malo kajmaka.",
+        "pronunciation" : "≈ дАйтэ ми пОла кИлэ сИра.",
+        "serbianCyrillic" : "Дајте ми пола киле сира.",
+        "serbianLatin" : "Dajte mi pola kile sira.",
+        "usage" : "«Kila» — кило в разговоре, «pola kile» — полкило; сыр в родительном: sira. На рынке «sir» — обычно мягкий белый, как брынза."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "market",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Is this local / homemade?",
+        "cueRU" : "Это местное?",
+        "exampleRU" : "**Это местное** или импорт?",
+        "exampleSR" : "**Da li je ovo domaće**, ili iz uvoza?",
+        "pronunciation" : "≈ да ли йэ Ово дОмачэ?",
+        "serbianCyrillic" : "Да ли је ово домаће?",
+        "serbianLatin" : "Da li je ovo domaće?",
+        "usage" : "«Domaće» — главное слово рынка: домашнее, местное, своё. За «domaće» сербы охотно платят больше."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "market",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Could you weigh it for me?",
+        "cueRU" : "Можете мне взвесить?",
+        "exampleRU" : "Эти яблоки — **можете мне взвесить**?",
+        "exampleSR" : "Ove jabuke — **možete li da mi izmerite**?",
+        "pronunciation" : "≈ мОжэтэ ли да ми Измэритэ?",
+        "serbianCyrillic" : "Можете ли да ми измерите?",
+        "serbianLatin" : "Možete li da mi izmerite?",
+        "usage" : "«Izmeriti» — взвесить или измерить. В супермаркете овощи иногда взвешиваете сами на весах в отделе — ищите наклейку с номером."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "market",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Where's the nearest shop?",
+        "cueRU" : "Где ближайший магазин?",
+        "exampleRU" : "**Где ближайший магазин**, который работает по воскресеньям?",
+        "exampleSR" : "**Gde je najbliža prodavnica** koja radi nedeljom?",
+        "pronunciation" : "≈ гдэ йэ нАйближа продАвница?",
+        "serbianCyrillic" : "Где је најближа продавница?",
+        "serbianLatin" : "Gde je najbliža prodavnica?",
+        "usage" : "«Prodavnica» — продуктовый магазин; сети — Maxi, Idea, Lidl. Районные магазинчики работают допоздна и по воскресеньям."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "market",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "One cheese burek and a yogurt.",
+        "cueRU" : "Один бурек с сыром и йогурт.",
+        "exampleRU" : "Доброе утро, **один бурек с сыром и йогурт**, с собой.",
+        "exampleSR" : "Dobro jutro, **jedan burek sa sirom i jogurt**, za poneti.",
+        "pronunciation" : "≈ йЭдан бУрэк са сИром и йОгурт.",
+        "serbianCyrillic" : "Један бурек са сиром и јогурт.",
+        "serbianLatin" : "Jedan burek sa sirom i jogurt.",
+        "usage" : "Классический сербский завтрак в «pekara» (пекарне): бурек + питьевой йогурт. «Sa sirom» — с сыром, «sa mesom» — с мясом, «prazan» — без начинки."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "city-life",
+        "market",
+        "level:A2-B1"
+      ]
+    }
+  ],
+  "exportedAt" : "2026-12-04T12:00:00Z",
+  "formatVersion" : 2,
+  "name" : "Сербский 04 — Город и быт",
+  "newCardsPerDayLimit" : 6,
+  "noteTypeID" : "language.serbian.travel",
+  "reviewsPerDayLimit" : 0,
+  "schedulerType" : "language",
+  "summary" : "40 фраз для жизни в Белграде и Нови-Саде: аренда квартиры, банк, аптека и врач, такси и доставка, документы и ВНЖ, рынок и магазины. С примерами, переводом и лайфхаками."
+}

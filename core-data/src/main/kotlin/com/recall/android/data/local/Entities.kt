@@ -6,8 +6,10 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Relation
+import com.recall.android.domain.model.AIProvider
 import com.recall.android.domain.model.NoteTypeIdentifier
 import com.recall.android.domain.model.ThemeMode
+import com.recall.android.domain.model.TranscriptionProvider
 import com.recall.android.domain.model.UserProfile
 import com.recall.android.domain.model.UserSettings
 import com.recall.android.domain.scheduling.SchedulerIdentifier
@@ -169,6 +171,11 @@ data class UserSettingsEntity(
     val hapticsEnabled: Boolean = true,
     val ttsAutoPlay: Boolean = false,
     val allowPublishing: Boolean = false,
+    val aiProviderRaw: String = AIProvider.ANTHROPIC.rawValue,
+    val anthropicModel: String = UserSettings.DEFAULT_ANTHROPIC_MODEL,
+    val transcriptionProviderRaw: String = TranscriptionProvider.DEEPGRAM.rawValue,
+    val deepgramModel: String = UserSettings.DEFAULT_DEEPGRAM_MODEL,
+    val deepgramLanguageHints: String = UserSettings.DEFAULT_DEEPGRAM_LANGUAGE_HINTS,
 ) {
     companion object {
         const val SINGLETON_ID = 1

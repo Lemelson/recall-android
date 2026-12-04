@@ -68,7 +68,7 @@ data class NoteTypeBlueprint(
         get() = fields.firstOrNull()?.key ?: "front"
 
     companion object {
-        /** Default front/back question-answer template. */
+        /** Default front/back question-answer template with optional bilingual example and explanation fields. */
         val BASIC = NoteTypeBlueprint(
             id = NoteTypeIdentifier.BASIC,
             name = "Basic",
@@ -85,9 +85,35 @@ data class NoteTypeBlueprint(
                     isRequired = true,
                     placeholder = "Enter text here",
                 ),
+                FieldDefinition(
+                    key = "exampleFront",
+                    displayName = "Example sentence",
+                    isRequired = false,
+                    placeholder = "Natural example sentence in context",
+                ),
+                FieldDefinition(
+                    key = "exampleBack",
+                    displayName = "Example translation",
+                    isRequired = false,
+                    placeholder = "Translation of the example sentence",
+                ),
+                FieldDefinition(
+                    key = "explanation",
+                    displayName = "Explanation / notes",
+                    isRequired = false,
+                    placeholder = "Grammar, usage nuance, or extra notes",
+                ),
             ),
-            front = CardFace(fieldKeys = listOf("front")),
-            back = CardFace(fieldKeys = listOf("back")),
+            front = CardFace(
+                fieldKeys = listOf("front", "exampleFront"),
+                promptFieldKeys = listOf("front", "exampleFront"),
+                answerFieldKeys = listOf("front"),
+            ),
+            back = CardFace(
+                fieldKeys = listOf("back", "exampleBack", "explanation"),
+                promptFieldKeys = listOf("back", "exampleBack"),
+                answerFieldKeys = listOf("back"),
+            ),
             supportsReverse = true,
         )
 
@@ -169,16 +195,29 @@ data class NoteTypeBlueprint(
                     isRequired = true,
                     placeholder = "Когда и как употреблять",
                 ),
+                FieldDefinition(
+                    key = "exampleSR",
+                    displayName = "Пример (SR)",
+                    isRequired = false,
+                    placeholder = "Естественный пример предложения на сербском",
+                ),
+                FieldDefinition(
+                    key = "exampleRU",
+                    displayName = "Перевод примера (RU)",
+                    isRequired = false,
+                    placeholder = "Перевод этого примера на русский",
+                ),
             ),
             front = CardFace(
-                fieldKeys = listOf("cueRU", "cueEN"),
+                fieldKeys = listOf("cueRU", "cueEN", "exampleRU"),
+                promptFieldKeys = listOf("cueRU", "cueEN", "exampleRU"),
                 answerFieldKeys = listOf("cueRU", "cueEN"),
             ),
             back = CardFace(
-                fieldKeys = listOf("serbianCyrillic", "serbianLatin", "pronunciation", "usage"),
-                promptFieldKeys = listOf("serbianCyrillic", "serbianLatin"),
+                fieldKeys = listOf("serbianCyrillic", "serbianLatin", "exampleSR", "pronunciation", "usage"),
+                promptFieldKeys = listOf("serbianCyrillic", "serbianLatin", "exampleSR"),
                 answerFieldKeys = listOf("serbianCyrillic", "serbianLatin"),
-                speechFieldKeys = listOf("serbianLatin"),
+                speechFieldKeys = listOf("serbianLatin", "exampleSR"),
                 speechLanguageCode = "sr-RS",
             ),
             supportsReverse = true,

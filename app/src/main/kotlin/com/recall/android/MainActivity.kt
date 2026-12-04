@@ -103,8 +103,12 @@ class MainActivity : ComponentActivity() {
 
         val startTab = intent.getStringExtra(EXTRA_START_TAB)
             ?: if (intent.action == ACTION_STUDY_FROM_WIDGET) TAB_STUDY else null
-        if (!startTab.isNullOrBlank()) {
-            launchRequest = AppLaunchRequest(startTab = startTab)
+        val startDeckQuery = intent.getStringExtra(EXTRA_START_DECK_QUERY)
+        if (!startTab.isNullOrBlank() || !startDeckQuery.isNullOrBlank()) {
+            launchRequest = AppLaunchRequest(
+                startTab = startTab,
+                deckQuery = startDeckQuery,
+            )
         }
 
         if (intent.action == Intent.ACTION_VIEW && intent.data != null) {
@@ -115,6 +119,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         const val ACTION_STUDY_FROM_WIDGET = "com.recall.android.action.STUDY_FROM_WIDGET"
         const val EXTRA_START_TAB = "start_tab"
+        const val EXTRA_START_DECK_QUERY = "start_deck_query"
         const val EXTRA_SKIP_ONBOARDING = "skip_onboarding"
 
         const val TAB_DECKS = "decks"

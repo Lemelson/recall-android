@@ -9,19 +9,21 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AddBox
@@ -57,15 +59,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.recall.android.designsystem.adaptive.rememberRecallScreenInsets
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.components.DeckProgressBar
 import com.recall.android.designsystem.components.DueCountChip
 import com.recall.android.designsystem.components.EmptyStateGlassCard
+import com.recall.android.designsystem.components.RecallDeckBadge
 import com.recall.android.designsystem.components.RecallGlassIconButton
 import com.recall.android.designsystem.components.RecallPrimaryButton
 import com.recall.android.designsystem.components.RecallSecondaryButton
@@ -75,7 +77,6 @@ import com.recall.android.designsystem.glass.LiquidGlassCard
 import com.recall.android.designsystem.glass.LiquidGlassPill
 import com.recall.android.designsystem.glass.LiquidGlassTopBar
 import com.recall.android.designsystem.tokens.LocalRecallColors
-import com.recall.android.designsystem.tokens.RecallRadii
 import com.recall.android.designsystem.tokens.RecallSpacing
 import com.recall.android.designsystem.tokens.RecallTypography
 import com.recall.android.domain.model.Deck
@@ -232,6 +233,10 @@ fun DecksHomeScreen(
         }
     }
 
+    val windowSize = rememberRecallWindowSize()
+    val screenInsets = rememberRecallScreenInsets(windowSize)
+    val fullWidth: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
+
     LiquidGlassBackground(modifier = modifier) {
         Column(modifier = Modifier.fillMaxSize()) {
             LiquidGlassTopBar(
@@ -266,7 +271,12 @@ fun DecksHomeScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(RecallSpacing.l),
+                        .padding(
+                            start = screenInsets.start,
+                            end = screenInsets.end,
+                            top = RecallSpacing.l,
+                            bottom = screenInsets.bottom,
+                        ),
                     contentAlignment = Alignment.Center,
                 ) {
                     EmptyStateGlassCard(
@@ -275,21 +285,25 @@ fun DecksHomeScreen(
                         icon = Icons.Rounded.LibraryAdd,
                         actionLabel = "New deck",
                         onAction = { showNewDeckSheet = true },
+                        modifier = Modifier.widthIn(max = windowSize.readingMaxWidth),
                     )
                 }
             } else {
-                LazyColumn(
+                // One column on phones, two on the unfolded inner screen. Headers span the row.
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(windowSize.gridColumns),
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
-                        start = RecallSpacing.m,
-                        end = RecallSpacing.m,
+                        start = screenInsets.start,
+                        end = screenInsets.end,
                         top = RecallSpacing.m,
-                        bottom = 112.dp,
+                        bottom = screenInsets.bottom,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(RecallSpacing.s),
+                    verticalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
+                    horizontalArrangement = Arrangement.spacedBy(windowSize.gridSpacing),
                 ) {
                     // Due Today Hero Card
-                    item(key = "due_today_hero") {
+                    item(key = "due_today_hero", span = fullWidth) {
                         DueTodayHeroCard(
                             totalDue = totalDueToday,
                             todayNew = totalTodayNew,
@@ -306,7 +320,7 @@ fun DecksHomeScreen(
                     }
 
                     // Search Bar
-                    item(key = "search_bar") {
+                    item(key = "search_bar", span = fullWidth) {
                         RecallGlassSearchBar(
                             query = searchQuery,
                             onQueryChange = { searchQuery = it },
@@ -316,7 +330,7 @@ fun DecksHomeScreen(
 
                     // Active / Archived toggle (when archived decks exist or user switched)
                     if (archivedDecks.isNotEmpty() || selectedTab == 1) {
-                        item(key = "active_archived_toggle") {
+                        item(key = "active_archived_toggle", span = fullWidth) {
                             SegmentedTogglePill(
                                 options = listOf(
                                     "Active" to activeDecks.size,
@@ -334,7 +348,7 @@ fun DecksHomeScreen(
 
                     // Tag filter chips
                     if (allTags.isNotEmpty()) {
-                        item(key = "tag_filter_chips") {
+                        item(key = "tag_filter_chips", span = fullWidth) {
                             LazyRow(
                                 horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
                                 contentPadding = PaddingValues(vertical = 2.dp),
@@ -345,7 +359,7 @@ fun DecksHomeScreen(
                                         tint = if (isSelected) {
                                             palette.accent.copy(alpha = if (palette.isDark) 0.26f else 0.16f)
                                         } else {
-                                            palette.surfaceElevated.copy(alpha = 0.65f)
+                                            palette.glassPillSurface
                                         },
                                         contentPadding = PaddingValues(horizontal = RecallSpacing.s, vertical = 6.dp),
                                         onClick = {
@@ -368,7 +382,7 @@ fun DecksHomeScreen(
                                         tint = if (isSelected) {
                                             palette.accent.copy(alpha = if (palette.isDark) 0.26f else 0.16f)
                                         } else {
-                                            palette.surfaceElevated.copy(alpha = 0.65f)
+                                            palette.glassPillSurface
                                         },
                                         contentPadding = PaddingValues(horizontal = RecallSpacing.s, vertical = 6.dp),
                                         onClick = {
@@ -390,7 +404,7 @@ fun DecksHomeScreen(
                     }
 
                     if (displayedDecks.isEmpty()) {
-                        item(key = "empty_filter") {
+                        item(key = "empty_filter", span = fullWidth) {
                             Text(
                                 text = when {
                                     searchQuery.isNotBlank() -> "No decks match \"$searchQuery\"."
@@ -406,7 +420,7 @@ fun DecksHomeScreen(
                             )
                         }
                     } else {
-                        items(displayedDecks, key = { it.id }) { deck ->
+                        gridItems(displayedDecks, key = { it.id }) { deck ->
                             val meta = deckMetaMap[deck.id] ?: DeckRowMeta()
                             DeckRowCard(
                                 deck = deck,
@@ -466,30 +480,48 @@ fun DecksHomeScreen(
                             )
                         }
                     }
-                }
-            }
-        }
 
-        // Floating New Deck + Import capsule pill above bottom bar
-        if (allDecks.isNotEmpty()) {
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .navigationBarsPadding()
-                    .padding(end = RecallSpacing.m, bottom = 92.dp),
-                horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RecallSecondaryButton(
-                    text = "New deck",
-                    icon = Icons.Rounded.Add,
-                    tint = palette.accent,
-                    contentPadding = PaddingValues(horizontal = RecallSpacing.m, vertical = RecallSpacing.s),
-                    onClick = {
-                        hapticsService?.impact(HapticsService.Impact.LIGHT)
-                        showNewDeckSheet = true
-                    },
-                )
+                    // Quiet list footer: the natural end of the page, so nothing floats over
+                    // the last deck and no dead band is reserved above the tab bar.
+                    item(key = "deck_actions_footer", span = fullWidth) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = RecallSpacing.xs),
+                            horizontalArrangement = Arrangement.spacedBy(
+                                RecallSpacing.s,
+                                Alignment.CenterHorizontally,
+                            ),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RecallSecondaryButton(
+                                text = "New deck",
+                                icon = Icons.Rounded.Add,
+                                tint = palette.accent,
+                                contentPadding = PaddingValues(
+                                    horizontal = RecallSpacing.l,
+                                    vertical = RecallSpacing.s,
+                                ),
+                                onClick = {
+                                    hapticsService?.impact(HapticsService.Impact.LIGHT)
+                                    showNewDeckSheet = true
+                                },
+                            )
+                            RecallSecondaryButton(
+                                text = "Import",
+                                icon = Icons.Rounded.Download,
+                                contentPadding = PaddingValues(
+                                    horizontal = RecallSpacing.l,
+                                    vertical = RecallSpacing.s,
+                                ),
+                                onClick = {
+                                    hapticsService?.selection()
+                                    onOpenImport(activeDecks.firstOrNull()?.id)
+                                },
+                            )
+                        }
+                    }
+                }
             }
         }
     }
@@ -777,6 +809,7 @@ fun DeckRowCard(
     val accentColor = remember(deck.id, deck.colorHex) { deckAccentColor(deck) }
     val iconText = remember(deck.name) { deckIconLabel(deck) }
     var menuExpanded by remember { mutableStateOf(false) }
+    val maxVisibleTags = if (rememberRecallWindowSize().isCompactCover) 2 else 3
 
     LiquidGlassCard(
         modifier = modifier
@@ -792,25 +825,8 @@ fun DeckRowCard(
             verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.spacedBy(RecallSpacing.s),
         ) {
-            // Color accent badge with leading emoji or initial
-            Box(
-                modifier = Modifier
-                    .size(46.dp)
-                    .background(
-                        color = accentColor.copy(alpha = if (palette.isDark) 0.24f else 0.14f),
-                        shape = RoundedCornerShape(14.dp),
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = iconText,
-                    style = RecallTypography.sectionTitle.copy(
-                        fontSize = if (iconText.length > 1) 22.sp else 19.sp,
-                        fontWeight = FontWeight.Bold,
-                    ),
-                    color = accentColor,
-                )
-            }
+            // Jewel-tinted identity tile with leading emoji or initial
+            RecallDeckBadge(label = iconText, accentColor = accentColor)
 
             Column(
                 modifier = Modifier.weight(1f),
@@ -856,7 +872,9 @@ fun DeckRowCard(
                         horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xxs),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        tags.take(3).forEach { tag ->
+                        // Chips share the row and ellipsize inside their own capsule, so a long
+                        // tag can never push a neighbour off the card on narrow screens.
+                        tags.take(maxVisibleTags).forEach { tag ->
                             Text(
                                 text = "#$tag",
                                 style = RecallTypography.caption2,
@@ -864,13 +882,14 @@ fun DeckRowCard(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier
+                                    .weight(1f, fill = false)
                                     .background(palette.surfaceElevated, CircleShape)
                                     .padding(horizontal = 8.dp, vertical = 3.dp),
                             )
                         }
-                        if (tags.size > 3) {
+                        if (tags.size > maxVisibleTags) {
                             Text(
-                                text = "+${tags.size - 3}",
+                                text = "+${tags.size - maxVisibleTags}",
                                 style = RecallTypography.caption2,
                                 color = palette.textTertiary,
                             )

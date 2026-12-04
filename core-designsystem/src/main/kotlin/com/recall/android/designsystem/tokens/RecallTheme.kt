@@ -70,8 +70,8 @@ fun RecallTheme(
         basePalette.copy(
             accent = materialColorScheme.primary,
             onAccent = materialColorScheme.onPrimary,
-            auroraPrimary = materialColorScheme.primary.copy(alpha = if (darkTheme) 0.22f else 0.14f),
-            auroraSecondary = materialColorScheme.tertiary.copy(alpha = if (darkTheme) 0.16f else 0.10f),
+            auroraPrimary = materialColorScheme.primary.copy(alpha = basePalette.auroraPrimary.alpha),
+            auroraSecondary = materialColorScheme.tertiary.copy(alpha = basePalette.auroraSecondary.alpha),
         )
     } else {
         basePalette

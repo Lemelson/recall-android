@@ -21,7 +21,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
@@ -30,7 +29,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
+import com.recall.android.designsystem.glass.GlassElevation
 import com.recall.android.designsystem.glass.LiquidGlassStyle
+import com.recall.android.designsystem.glass.liquidGlassShadow
 import com.recall.android.designsystem.glass.liquidGlassSurface
 import com.recall.android.designsystem.tokens.LocalRecallColors
 import com.recall.android.designsystem.tokens.RecallMotion
@@ -74,10 +77,12 @@ fun RecallRatingBar(
     enabled: Boolean = true,
 ) {
     val palette = LocalRecallColors.current
+    // Folded cover screen: tighter gaps so all four grades keep a full, unclipped label.
+    val compact = rememberRecallWindowSize().isCompactCover
 
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(if (compact) 6.dp else RecallSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RecallRatingButton(
@@ -162,11 +167,12 @@ fun RecallRatingButton(
         label = "RatingButtonScale_$label",
     )
 
-    val glassTint = accentColor.copy(alpha = if (palette.isDark) 0.24f else 0.14f)
+    val compact = rememberRecallWindowSize().isCompactCover
+    val glassTint = accentColor.copy(alpha = if (palette.isDark) 0.26f else 0.15f)
     val style = remember(glassTint) {
         LiquidGlassStyle(
             cornerRadius = RecallRadii.control,
-            frostRadius = 14.dp,
+            frostRadius = 12.dp,
             refraction = 0.22f,
             curve = 0.28f,
             dispersion = 0.05f,
@@ -183,17 +189,16 @@ fun RecallRatingButton(
 
     Column(
         modifier = modifier
-            .defaultMinSize(minHeight = 62.dp)
+            .defaultMinSize(minHeight = if (compact) 58.dp else 64.dp)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
             }
             .alpha(if (enabled) 1f else 0.45f)
-            .shadow(
-                elevation = if (enabled) 8.dp else 0.dp,
+            .liquidGlassShadow(
                 shape = shape,
-                ambientColor = accentColor.copy(alpha = 0.22f),
-                spotColor = accentColor.copy(alpha = 0.22f),
+                elevation = if (enabled) GlassElevation.Resting else GlassElevation.Flat,
+                color = accentColor.copy(alpha = if (palette.isDark) 0.30f else 0.24f),
             )
             .liquidGlassSurface(style = style, shape = shape)
             .semantics(mergeDescendants = true) {
@@ -206,7 +211,7 @@ fun RecallRatingButton(
                 role = Role.Button,
                 onClick = onClick,
             )
-            .padding(horizontal = RecallSpacing.xs, vertical = RecallSpacing.s),
+            .padding(horizontal = if (compact) 2.dp else RecallSpacing.xxs, vertical = RecallSpacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
@@ -214,18 +219,23 @@ fun RecallRatingButton(
             Text(
                 text = intervalPreview,
                 style = RecallTypography.caption2,
-                color = accentColor.copy(alpha = if (palette.isDark) 0.88f else 0.82f),
+                color = accentColor.copy(alpha = if (palette.isDark) 0.82f else 0.78f),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                softWrap = false,
+                overflow = TextOverflow.Clip,
             )
             Spacer(modifier = Modifier.height(2.dp))
         }
         Text(
             text = label,
-            style = RecallTypography.subheadline.copy(fontWeight = FontWeight.SemiBold),
+            style = RecallTypography.subheadline.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = if (compact) 14.sp else 15.sp,
+            ),
             color = accentColor,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            softWrap = false,
+            overflow = TextOverflow.Clip,
         )
     }
 }

@@ -6,10 +6,18 @@ import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.Explore
@@ -33,7 +41,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
@@ -45,12 +56,18 @@ import androidx.navigation.navArgument
 import com.recall.android.BuildConfig
 import com.recall.android.MainActivity
 import com.recall.android.data.di.RecallDataContainer
+import com.recall.android.designsystem.adaptive.LocalRecallChromeInsets
+import com.recall.android.designsystem.adaptive.RecallChromeDefaults
+import com.recall.android.designsystem.adaptive.RecallChromeInsets
+import com.recall.android.designsystem.adaptive.rememberRecallWindowSize
 import com.recall.android.designsystem.glass.LiquidGlassBackground
 import com.recall.android.designsystem.glass.LiquidGlassFloatingTabBar
+import com.recall.android.designsystem.glass.LiquidGlassNavigationRail
 import com.recall.android.designsystem.glass.LiquidGlassTabItem
 import com.recall.android.designsystem.glass.LocalLiquidState
 import com.recall.android.designsystem.glass.recallLiquefiable
 import com.recall.android.designsystem.glass.rememberRecallLiquidState
+import com.recall.android.designsystem.tokens.LocalRecallColors
 import com.recall.android.domain.importers.RecallDeckCodec
 import com.recall.android.domain.model.Deck
 import com.recall.android.domain.model.UserSettings
@@ -125,6 +142,7 @@ object RecallRoutes {
  */
 data class AppLaunchRequest(
     val startTab: String? = null,
+    val deckQuery: String? = null,
     val requestId: Long = System.nanoTime(),
 )
 
@@ -216,27 +234,45 @@ fun RecallAppRoot(
     val totalDueToday by totalDueTodayFlow.collectAsState(initial = 0)
 
     // Handle widget / debug launch tab navigation requests
-    LaunchedEffect(launchRequest?.requestId) {
-        val targetTab = launchRequest?.startTab?.lowercase()?.trim() ?: return@LaunchedEffect
-        val targetRoute = when (targetTab) {
-            MainActivity.TAB_DECKS -> RecallRoutes.DECKS
-            MainActivity.TAB_LIBRARY -> RecallRoutes.LIBRARY
-            MainActivity.TAB_STATS -> RecallRoutes.STATS
-            MainActivity.TAB_SETTINGS -> RecallRoutes.SETTINGS
-            MainActivity.TAB_STUDY -> RecallRoutes.STUDY_ALL
+    LaunchedEffect(launchRequest?.requestId, activeDecks.size) {
+        val req = launchRequest ?: return@LaunchedEffect
+        val targetTab = req.startTab?.lowercase()?.trim()
+        val deckQuery = req.deckQuery?.trim()?.takeIf { it.isNotEmpty() }
+
+        // If a specific deck is requested (e.g. Study Serbian deck), wait until starter decks load.
+        if (deckQuery != null && activeDecks.isEmpty()) {
+            return@LaunchedEffect
+        }
+
+        val matchedDeck = deckQuery?.let { q ->
+            activeDecks.firstOrNull { it.name.contains(q, ignoreCase = true) }
+        }
+
+        val targetRoute = when {
+            targetTab == MainActivity.TAB_STUDY && matchedDeck != null -> RecallRoutes.studyDeck(matchedDeck.id)
+            targetTab == MainActivity.TAB_DECKS && matchedDeck != null -> RecallRoutes.deckDetail(matchedDeck.id)
+            targetTab == MainActivity.TAB_DECKS -> RecallRoutes.DECKS
+            targetTab == MainActivity.TAB_LIBRARY -> RecallRoutes.LIBRARY
+            targetTab == MainActivity.TAB_STATS -> RecallRoutes.STATS
+            targetTab == MainActivity.TAB_SETTINGS -> RecallRoutes.SETTINGS
+            targetTab == MainActivity.TAB_STUDY -> RecallRoutes.STUDY_ALL
+            matchedDeck != null -> RecallRoutes.studyDeck(matchedDeck.id)
             else -> null
         }
         if (targetRoute != null) {
             if (targetRoute in RecallRoutes.ROOT_TAB_ROUTES) {
                 navController.navigate(targetRoute) {
                     popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
+                        saveState = false
                     }
                     launchSingleTop = true
-                    restoreState = true
+                    restoreState = false
                 }
             } else {
                 navController.navigate(targetRoute) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = false
+                    }
                     launchSingleTop = true
                 }
             }
@@ -311,6 +347,30 @@ fun RecallAppRoot(
 
     val rootLiquidState = rememberRecallLiquidState()
 
+    // Adaptive chrome: floating capsule on phones / folded cover, floating rail when unfolded.
+    val windowSize = rememberRecallWindowSize()
+    val useNavigationRail = windowSize.isUnfolded
+    val rootTabChrome = if (useNavigationRail) {
+        RecallChromeInsets.NavigationRail
+    } else {
+        RecallChromeInsets.FloatingTabBar
+    }
+    val palette = LocalRecallColors.current
+    val navigationBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val onSelectTab: (Int) -> Unit = { index ->
+        val targetRoute = RecallRoutes.ROOT_TAB_ROUTES.getOrNull(index)
+        if (targetRoute != null && targetRoute != currentRoute) {
+            container.hapticsService.selection()
+            navController.navigate(targetRoute) {
+                popUpTo(navController.graph.findStartDestination().id) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+        }
+    }
+
     LiquidGlassBackground(modifier = modifier.fillMaxSize()) {
         // Screen content captured by rootLiquidState so LiquidGlassFloatingTabBar refracts live pixels behind it
         Box(
@@ -324,24 +384,26 @@ fun RecallAppRoot(
                 modifier = Modifier.fillMaxSize(),
             ) {
                 composable(RecallRoutes.DECKS) {
-                    DecksHomeScreen(
-                        deckRepository = container.deckRepository,
-                        cardRepository = container.cardRepository,
-                        schedulingService = container.studySchedulingService,
-                        settingsRepository = container.settingsRepository,
-                        sharingRepository = container.sharingRepository,
-                        socialRepository = container.socialRepository,
-                        hapticsService = container.hapticsService,
-                        onOpenDeck = { deckId ->
-                            navController.navigate(RecallRoutes.deckDetail(deckId))
-                        },
-                        onQuickStudy = { deckId ->
-                            navController.navigate(RecallRoutes.studyDeck(deckId))
-                        },
-                        onOpenImport = { deckId ->
-                            navController.navigate(RecallRoutes.importHub(deckId))
-                        },
-                    )
+                    RootTabChrome(rootTabChrome) {
+                        DecksHomeScreen(
+                            deckRepository = container.deckRepository,
+                            cardRepository = container.cardRepository,
+                            schedulingService = container.studySchedulingService,
+                            settingsRepository = container.settingsRepository,
+                            sharingRepository = container.sharingRepository,
+                            socialRepository = container.socialRepository,
+                            hapticsService = container.hapticsService,
+                            onOpenDeck = { deckId ->
+                                navController.navigate(RecallRoutes.deckDetail(deckId))
+                            },
+                            onQuickStudy = { deckId ->
+                                navController.navigate(RecallRoutes.studyDeck(deckId))
+                            },
+                            onOpenImport = { deckId ->
+                                navController.navigate(RecallRoutes.importHub(deckId))
+                            },
+                        )
+                    }
                 }
 
                 composable(
@@ -449,6 +511,8 @@ fun RecallAppRoot(
                         onCardSaved = {
                             scope.launch { updateRecallWidgets(context) }
                         },
+                        aiCardService = container.aiCardService,
+                        settingsRepository = container.settingsRepository,
                     )
                 }
 
@@ -471,6 +535,8 @@ fun RecallAppRoot(
                         onCardSaved = {
                             scope.launch { updateRecallWidgets(context) }
                         },
+                        aiCardService = container.aiCardService,
+                        settingsRepository = container.settingsRepository,
                     )
                 }
 
@@ -499,6 +565,7 @@ fun RecallAppRoot(
                         aiCardService = container.aiCardService,
                         initialText = initialText,
                         hapticsService = container.hapticsService,
+                        settingsRepository = container.settingsRepository,
                         onNavigateBack = { navController.popBackStack() },
                         onCardsAdded = {
                             scope.launch { updateRecallWidgets(context) }
@@ -540,61 +607,94 @@ fun RecallAppRoot(
                 }
 
                 composable(RecallRoutes.LIBRARY) {
-                    LibraryScreen(
-                        socialRepository = container.socialRepository,
-                        sharingRepository = container.sharingRepository,
-                        deckRepository = container.deckRepository,
-                        statsRepository = container.statsRepository,
-                        settingsRepository = container.settingsRepository,
-                        hapticsService = container.hapticsService,
-                        onDeckImported = {
-                            scope.launch { updateRecallWidgets(context) }
-                        },
-                        onOpenDeck = { deckId ->
-                            navController.navigate(RecallRoutes.deckDetail(deckId))
-                        },
-                    )
+                    RootTabChrome(rootTabChrome) {
+                        LibraryScreen(
+                            socialRepository = container.socialRepository,
+                            sharingRepository = container.sharingRepository,
+                            deckRepository = container.deckRepository,
+                            statsRepository = container.statsRepository,
+                            settingsRepository = container.settingsRepository,
+                            hapticsService = container.hapticsService,
+                            onDeckImported = {
+                                scope.launch { updateRecallWidgets(context) }
+                            },
+                            onOpenDeck = { deckId ->
+                                navController.navigate(RecallRoutes.deckDetail(deckId))
+                            },
+                        )
+                    }
                 }
 
                 composable(RecallRoutes.STATS) {
-                    StatsScreen(
-                        statsRepository = container.statsRepository,
-                        deckRepository = container.deckRepository,
-                        cardRepository = container.cardRepository,
-                        settingsRepository = container.settingsRepository,
-                        hapticsService = container.hapticsService,
-                        onShareCsv = { csv -> shareCsvViaFileProvider(context, csv) },
-                    )
+                    RootTabChrome(rootTabChrome) {
+                        StatsScreen(
+                            statsRepository = container.statsRepository,
+                            deckRepository = container.deckRepository,
+                            cardRepository = container.cardRepository,
+                            settingsRepository = container.settingsRepository,
+                            hapticsService = container.hapticsService,
+                            onShareCsv = { csv -> shareCsvViaFileProvider(context, csv) },
+                        )
+                    }
                 }
 
                 composable(RecallRoutes.SETTINGS) {
-                    SettingsScreen(
-                        settingsRepository = container.settingsRepository,
-                        authRepository = container.authRepository,
-                        secureKeyStore = container.secureKeyStore,
-                        reminderService = container.reminderService,
-                        aiCardService = container.aiCardService,
-                        statsRepository = container.statsRepository,
-                        hapticsService = container.hapticsService,
-                        appVersion = BuildConfig.VERSION_NAME,
-                        buildNumber = BuildConfig.VERSION_CODE.toString(),
-                        onShareExportCsv = { csv -> shareCsvViaFileProvider(context, csv) },
-                        onDataErased = {
-                            scope.launch { updateRecallWidgets(context) }
-                            navController.navigate(RecallRoutes.DECKS) {
-                                popUpTo(0) { inclusive = true }
-                                launchSingleTop = true
-                            }
-                        },
-                    )
+                    RootTabChrome(rootTabChrome) {
+                        SettingsScreen(
+                            settingsRepository = container.settingsRepository,
+                            authRepository = container.authRepository,
+                            secureKeyStore = container.secureKeyStore,
+                            reminderService = container.reminderService,
+                            aiCardService = container.aiCardService,
+                            statsRepository = container.statsRepository,
+                            hapticsService = container.hapticsService,
+                            appVersion = BuildConfig.VERSION_NAME,
+                            buildNumber = BuildConfig.VERSION_CODE.toString(),
+                            onShareExportCsv = { csv -> shareCsvViaFileProvider(context, csv) },
+                            onDataErased = {
+                                scope.launch { updateRecallWidgets(context) }
+                                navController.navigate(RecallRoutes.DECKS) {
+                                    popUpTo(0) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            },
+                        )
+                    }
                 }
+            }
+
+            // Soft fade under the floating capsule: scrolling content dissolves into the canvas
+            // instead of peeking out, hard-edged, in the strip below the pill.
+            AnimatedVisibility(
+                visible = showFloatingTabBar && !useNavigationRail,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier.align(Alignment.BottomCenter),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(
+                            navigationBarInset +
+                                RecallChromeDefaults.TabBarBottomMargin +
+                                RecallChromeDefaults.TabBarHeight +
+                                28.dp,
+                        )
+                        .background(
+                            Brush.verticalGradient(
+                                0.00f to Color.Transparent,
+                                0.42f to palette.background.copy(alpha = 0.72f),
+                                1.00f to palette.background.copy(alpha = 0.96f),
+                            ),
+                        ),
+                )
             }
         }
 
-        // Floating Liquid Glass bottom capsule tab bar (refracting live pixels from rootLiquidState)
+        // Floating Liquid Glass navigation (refracting live pixels from rootLiquidState)
         CompositionLocalProvider(LocalLiquidState provides rootLiquidState) {
             AnimatedVisibility(
-                visible = showFloatingTabBar,
+                visible = showFloatingTabBar && !useNavigationRail,
                 enter = fadeIn() + slideInVertically { it / 2 },
                 exit = fadeOut() + slideOutVertically { it / 2 },
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -602,19 +702,20 @@ fun RecallAppRoot(
                 LiquidGlassFloatingTabBar(
                     items = tabItems,
                     selectedIndex = rootTabIndex.coerceAtLeast(0),
-                    onSelect = { index ->
-                        val targetRoute = RecallRoutes.ROOT_TAB_ROUTES.getOrNull(index) ?: return@LiquidGlassFloatingTabBar
-                        if (targetRoute != currentRoute) {
-                            container.hapticsService.selection()
-                            navController.navigate(targetRoute) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        }
-                    },
+                    onSelect = onSelectTab,
+                )
+            }
+
+            AnimatedVisibility(
+                visible = showFloatingTabBar && useNavigationRail,
+                enter = fadeIn() + slideInHorizontally { -it / 2 },
+                exit = fadeOut() + slideOutHorizontally { -it / 2 },
+                modifier = Modifier.align(Alignment.CenterStart),
+            ) {
+                LiquidGlassNavigationRail(
+                    items = tabItems,
+                    selectedIndex = rootTabIndex.coerceAtLeast(0),
+                    onSelect = onSelectTab,
                 )
             }
         }
@@ -680,6 +781,18 @@ fun RecallAppRoot(
 
         null -> Unit
     }
+}
+
+/**
+ * Tells a root tab screen how much room the floating navigation takes (bottom capsule or
+ * leading rail). Pushed screens sit outside it and keep the full canvas.
+ */
+@Composable
+private fun RootTabChrome(
+    insets: RecallChromeInsets,
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(LocalRecallChromeInsets provides insets, content = content)
 }
 
 /**

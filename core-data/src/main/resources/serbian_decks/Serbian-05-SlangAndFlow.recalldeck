@@ -1,0 +1,773 @@
+{
+  "authorName" : "Recall — curated Serbian travel set",
+  "cards" : [
+    {
+      "fields" : {
+        "cueEN" : "Bro / dude",
+        "cueRU" : "Брат / братан (обращение)",
+        "exampleRU" : "**Братан**, ты где, я тебя полчаса жду!",
+        "exampleSR" : "**Brate**, gde si, čekam te pola sata!",
+        "pronunciation" : "≈ брАтэ!",
+        "serbianCyrillic" : "Брате!",
+        "serbianLatin" : "Brate!",
+        "usage" : "Звательный падеж от «brat». Универсальное белградское обращение к другу — иногда и к подруге. Не к незнакомым старшим."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "people",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Chill / no stress",
+        "cueRU" : "Спокойно / расслабься / без напряга",
+        "exampleRU" : "— Опаздываю на десять минут! — **Спокойно**, я только заказал кофе.",
+        "exampleSR" : "— Kasnim deset minuta! — **Opušteno**, tek sam naručio kafu.",
+        "pronunciation" : "≈ опУштэно.",
+        "serbianCyrillic" : "Опуштено.",
+        "serbianLatin" : "Opušteno.",
+        "usage" : "Философия Белграда одним словом. Ответ на «извини» и «спасибо», описание вечера («bilo je opušteno») или совет: «Opušteno, stići ćemo»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "No way!",
+        "cueRU" : "Ни за что! / Без шансов!",
+        "exampleRU" : "Заплатить десять евро за кофе? **Ни за что**!",
+        "exampleSR" : "Da platim deset evra za kafu? **Nema šanse**!",
+        "pronunciation" : "≈ нЭма шАнсэ!",
+        "serbianCyrillic" : "Нема шансе!",
+        "serbianLatin" : "Nema šanse!",
+        "usage" : "Категоричное «нет» или неверие: «Nema šanse da je on to rekao!» — не может быть, что он это сказал."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Literally",
+        "cueRU" : "Буквально / реально",
+        "exampleRU" : "Я **буквально** два часа ждал в МВД.",
+        "exampleSR" : "**Bukvalno** sam čekao dva sata u MUP-u.",
+        "pronunciation" : "≈ бУквално.",
+        "serbianCyrillic" : "Буквално.",
+        "serbianLatin" : "Bukvalno.",
+        "usage" : "Как молодёжное русское «буквально»: усиливает что угодно, часто совсем не буквально. «Bukvalno sam umro od smeha» — я буквально умер со смеху."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Come on! / No way!",
+        "cueRU" : "Да ладно! / Да брось!",
+        "exampleRU" : "— Я нашёл квартиру на Дорчоле за триста евро. — **Да ладно**! Как?",
+        "exampleSR" : "— Našao sam stan na Dorćolu za trista evra. — **Ma daj**! Kako?",
+        "pronunciation" : "≈ ма дАй!",
+        "serbianCyrillic" : "Ма дај!",
+        "serbianLatin" : "Ma daj!",
+        "usage" : "Удивление («да ладно?!») или несогласие («да брось»). «Ma» — частица-усилитель: «ma nema veze», «ma super»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Easy / slowly / no rush",
+        "cueRU" : "Потихоньку / не спеша",
+        "exampleRU" : "— Как работа? — **Потихоньку**, без стресса.",
+        "exampleSR" : "— Kako ide posao? — **Lagano**, bez stresa.",
+        "pronunciation" : "≈ лАгано.",
+        "serbianCyrillic" : "Лагано.",
+        "serbianLatin" : "Lagano.",
+        "usage" : "«Lagano» — легко и медленно. На «Kako si?» ответ «Lagano» = «потихоньку». «Idemo lagano» — пойдём не спеша."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "What a drag / so boring",
+        "cueRU" : "Скукота / нудятина / напряг",
+        "exampleRU" : "Опять совещание в пятницу в пять? **Тоска**.",
+        "exampleSR" : "Opet sastanak u petak u pet? **Smor**.",
+        "pronunciation" : "≈ смор.",
+        "serbianCyrillic" : "Смор.",
+        "serbianLatin" : "Smor.",
+        "usage" : "Сленг от «smoriti» (утомить). «Kakav smor!» — какая скукота! Нудный человек — «smarač»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Cool / awesome",
+        "cueRU" : "Кайфово / классно",
+        "exampleRU" : "Вчера на концерте было прямо **кайфово**.",
+        "exampleSR" : "Bilo je baš **gotivno** sinoć na koncertu.",
+        "pronunciation" : "≈ гОтивно.",
+        "serbianCyrillic" : "Готивно.",
+        "serbianLatin" : "Gotivno.",
+        "usage" : "От «gotiviti» — симпатизировать. «Gotivno mesto» — классное место; «Gotivim ga» — он мне по душе."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Man! / Dude!",
+        "cueRU" : "Чувак! / Ну ты даёшь!",
+        "exampleRU" : "**Чувак**, сто лет тебя не видел!",
+        "exampleSR" : "**Čoveče**, nisam te video sto godina!",
+        "pronunciation" : "≈ чОвэчэ!",
+        "serbianCyrillic" : "Човече!",
+        "serbianLatin" : "Čoveče!",
+        "usage" : "Звательный от «čovek». Удивление, восторг или упрёк: «Čoveče, gde si bio?!» Как восклицание — к кому угодно."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "people",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Deal / OK",
+        "cueRU" : "Договорились / ок",
+        "exampleRU" : "— Встречаемся «у коня» в восемь? — **Договорились**!",
+        "exampleSR" : "— Vidimo se kod Konja u osam? — **Važi**!",
+        "pronunciation" : "≈ вАжи.",
+        "serbianCyrillic" : "Важи.",
+        "serbianLatin" : "Važi.",
+        "usage" : "Главное сербское «ок». Вопросом «Važi?» — «договорились?»; в переписке сокращают до «vž»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Never mind / no worries",
+        "cueRU" : "Неважно / ничего страшного",
+        "exampleRU" : "— Я забыл твою книгу. — **Ничего страшного**, принесёшь в следующий раз.",
+        "exampleSR" : "— Zaboravio sam tvoju knjigu. — **Nema veze**, doneseš sledeći put.",
+        "pronunciation" : "≈ нЭма вЭзэ.",
+        "serbianCyrillic" : "Нема везе.",
+        "serbianLatin" : "Nema veze.",
+        "usage" : "Буквально «нет связи». Ответ на извинение или способ закрыть тему; с «ma» — «Ma nema veze» (да ерунда)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "softener",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "No worries / no sweat",
+        "cueRU" : "Без проблем / не парься",
+        "exampleRU" : "— Подбросишь до вокзала? — **Без проблем**, братан.",
+        "exampleSR" : "— Možeš li da me povezeš do stanice? — **Nema frke**, brate.",
+        "pronunciation" : "≈ нЭма фркЭ.",
+        "serbianCyrillic" : "Нема фрке.",
+        "serbianLatin" : "Nema frke.",
+        "usage" : "«Frka» — паника, суета, напряг. «Nema frke» — без проблем; «Frka mi je» — я на нервах."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "softener",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Cool",
+        "cueRU" : "Круто / норм",
+        "exampleRU" : "У тебя очень **крутая** новая квартира.",
+        "exampleSR" : "Novi stan ti je baš **kul**.",
+        "pronunciation" : "≈ кул.",
+        "serbianCyrillic" : "Кул.",
+        "serbianLatin" : "Kul.",
+        "usage" : "Из английского cool. «Kul je» — норм; «kul lik» — нормальный чувак."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Come on! / Let's go!",
+        "cueRU" : "Давай! / Ну же! / Пошли!",
+        "exampleRU" : "**Давай**, выходим, опоздаем!",
+        "exampleSR" : "**Ajde**, krećemo, zakasnićemo!",
+        "pronunciation" : "≈ Айдэ!",
+        "serbianCyrillic" : "Ајде!",
+        "serbianLatin" : "Ajde!",
+        "usage" : "Разговорная форма «hajde»: пошли, давай, ну же — и даже «пока» («Ajde, ćao!»). Для компании — «Ajmo!» (погнали!)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Well, OK then",
+        "cueRU" : "Ну ладно / ну хорошо",
+        "exampleRU" : "— Билетов на сегодня больше нет. — **Ну ладно**, пойдём завтра.",
+        "exampleSR" : "— Nema više karata za danas. — **Pa dobro**, ići ćemo sutra.",
+        "pronunciation" : "≈ па дОбро.",
+        "serbianCyrillic" : "Па добро.",
+        "serbianLatin" : "Pa dobro.",
+        "usage" : "Смирённое согласие: «ну, раз так — ладно». «Pa» — частица-зачин, как русское «ну»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "softener",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I mean...",
+        "cueRU" : "В смысле... / я имею в виду...",
+        "exampleRU" : "Красиво, **в смысле**, не идеально, но красиво.",
+        "exampleSR" : "Lepo je, **mislim**, nije savršeno, ali lepo je.",
+        "pronunciation" : "≈ мИслим...",
+        "serbianCyrillic" : "Мислим...",
+        "serbianLatin" : "Mislim...",
+        "usage" : "Слово-смягчитель и уточнитель: «Mislim, nije loše, ali...» — в смысле, неплохо, но..."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "So... / Basically...",
+        "cueRU" : "Короче / значит...",
+        "exampleRU" : "**Короче**, так: встречаемся у меня, а потом идём вместе.",
+        "exampleSR" : "**Znači**, ovako: nađemo se kod mene pa idemo zajedno.",
+        "pronunciation" : "≈ знАчи...",
+        "serbianCyrillic" : "Значи...",
+        "serbianLatin" : "Znači...",
+        "usage" : "Начать пересказ или подвести итог: «Znači, ovako...» — короче, так..."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Um... / Uh...",
+        "cueRU" : "Это... / ну... (пауза)",
+        "exampleRU" : "**Это**... как сказать... мне нужна зарядка для телефона.",
+        "exampleSR" : "**Ovaj**... kako se kaže... treba mi punjač za telefon.",
+        "pronunciation" : "≈ Овай...",
+        "serbianCyrillic" : "Овај...",
+        "serbianLatin" : "Ovaj...",
+        "usage" : "Главное сербское «э-э»: заполняет паузу, пока подбираете слово, — звучит естественнее молчания."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Like...",
+        "cueRU" : "Типа...",
+        "exampleRU" : "Она **типа** сказала, что придёт, но так и не пришла.",
+        "exampleSR" : "Ona je **kao** rekla da će doći, ali ništa.",
+        "pronunciation" : "≈ кАо...",
+        "serbianCyrillic" : "Као...",
+        "serbianLatin" : "Kao...",
+        "usage" : "«Kao» — «как»; в молодёжной речи — «типа»: «On je kao ljut» — он типа злится."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Exactly!",
+        "cueRU" : "Именно! / Точно!",
+        "exampleRU" : "— Значит, сначала кофе, потом работа? — **Именно**!",
+        "exampleSR" : "— Znači, prvo kafa, pa posao? — **Tako je**!",
+        "pronunciation" : "≈ тАко йэ!",
+        "serbianCyrillic" : "Тако је!",
+        "serbianLatin" : "Tako je!",
+        "usage" : "Энергичное согласие. Синонимы: «Upravo tako», «Baš tako»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Oh no! / Ouch!",
+        "cueRU" : "Ой! / Ох!",
+        "exampleRU" : "**Ой**, я забыл ключи в квартире!",
+        "exampleSR" : "**Jao**, zaboravio sam ključeve u stanu!",
+        "pronunciation" : "≈ йАо!",
+        "serbianCyrillic" : "Јао!",
+        "serbianLatin" : "Jao!",
+        "usage" : "Универсальное междометие: боль, ужас, умиление. «Jao, kako slatko!» — ой, как мило!"
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Sure! / Sounds good!",
+        "cueRU" : "Можно! / Давай! / Ок",
+        "exampleRU" : "— Тебе тоже пива? — **Давай**, спасибо!",
+        "exampleSR" : "— Hoćeš i ti jedno pivo? — **Može**, hvala!",
+        "pronunciation" : "≈ мОжэ!",
+        "serbianCyrillic" : "Може!",
+        "serbianLatin" : "Može!",
+        "usage" : "Одно из самых частых слов в Сербии: согласие («Kafa? — Može!»), вопрос «Može?» (подходит?) и мягкий заказ: «Može jedna kafa?»"
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Respect! / Well done!",
+        "cueRU" : "Респект! / Уважаю!",
+        "exampleRU" : "Выучил сербский за полгода? **Респект**!",
+        "exampleSR" : "Naučio si srpski za pola godine? **Svaka čast**!",
+        "pronunciation" : "≈ свАка част!",
+        "serbianCyrillic" : "Свака част!",
+        "serbianLatin" : "Svaka čast!",
+        "usage" : "Буквально «всякая честь»: восхищение поступком или результатом. С адресатом — «Svaka ti čast!»"
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "reaction",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Cringe / so awkward",
+        "cueRU" : "Стыдоба / кринж",
+        "exampleRU" : "Поздоровался с совершенно незнакомым человеком — какой **кринж**!",
+        "exampleSR" : "Pozdravio sam potpuno nepoznatu osobu, kakav **blam**!",
+        "pronunciation" : "≈ блам.",
+        "serbianCyrillic" : "Блам.",
+        "serbianLatin" : "Blam.",
+        "usage" : "Сленг от «blamaža». «Kakav blam!» — какой позор!; «Blam me je» — мне неловко."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Just kidding",
+        "cueRU" : "Шучу / прикалываюсь",
+        "exampleRU" : "Расслабься, **я прикалываюсь**, конечно, я приду!",
+        "exampleSR" : "Opusti se, **zezam se**, naravno da ću doći!",
+        "pronunciation" : "≈ зЭзам сэ.",
+        "serbianCyrillic" : "Зезам се.",
+        "serbianLatin" : "Zezam se.",
+        "usage" : "«Zezati se» — дурачиться, прикалываться. «Ne zezaj!» — не прикалывайся! Подкалывать своих — основа сербского юмора."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "glue",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I can't be bothered",
+        "cueRU" : "Мне неохота / лень",
+        "exampleRU" : "Идёт дождь, **мне неохота** выходить.",
+        "exampleSR" : "Kiša pada, **ne da mi se** da izlazim.",
+        "pronunciation" : "≈ нЭ да ми сэ.",
+        "serbianCyrillic" : "Не да ми се.",
+        "serbianLatin" : "Ne da mi se.",
+        "usage" : "Безличная конструкция «мне не даётся»: «Ne da mi se da idem» — неохота идти. Женщина и мужчина говорят одинаково."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I couldn't care less",
+        "cueRU" : "Да мне плевать",
+        "exampleRU" : "Что скажут соседи? **Да мне плевать**!",
+        "exampleSR" : "Šta će reći komšije? **Baš me briga**!",
+        "pronunciation" : "≈ баш мэ брИга.",
+        "serbianCyrillic" : "Баш ме брига.",
+        "serbianLatin" : "Baš me briga.",
+        "usage" : "«Briga» — забота; «baš me briga» — «очень мне надо». Звучит резковато — только среди своих."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "So cute!",
+        "cueRU" : "Миленько! / Ми-ми-ми!",
+        "exampleRU" : "Глянь на этого щенка, **ми-ми-ми**!",
+        "exampleSR" : "Vidi ovo štene, **preslatko**!",
+        "pronunciation" : "≈ прЭслатко!",
+        "serbianCyrillic" : "Преслатко!",
+        "serbianLatin" : "Preslatko!",
+        "usage" : "Приставка «pre-» = «слишком, очень»: preskupo (дорого-дорого), predobro (офигенно)."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I'm dog-tired.",
+        "cueRU" : "Устал как собака.",
+        "exampleRU" : "Целый день переезд — **устал как собака**.",
+        "exampleSR" : "Ceo dan selidba, **umoran sam ko pas**.",
+        "pronunciation" : "≈ Уморан сам ко пас.",
+        "serbianCyrillic" : "Уморан сам ко пас.",
+        "serbianLatin" : "Umoran sam ko pas.",
+        "usage" : "«Ko» — разговорное «kao» (как). Женщина говорит «umorna sam». Образ тот же, что в русском."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I snapped / I lost it.",
+        "cueRU" : "У меня сдали нервы.",
+        "exampleRU" : "В третий раз меня развернули в МВД — **у меня сдали нервы**.",
+        "exampleSR" : "Treći put su me vratili iz MUP-a, **pukao mi je film**.",
+        "pronunciation" : "≈ пУкао ми йэ фИлм.",
+        "serbianCyrillic" : "Пукао ми је филм.",
+        "serbianLatin" : "Pukao mi je film.",
+        "usage" : "Буквально «у меня порвалась плёнка». Не меняется по роду: подлежащее здесь — «film»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I'm not in the mood for that.",
+        "cueRU" : "Мне не до этого.",
+        "exampleRU" : "Извини, **мне сегодня не до этого**, я устал.",
+        "exampleSR" : "Izvini, **nije mi do toga** večeras, umoran sam.",
+        "pronunciation" : "≈ нИйэ ми до тОга.",
+        "serbianCyrillic" : "Није ми до тога.",
+        "serbianLatin" : "Nije mi do toga.",
+        "usage" : "Ровно русское «мне не до того»: «do» + родительный падеж."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "softener",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "What's up?",
+        "cueRU" : "Как жизнь? / Что нового?",
+        "exampleRU" : "Привет, **как жизнь**? Давно не созванивались!",
+        "exampleSR" : "Ćao, **šta ima**? Dugo se nismo čuli!",
+        "pronunciation" : "≈ шта Има?",
+        "serbianCyrillic" : "Шта има?",
+        "serbianLatin" : "Šta ima?",
+        "usage" : "Самое частое приветствие-вопрос среди друзей. Отвечают «Evo, ništa» или «Ništa posebno»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "greeting",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Not much.",
+        "cueRU" : "Да так, ничего.",
+        "exampleRU" : "— Что делаешь? — **Да так, ничего**, лежу, смотрю сериал.",
+        "exampleSR" : "— Šta radiš? — **Evo, ništa**, ležim i gledam seriju.",
+        "pronunciation" : "≈ Эво, нИшта.",
+        "serbianCyrillic" : "Ево, ништа.",
+        "serbianLatin" : "Evo, ništa.",
+        "usage" : "Стандартный ответ на «Šta ima?» и «Šta radiš?». «Evo» здесь — просто разговорный зачин."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "greeting",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "All great!",
+        "cueRU" : "Всё отлично!",
+        "exampleRU" : "— Как ты? — **Всё отлично**, а ты?",
+        "exampleSR" : "— Kako si? — **Sve pet**, a ti?",
+        "pronunciation" : "≈ свэ пэт!",
+        "serbianCyrillic" : "Све пет!",
+        "serbianLatin" : "Sve pet!",
+        "usage" : "«Pet» — пятёрка, высшая школьная оценка. «Sve pet» — всё на пять."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "greeting",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "What traffic! / What a crowd!",
+        "cueRU" : "Какие пробки! / Какая толпа!",
+        "exampleRU" : "**Какие пробки**, я целый час ехал через Газелу!",
+        "exampleSR" : "**Kakva gužva**, ceo sat sam se vozio preko Gazele!",
+        "pronunciation" : "≈ кАква гУжва!",
+        "serbianCyrillic" : "Каква гужва!",
+        "serbianLatin" : "Kakva gužva!",
+        "usage" : "«Gužva» — толпа, давка, пробка, суета. Главная тема белградского small talk: «Gužva je na Gazeli» — пробка на мосту Газела."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Take it easy, there's time.",
+        "cueRU" : "Спокойно, время есть.",
+        "exampleRU" : "Не беги, **спокойно, время есть**, поезд опаздывает.",
+        "exampleSR" : "Ne trči, **polako, ima vremena**, voz kasni.",
+        "pronunciation" : "≈ пОлако, Има врЭмэна.",
+        "serbianCyrillic" : "Полако, има времена.",
+        "serbianLatin" : "Polako, ima vremena.",
+        "usage" : "«Polako» — главный жизненный принцип Балкан. Опоздать к друзьям на 10–15 минут — норма, никто не обидится."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "softener",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "I'm so glad!",
+        "cueRU" : "Я так рад!",
+        "exampleRU" : "Ты получил работу? **Я так рад**!",
+        "exampleSR" : "Dobio si posao? **Baš mi je drago**!",
+        "pronunciation" : "≈ баш ми йэ дрАго!",
+        "serbianCyrillic" : "Баш ми је драго!",
+        "serbianLatin" : "Baš mi je drago!",
+        "usage" : "Радость за кого-то: «Baš mi je drago zbog tebe» — очень рад за тебя. От «drago mi je» при знакомстве отличает контекст и «baš»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "It annoys me.",
+        "cueRU" : "Меня это бесит.",
+        "exampleRU" : "**Меня бесит**, когда кто-то курит рядом со мной в кафе.",
+        "exampleSR" : "**Nervira me** kad neko puši pored mene u kafiću.",
+        "pronunciation" : "≈ нэрвИра мэ.",
+        "serbianCyrillic" : "Нервира ме.",
+        "serbianLatin" : "Nervira me.",
+        "usage" : "«Nervirati» — раздражать: «Nervira me ova buka» — меня бесит этот шум. По силе — между «раздражает» и «бесит»."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "emotion",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "If possible...",
+        "cueRU" : "Если можно...",
+        "exampleRU" : "Ещё одно пиво, **если можно**.",
+        "exampleSR" : "Još jedno pivo, **ako može**.",
+        "pronunciation" : "≈ Ако мОжэ...",
+        "serbianCyrillic" : "Ако може...",
+        "serbianLatin" : "Ako može...",
+        "usage" : "Сербский смягчитель просьбы: «Jednu kafu, ako može» звучит мягче и естественнее, чем голое «molim». Ответ — «Može!»"
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "softener",
+        "level:A2-B1"
+      ]
+    },
+    {
+      "fields" : {
+        "cueEN" : "Cheers!",
+        "cueRU" : "Будем! / За здоровье!",
+        "exampleRU" : "За новую квартиру — **будем**!",
+        "exampleSR" : "Za novi stan — **živeli**!",
+        "pronunciation" : "≈ жИвэли!",
+        "serbianCyrillic" : "Живели!",
+        "serbianLatin" : "Živeli!",
+        "usage" : "Тост: буквально «живите!». Чокаясь, обязательно смотрят друг другу в глаза — это важно."
+      },
+      "reverse" : true,
+      "tags" : [
+        "serbian",
+        "conversation",
+        "greeting",
+        "level:A2-B1"
+      ]
+    }
+  ],
+  "exportedAt" : "2026-12-04T12:00:00Z",
+  "formatVersion" : 2,
+  "name" : "Сербский 05 — Сленг и живая речь",
+  "newCardsPerDayLimit" : 6,
+  "noteTypeID" : "language.serbian.travel",
+  "reviewsPerDayLimit" : 0,
+  "schedulerType" : "language",
+  "summary" : "40 слов-связок, реакций, эмоций и белградского сленга, которых нет в учебниках: brate, opušteno, važi, ma daj, nema frke, smor. С живыми примерами и переводом."
+}

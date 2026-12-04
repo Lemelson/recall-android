@@ -1,9 +1,12 @@
 package com.recall.android.data
 
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.recall.android.data.local.EntityMappers.toDomain
 import com.recall.android.data.local.EntityMappers.toEntity
+import com.recall.android.data.local.RecallDatabase
 import com.recall.android.data.services.AndroidSpeechService
 import com.recall.android.data.services.WorkManagerReminderService
+import com.recall.android.domain.model.AIProvider
 import com.recall.android.domain.model.Card
 import com.recall.android.domain.model.CardContent
 import com.recall.android.domain.model.CardLearningState
@@ -13,12 +16,14 @@ import com.recall.android.domain.model.ReviewDirection
 import com.recall.android.domain.model.ReviewState
 import com.recall.android.domain.model.ReviewStateSnapshot
 import com.recall.android.domain.model.ThemeMode
+import com.recall.android.domain.model.TranscriptionProvider
 import com.recall.android.domain.model.UserSettings
 import com.recall.android.domain.scheduling.SchedulerConfig
 import com.recall.android.domain.scheduling.SchedulerIdentifier
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.lang.reflect.Proxy
 import java.time.LocalDateTime
 
 class DataServicesAndMappersTest {
@@ -106,7 +111,45 @@ class DataServicesAndMappersTest {
             hapticsEnabled = false,
             ttsAutoPlay = true,
             allowPublishing = true,
+            aiProvider = AIProvider.OPENROUTER,
+            anthropicModel = "claude-sonnet-5-5",
+            transcriptionProvider = TranscriptionProvider.OPENROUTER_WHISPER,
+            deepgramModel = "nova-3",
+            deepgramLanguageHints = "ru,sr,en",
         )
         assertEquals(settings, settings.toEntity().toDomain())
+    }
+
+    @Test
+    fun roomMigration1To2AddsAllFiveSettingsColumnsWithNonNullDefaults() {
+        assertEquals(1, RecallDatabase.MIGRATION_1_2.startVersion)
+        assertEquals(2, RecallDatabase.MIGRATION_1_2.endVersion)
+        assertEquals(2, RecallDatabase.DATABASE_VERSION)
+
+        val executedSql = mutableListOf<String>()
+        val recordingDb = Proxy.newProxyInstance(
+            SupportSQLiteDatabase::class.java.classLoader,
+            arrayOf(SupportSQLiteDatabase::class.java),
+        ) { _, method, args ->
+            if (method.name == "execSQL" && args != null && args.isNotEmpty()) {
+                executedSql += args[0] as String
+            }
+            null
+        } as SupportSQLiteDatabase
+
+        RecallDatabase.MIGRATION_1_2.migrate(recordingDb)
+
+        assertEquals(5, executedSql.size)
+        val expectedColumns = listOf(
+            "aiProviderRaw" to "'anthropic'",
+            "anthropicModel" to "'claude-opus-5-5'",
+            "transcriptionProviderRaw" to "'deepgram'",
+            "deepgramModel" to "'nova-3'",
+            "deepgramLanguageHints" to "'ru,en,sr'",
+        )
+        expectedColumns.forEachIndexed { idx, (column, defaultSql) ->
+            val sql = executedSql[idx]
+            assertTrue("Expected ALTER TABLE user_settings in: $sql", sql.startsWith("ALTER TABLE user_settings ADD COLUMN $column TEXT NOT NULL DEFAULT $defaultSql"))
+        }
     }
 }

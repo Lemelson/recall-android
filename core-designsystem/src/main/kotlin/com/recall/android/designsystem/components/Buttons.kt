@@ -26,7 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -37,7 +37,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.recall.android.designsystem.glass.GlassElevation
 import com.recall.android.designsystem.glass.LiquidGlassStyle
+import com.recall.android.designsystem.glass.liquidGlassShadow
 import com.recall.android.designsystem.glass.liquidGlassOverlay
 import com.recall.android.designsystem.glass.liquidGlassSurface
 import com.recall.android.designsystem.tokens.LocalRecallColors
@@ -73,7 +75,7 @@ fun RecallPrimaryButton(
     )
 
     val effectiveEnabled = enabled && !loading
-    val glassTint = resolvedTint.copy(alpha = if (palette.isDark) 0.86f else 0.92f)
+    val glassTint = resolvedTint.copy(alpha = if (palette.isDark) 0.90f else 0.96f)
 
     Box(
         modifier = modifier
@@ -84,12 +86,13 @@ fun RecallPrimaryButton(
                 scaleY = scale
             }
             .alpha(if (effectiveEnabled) 1f else 0.48f)
-            .shadow(
-                elevation = if (effectiveEnabled) 12.dp else 0.dp,
+            .liquidGlassShadow(
                 shape = shape,
-                ambientColor = resolvedTint.copy(alpha = 0.35f),
-                spotColor = resolvedTint.copy(alpha = 0.35f),
+                elevation = if (effectiveEnabled) GlassElevation.Raised else GlassElevation.Flat,
+                // Jewel glow: the button casts its own colour
+                color = resolvedTint.copy(alpha = if (palette.isDark) 0.42f else 0.36f),
             )
+            .clip(shape)
             .liquidGlassOverlay(
                 cornerRadius = cornerRadius,
                 tintColor = glassTint,
@@ -191,11 +194,9 @@ fun RecallSecondaryButton(
                 scaleY = scale
             }
             .alpha(if (enabled) 1f else 0.45f)
-            .shadow(
-                elevation = if (enabled) 8.dp else 0.dp,
+            .liquidGlassShadow(
                 shape = shape,
-                ambientColor = palette.glassShadow,
-                spotColor = palette.glassShadow,
+                elevation = if (enabled) GlassElevation.Resting else GlassElevation.Flat,
             )
             .liquidGlassSurface(style = style, shape = shape)
             .clickable(
@@ -281,11 +282,9 @@ fun RecallGlassIconButton(
                 scaleY = scale
             }
             .alpha(if (enabled) 1f else 0.40f)
-            .shadow(
-                elevation = if (enabled) 8.dp else 0.dp,
+            .liquidGlassShadow(
                 shape = CircleShape,
-                ambientColor = palette.glassShadow,
-                spotColor = palette.glassShadow,
+                elevation = if (enabled) GlassElevation.Resting else GlassElevation.Flat,
             )
             .liquidGlassSurface(style = style, shape = CircleShape)
             .semantics {
@@ -349,12 +348,16 @@ fun RecallDestructiveButton(
                 scaleY = scale
             }
             .alpha(if (enabled) 1f else 0.45f)
-            .shadow(
-                elevation = if (prominent && enabled) 10.dp else 4.dp,
+            .liquidGlassShadow(
                 shape = shape,
-                ambientColor = palette.error.copy(alpha = 0.28f),
-                spotColor = palette.error.copy(alpha = 0.28f),
+                elevation = when {
+                    !enabled -> GlassElevation.Flat
+                    prominent -> GlassElevation.Raised
+                    else -> GlassElevation.Resting
+                },
+                color = palette.error.copy(alpha = if (prominent) 0.34f else 0.16f),
             )
+            .clip(shape)
             .liquidGlassOverlay(
                 cornerRadius = cornerRadius,
                 tintColor = containerTint,

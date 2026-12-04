@@ -1,6 +1,9 @@
 package com.recall.android.data.di
 
 import android.content.Context
+import com.recall.android.data.ai.AnthropicAICardService
+import com.recall.android.data.ai.CompositeAICardService
+import com.recall.android.data.ai.DeepgramTranscriptionService
 import com.recall.android.data.ai.OpenRouterAICardService
 import com.recall.android.data.ai.RoomAIUsageTracker
 import com.recall.android.data.importers.AndroidAnkiApkgImporter
@@ -53,6 +56,8 @@ class RecallDataContainer(
     supabaseAnonKey: String? = null,
     bundledOpenRouterApiKey: String? = null,
     database: RecallDatabase? = null,
+    bundledAnthropicApiKey: String? = null,
+    bundledDeepgramApiKey: String? = null,
 ) {
     private val appContext: Context = context.applicationContext
     private val seedMutex = Mutex()
@@ -201,11 +206,34 @@ class RecallDataContainer(
 
     private val aiUsageTracker = RoomAIUsageTracker(this.database.aiUsageDao())
 
-    val aiCardService: AICardService = OpenRouterAICardService(
+    val anthropicAICardService: AnthropicAICardService = AnthropicAICardService(
+        keyStore = secureKeyStore,
+        usageTracker = aiUsageTracker,
+        modelProvider = { settingsRepository.getSettings().anthropicModel },
+        bundledApiKey = bundledAnthropicApiKey,
+    )
+
+    val openRouterAICardService: OpenRouterAICardService = OpenRouterAICardService(
         keyStore = secureKeyStore,
         usageTracker = aiUsageTracker,
         modelProvider = { settingsRepository.getSettings().openRouterModel },
         bundledApiKey = bundledOpenRouterApiKey,
+    )
+
+    val deepgramTranscriptionService: DeepgramTranscriptionService = DeepgramTranscriptionService(
+        keyStore = secureKeyStore,
+        usageTracker = aiUsageTracker,
+        modelProvider = { settingsRepository.getSettings().deepgramModel },
+        languageHintsProvider = { settingsRepository.getSettings().deepgramLanguageHints },
+        bundledApiKey = bundledDeepgramApiKey,
+    )
+
+    val aiCardService: AICardService = CompositeAICardService(
+        settingsProvider = { settingsRepository.getSettings() },
+        anthropicService = anthropicAICardService,
+        openRouterService = openRouterAICardService,
+        deepgramService = deepgramTranscriptionService,
+        usageTracker = aiUsageTracker,
     )
 
     val ankiApkgImporter: AnkiApkgImporter = AndroidAnkiApkgImporter(appContext)

@@ -1,12 +1,7 @@
 package com.recall.android.feature.editor
 
-import android.Manifest
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.media.MediaRecorder
-import android.os.Build
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -38,10 +33,8 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.StopCircle
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -70,12 +63,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import com.recall.android.designsystem.components.EmptyStateGlassCard
 import com.recall.android.designsystem.components.RecallGlassIconButton
 import com.recall.android.designsystem.components.RecallSecondaryButton
@@ -103,14 +94,12 @@ import com.recall.android.domain.repository.AICardService
 import com.recall.android.domain.repository.CardRepository
 import com.recall.android.domain.repository.DeckRepository
 import com.recall.android.domain.repository.HapticsService
+import com.recall.android.domain.repository.SettingsRepository
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.Locale
 import kotlin.math.roundToInt
 
 private enum class AIGenMode(val title: String) {
@@ -118,15 +107,14 @@ private enum class AIGenMode(val title: String) {
     PASTE("Paste text"),
 }
 
-private const val MAX_RECORDING_SECONDS = 300
-
 /**
  * AI Flashcard generator screen (1:1 parity with iOS `AICreateView`):
  * - Topic prompt ("Describe") or multi-block notes / PDF text ("Paste text")
  * - Card count slider (`5..100`)
  * - Note type selector (defaults to deck's blueprint, supports Basic, Language Triple, Serbian Travel, Cloze)
- * - Live remaining weekly quota badge
- * - Voice dictation via Android `RecognizerIntent` (instant) AND Whisper audio capture via [AICardService.transcribeAudio]
+ * - Active AI model badges (e.g. `Claude Opus 5.5` · `Deepgram Nova-3`) + live weekly quota badge
+ * - Spokenly-style one-tap Deepgram Nova-3 voice dictation via [AICardService.transcribeAudio]
+ *   plus instant Android `RecognizerIntent` fallback
  * - Cancelable generation overlay with live elapsed timer
  * - Automatic near-duplicate check via [DuplicateDetector] -> [DuplicateReviewSheet]
  */
@@ -139,16 +127,20 @@ fun AICreateScreen(
     aiCardService: AICardService,
     initialText: String? = null,
     hapticsService: HapticsService? = null,
+    settingsRepository: SettingsRepository? = null,
     onNavigateBack: () -> Unit,
     onCardsAdded: (count: Int) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val palette = LocalRecallColors.current
-    val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
     val deck by deckRepository.observeDeck(deckId).collectAsState(initial = null)
     val existingCards by cardRepository.observeCards(deckId).collectAsState(initial = emptyList())
+    val settings by remember(settingsRepository) {
+        settingsRepository?.observeSettings() ?: flowOf(null)
+    }.collectAsState(initial = null)
+    val modelBadges = remember(settings) { resolveActiveAIModelBadges(settings) }
 
     var quotaStatus by remember { mutableStateOf<AIQuotaStatus?>(null) }
     var mode by remember(initialText) {
@@ -176,12 +168,8 @@ fun AICreateScreen(
     var duplicateMatches by remember { mutableStateOf<List<DuplicateMatch>>(emptyList()) }
     var showDuplicateReview by remember { mutableStateOf(false) }
 
-    // Whisper audio recording + system speech dictation state
-    var isRecording by remember { mutableStateOf(false) }
-    var recordingElapsedSeconds by remember { mutableIntStateOf(0) }
-    var isTranscribing by remember { mutableStateOf(false) }
+    // Target input captured at recording start so transcripts land in the right field
     var dictationTargetMode by remember { mutableStateOf<AIGenMode?>(null) }
-    var recorderHolder by remember { mutableStateOf<AudioCaptureSession?>(null) }
 
     LaunchedEffect(Unit) {
         quotaStatus = runCatching { aiCardService.getQuotaStatus() }.getOrNull()
@@ -224,99 +212,37 @@ fun AICreateScreen(
         }
     }
 
-    fun stopWhisperRecordingAndTranscribe() {
-        val session = recorderHolder
-        recorderHolder = null
-        isRecording = false
-        val target = dictationTargetMode ?: mode
-        dictationTargetMode = null
-        if (session == null) return
-
-        val file = session.stopAndGetFile()
-        if (file == null || !file.exists() || file.length() == 0L) {
-            errorMessage = "Recording was empty — try speaking again."
-            return
-        }
-        hapticsService?.impact(HapticsService.Impact.LIGHT)
-        isTranscribing = true
-        errorMessage = null
-        scope.launch {
-            runCatching {
-                val bytes = withContext(Dispatchers.IO) {
-                    val data = file.readBytes()
-                    file.delete()
-                    data
-                }
-                aiCardService.transcribeAudio(bytes, mimeType = "audio/mp4")
-            }.onSuccess { result ->
-                isTranscribing = false
-                appendDictatedText(result.transcript, target)
+    val dictation = rememberSpokenlyDictationController(
+        aiCardService = aiCardService,
+        hapticsService = hapticsService,
+        quotaStatus = quotaStatus,
+        onBeforeStart = {
+            dictationTargetMode = mode
+            errorMessage = null
+        },
+        onTranscript = { transcript ->
+            val target = dictationTargetMode ?: mode
+            dictationTargetMode = null
+            appendDictatedText(transcript, target)
+        },
+        onError = { err ->
+            dictationTargetMode = null
+            errorMessage = err
+        },
+        onTranscribed = {
+            scope.launch {
                 quotaStatus = runCatching { aiCardService.getQuotaStatus() }.getOrNull()
-                hapticsService?.notify(HapticsService.Notify.SUCCESS)
-            }.onFailure { err ->
-                isTranscribing = false
-                errorMessage = err.message ?: "Voice transcription failed."
-                hapticsService?.notify(HapticsService.Notify.ERROR)
             }
-        }
-    }
-
-    // Live recording timer with auto-stop at cap
-    LaunchedEffect(isRecording) {
-        if (isRecording) {
-            recordingElapsedSeconds = 0
-            while (isRecording) {
-                delay(1_000L)
-                recordingElapsedSeconds += 1
-                if (recordingElapsedSeconds >= MAX_RECORDING_SECONDS) {
-                    stopWhisperRecordingAndTranscribe()
-                    break
-                }
-            }
-        }
-    }
+        },
+    )
 
     DisposableEffect(Unit) {
         onDispose {
             generationJob?.cancel()
-            recorderHolder?.cancelAndDelete()
-            recorderHolder = null
         }
     }
 
-    fun startWhisperRecording() {
-        val quota = quotaStatus
-        if (quota != null && !quota.hasPersonalKey && quota.isTranscriptionQuotaExceeded) {
-            errorMessage = "Weekly dictation allowance reached. Add a personal OpenRouter key in Settings or use device speech."
-            hapticsService?.notify(HapticsService.Notify.WARNING)
-            return
-        }
-        val target = mode
-        runCatching {
-            AudioCaptureSession.start(context)
-        }.onSuccess { session ->
-            recorderHolder = session
-            dictationTargetMode = target
-            isRecording = true
-            errorMessage = null
-            hapticsService?.impact(HapticsService.Impact.MEDIUM)
-        }.onFailure { err ->
-            errorMessage = "Couldn't start audio recording: ${err.message.orEmpty()}"
-            hapticsService?.notify(HapticsService.Notify.ERROR)
-        }
-    }
-
-    val audioPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-    ) { granted ->
-        if (granted) {
-            startWhisperRecording()
-        } else {
-            errorMessage = "Microphone permission is needed to record voice dictation."
-        }
-    }
-
-    // Native Android RecognizerIntent launcher (instant zero-quota speech-to-text)
+    // Native Android RecognizerIntent launcher (instant zero-quota speech-to-text fallback)
     val speechRecognizerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult(),
     ) { result ->
@@ -339,7 +265,7 @@ fun AICreateScreen(
         runCatching {
             speechRecognizerLauncher.launch(intent)
         }.onFailure {
-            errorMessage = "System voice recognition isn't available on this device. Use Whisper Dictate instead."
+            errorMessage = "System voice recognition isn't available on this device. Use ${modelBadges.sttLabel} dictation instead."
         }
     }
 
@@ -421,7 +347,7 @@ fun AICreateScreen(
         if (!canGenerate) return
         val quota = quotaStatus
         if (quota != null && !quota.hasPersonalKey && quota.isGenerationQuotaExceeded) {
-            errorMessage = "Weekly AI generation limit reached (${quota.weeklyGenerationLimit ?: 0} per week). Add a personal OpenRouter key in Settings to continue."
+            errorMessage = "Weekly AI generation limit reached (${quota.weeklyGenerationLimit ?: 0} per week). Add a personal API key in Settings -> AI to continue."
             hapticsService?.notify(HapticsService.Notify.WARNING)
             return
         }
@@ -505,7 +431,7 @@ fun AICreateScreen(
                 ) {
                     EmptyStateGlassCard(
                         title = "AI isn't set up",
-                        message = "AI card generation and Whisper dictation need an OpenRouter API key. Add yours in Settings -> AI — it takes a minute.",
+                        message = "AI card generation and Deepgram Nova-3 voice dictation need an Anthropic Claude, OpenRouter, or Deepgram API key. Add yours in Settings -> AI.",
                         icon = Icons.Rounded.AutoAwesome,
                     )
                 }
@@ -518,6 +444,12 @@ fun AICreateScreen(
                         .padding(RecallSpacing.m),
                     verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
                 ) {
+                    // Active AI & Voice model badges
+                    ActiveAIModelBadgeRow(
+                        llmLabel = modelBadges.llmLabel,
+                        sttLabel = modelBadges.sttLabel,
+                    )
+
                     // Mode segmented toggle: Describe / Paste text
                     Row(
                         modifier = Modifier
@@ -536,7 +468,7 @@ fun AICreateScreen(
                                     Color.Transparent
                                 },
                                 contentPadding = PaddingValues(vertical = 8.dp),
-                                onClick = if (!isRecording) {
+                                onClick = if (!dictation.isRecording) {
                                     {
                                         mode = option
                                         hapticsService?.selection()
@@ -666,54 +598,22 @@ fun AICreateScreen(
                         }
                     }
 
-                    // Voice Dictation controls (Whisper recording + Native Android speech recognizer)
-                    Row(
+                    // Spokenly-style Deepgram Nova-3 Voice Dictation + Android speech fallback
+                    SpokenlyDictationBar(
+                        controller = dictation,
+                        sttLabel = modelBadges.sttLabel,
+                        idleLabel = "Dictate",
+                        enabled = !isGenerating,
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
-                    ) {
-                        RecallSecondaryButton(
-                            text = when {
-                                isRecording -> "Stop (${formatTimer(recordingElapsedSeconds)})"
-                                isTranscribing -> "Transcribing…"
-                                else -> "Whisper Dictate"
-                            },
-                            icon = if (isRecording) Icons.Rounded.StopCircle else Icons.Rounded.Mic,
-                            tint = if (isRecording) palette.error else palette.accent,
-                            enabled = !isTranscribing,
-                            contentPadding = PaddingValues(horizontal = RecallSpacing.m, vertical = 9.dp),
-                            onClick = {
-                                if (isRecording) {
-                                    stopWhisperRecordingAndTranscribe()
-                                } else {
-                                    val hasPermission = ContextCompat.checkSelfPermission(
-                                        context,
-                                        Manifest.permission.RECORD_AUDIO,
-                                    ) == PackageManager.PERMISSION_GRANTED
-                                    if (hasPermission) {
-                                        startWhisperRecording()
-                                    } else {
-                                        audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                                    }
-                                }
-                            },
-                        )
-
-                        RecallGlassIconButton(
-                            icon = Icons.Rounded.RecordVoiceOver,
-                            contentDescription = "Quick Android voice dictation",
-                            enabled = !isRecording && !isTranscribing,
-                            onClick = { launchSystemVoiceDictation() },
-                        )
-
-                        if (isTranscribing) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
-                                strokeWidth = 2.dp,
-                                color = palette.accent,
+                        trailingContent = {
+                            RecallGlassIconButton(
+                                icon = Icons.Rounded.RecordVoiceOver,
+                                contentDescription = "Quick Android voice dictation",
+                                enabled = !dictation.isRecording && !dictation.isTranscribing && !isGenerating,
+                                onClick = { launchSystemVoiceDictation() },
                             )
-                        }
-                    }
+                        },
+                    )
 
                     // Note Type selector (including Serbian Travel!)
                     Column(verticalArrangement = Arrangement.spacedBy(RecallSpacing.xs)) {
@@ -905,7 +805,7 @@ fun AICreateScreen(
                     // Quota footnote
                     quotaStatus?.let { quota ->
                         val quotaNote = if (quota.hasPersonalKey) {
-                            "Requests use your personal OpenRouter key; Recall only tracks usage on this device."
+                            "Requests use your personal API key; Recall only tracks usage on this device."
                         } else {
                             val limit = quota.weeklyGenerationLimit
                             val remaining = if (limit != null) {
@@ -954,9 +854,9 @@ fun AICreateScreen(
                         CircularProgressIndicator(color = palette.accent)
                         Text(
                             text = if (generationElapsedSeconds < 30L) {
-                                "DeepSeek is writing your cards…"
+                                "${modelBadges.llmLabel} is writing your cards…"
                             } else {
-                                "DeepSeek is still reasoning on a privacy-preserving endpoint…"
+                                "${modelBadges.llmLabel} is still crafting detailed cards with examples…"
                             },
                             style = RecallTypography.body,
                             color = palette.textPrimary,
@@ -1024,59 +924,5 @@ private fun QuotaBadgePill(quota: AIQuotaStatus) {
             style = RecallTypography.caption2.copy(fontWeight = FontWeight.Bold),
             color = color,
         )
-    }
-}
-
-private fun formatTimer(totalSeconds: Int): String {
-    val safe = totalSeconds.coerceAtLeast(0)
-    return String.format(Locale.US, "%d:%02d", safe / 60, safe % 60)
-}
-
-/**
- * Lightweight Android `MediaRecorder` wrapper capturing M4A/AAC audio for Whisper transcription.
- */
-private class AudioCaptureSession private constructor(
-    private val recorder: MediaRecorder,
-    private val outputFile: File,
-) {
-    fun stopAndGetFile(): File? {
-        return try {
-            recorder.stop()
-            recorder.release()
-            outputFile
-        } catch (_: Exception) {
-            runCatching { recorder.release() }
-            outputFile.delete()
-            null
-        }
-    }
-
-    fun cancelAndDelete() {
-        runCatching { recorder.stop() }
-        runCatching { recorder.release() }
-        outputFile.delete()
-    }
-
-    companion object {
-        @Suppress("DEPRECATION")
-        fun start(context: Context): AudioCaptureSession {
-            val file = File(context.cacheDir, "ai_dictation_${System.currentTimeMillis()}.m4a")
-            val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                MediaRecorder(context)
-            } else {
-                MediaRecorder()
-            }
-            recorder.apply {
-                setAudioSource(MediaRecorder.AudioSource.MIC)
-                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
-                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
-                setAudioSamplingRate(16_000)
-                setAudioEncodingBitRate(64_000)
-                setOutputFile(file.absolutePath)
-                prepare()
-                start()
-            }
-            return AudioCaptureSession(recorder, file)
-        }
     }
 }

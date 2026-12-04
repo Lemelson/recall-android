@@ -5,10 +5,12 @@
       "fields" : {
         "cueEN" : "Hi!",
         "cueRU" : "Привет! (неформально)",
-        "pronunciation" : "≈ чао!",
+        "exampleRU" : "**Привет**, как ты? Давно не виделись!",
+        "exampleSR" : "**Ćao**, kako si? Dugo se nismo videli!",
+        "pronunciation" : "≈ чАо!",
         "serbianCyrillic" : "Ћао!",
         "serbianLatin" : "Ćao!",
-        "usage" : "С друзьями, ровесниками и в неформальной обстановке."
+        "usage" : "Главное неформальное «привет» и «пока» сразу (из итальянского ciao). С друзьями, ровесниками, молодым баристой. Со старшими и в учреждениях — «Dobar dan»."
       },
       "reverse" : true,
       "tags" : [
@@ -22,10 +24,12 @@
       "fields" : {
         "cueEN" : "Good morning!",
         "cueRU" : "Доброе утро!",
-        "pronunciation" : "≈ добро йутро!",
+        "exampleRU" : "**Доброе утро**, сосед! Опять дождь, да?",
+        "exampleSR" : "**Dobro jutro**, komšija! Opet kiša, a?",
+        "pronunciation" : "≈ дОбро йУтро!",
         "serbianCyrillic" : "Добро јутро!",
         "serbianLatin" : "Dobro jutro!",
-        "usage" : "Обычно до позднего утра."
+        "usage" : "Примерно до 10–11 утра. Сербы здороваются с соседями в подъезде и лифте — молча пройти мимо считается холодным."
       },
       "reverse" : true,
       "tags" : [
@@ -39,10 +43,12 @@
       "fields" : {
         "cueEN" : "Good afternoon!",
         "cueRU" : "Добрый день!",
-        "pronunciation" : "≈ добар дан!",
+        "exampleRU" : "**Добрый день**, у вас есть свежий хлеб?",
+        "exampleSR" : "**Dobar dan**, da li imate svež hleb?",
+        "pronunciation" : "≈ дОбар дан!",
         "serbianCyrillic" : "Добар дан!",
         "serbianLatin" : "Dobar dan!",
-        "usage" : "Безопасное нейтральное приветствие почти везде."
+        "usage" : "Самое безопасное приветствие: магазин, аптека, такси, учреждения — с позднего утра до вечера. Входя в маленький магазин, здороваются вслух со всеми."
       },
       "reverse" : true,
       "tags" : [
@@ -56,10 +62,12 @@
       "fields" : {
         "cueEN" : "Good evening!",
         "cueRU" : "Добрый вечер!",
-        "pronunciation" : "≈ добро вэчэ!",
+        "exampleRU" : "**Добрый вечер**, у вас есть свободный столик на двоих?",
+        "exampleSR" : "**Dobro veče**, imate li slobodan sto za dvoje?",
+        "pronunciation" : "≈ дОбро вЭчэ!",
         "serbianCyrillic" : "Добро вече!",
         "serbianLatin" : "Dobro veče!",
-        "usage" : "При встрече вечером."
+        "usage" : "После ~18:00. «Veče» — среднего рода, поэтому «dobro», а не «dobar»."
       },
       "reverse" : true,
       "tags" : [
@@ -73,10 +81,12 @@
       "fields" : {
         "cueEN" : "Goodbye!",
         "cueRU" : "До свидания!",
-        "pronunciation" : "≈ довиджэньа!",
+        "exampleRU" : "Спасибо вам, **до свидания**!",
+        "exampleSR" : "Hvala vam, **doviđenja**!",
+        "pronunciation" : "≈ довИджэньа!",
         "serbianCyrillic" : "Довиђења!",
         "serbianLatin" : "Doviđenja!",
-        "usage" : "Нейтральное и вежливое прощание."
+        "usage" : "Нейтральное прощание в магазине, такси, учреждении — сербы говорят его даже кассиру. С друзьями — «Ćao» или «Vidimo se»."
       },
       "reverse" : true,
       "tags" : [
@@ -90,10 +100,12 @@
       "fields" : {
         "cueEN" : "Please.",
         "cueRU" : "Пожалуйста.",
-        "pronunciation" : "≈ молим.",
+        "exampleRU" : "**Пожалуйста**, один хлеб и полкило сыра.",
+        "exampleSR" : "**Molim** vas, jedan hleb i pola kile sira.",
+        "pronunciation" : "≈ мОлим.",
         "serbianCyrillic" : "Молим.",
         "serbianLatin" : "Molim.",
-        "usage" : "Просьба или ответ, когда передаёте что-то."
+        "usage" : "Слово-мультитул: «пожалуйста» в просьбе и в ответ на «спасибо», «алло» по телефону и «что-что?» («Molim?»), если не расслышали."
       },
       "reverse" : true,
       "tags" : [
@@ -107,10 +119,12 @@
       "fields" : {
         "cueEN" : "Thank you.",
         "cueRU" : "Спасибо.",
-        "pronunciation" : "≈ хвала.",
+        "exampleRU" : "**Спасибо**, вы очень любезны.",
+        "exampleSR" : "**Hvala**, baš ste ljubazni.",
+        "pronunciation" : "≈ хвАла.",
         "serbianCyrillic" : "Хвала.",
         "serbianLatin" : "Hvala.",
-        "usage" : "Универсально."
+        "usage" : "Универсальное «спасибо». Теплее — «Hvala lepo» (буквально «спасибо красиво»), вежливо-формально — «Hvala vam»."
       },
       "reverse" : true,
       "tags" : [
@@ -124,10 +138,12 @@
       "fields" : {
         "cueEN" : "Thank you very much.",
         "cueRU" : "Большое спасибо.",
-        "pronunciation" : "≈ хвала пуно.",
+        "exampleRU" : "**Большое спасибо** за помощь, ты меня спас!",
+        "exampleSR" : "**Hvala puno** na pomoći, spasio si me!",
+        "pronunciation" : "≈ хвАла пУно.",
         "serbianCyrillic" : "Хвала пуно.",
         "serbianLatin" : "Hvala puno.",
-        "usage" : "Тёплая благодарность без излишней формальности."
+        "usage" : "Тёплое «большое спасибо» без официальности. В Белграде так же часто слышно «Hvala lepo» и «Hvala ti puno»."
       },
       "reverse" : true,
       "tags" : [
@@ -141,10 +157,12 @@
       "fields" : {
         "cueEN" : "You're welcome.",
         "cueRU" : "Не за что.",
-        "pronunciation" : "≈ нэма на чэму.",
+        "exampleRU" : "— Спасибо за кофе! — **Не за что**, следующий с тебя.",
+        "exampleSR" : "— Hvala za kafu! — **Nema na čemu**, sledeća je tvoja.",
+        "pronunciation" : "≈ нЭма на чЭму.",
         "serbianCyrillic" : "Нема на чему.",
         "serbianLatin" : "Nema na čemu.",
-        "usage" : "Ответ на благодарность."
+        "usage" : "Классический ответ на «hvala». Короче и разговорнее — просто «Molim» или сленговое «Nema frke»."
       },
       "reverse" : true,
       "tags" : [
@@ -158,10 +176,12 @@
       "fields" : {
         "cueEN" : "Excuse me. / Sorry.",
         "cueRU" : "Извините. (вежливо)",
-        "pronunciation" : "≈ извинитэ.",
+        "exampleRU" : "**Извините**, это очередь в кассу?",
+        "exampleSR" : "**Izvinite**, da li je ovo red za kasu?",
+        "pronunciation" : "≈ извИнитэ.",
         "serbianCyrillic" : "Извините.",
         "serbianLatin" : "Izvinite.",
-        "usage" : "К незнакомому человеку или нескольким людям."
+        "usage" : "Форма на «вы» (вежливая или к нескольким людям): незнакомцы, продавцы, старшие. Ей же привлекают внимание и просят пропустить в толпе."
       },
       "reverse" : true,
       "tags" : [
@@ -175,10 +195,12 @@
       "fields" : {
         "cueEN" : "Sorry.",
         "cueRU" : "Извини. (неформально)",
-        "pronunciation" : "≈ извини.",
+        "exampleRU" : "**Извини**, что опаздываю, была пробка на мосту.",
+        "exampleSR" : "**Izvini** što kasnim, bila je gužva na mostu.",
+        "pronunciation" : "≈ извИни.",
         "serbianCyrillic" : "Извини.",
         "serbianLatin" : "Izvini.",
-        "usage" : "К одному человеку на «ты»."
+        "usage" : "На «ты»: друзья, ровесники, дети. Если сомневаетесь — говорите «Izvinite»: лишняя вежливость в Сербии не обижает."
       },
       "reverse" : true,
       "tags" : [
@@ -192,10 +214,12 @@
       "fields" : {
         "cueEN" : "No problem.",
         "cueRU" : "Без проблем.",
-        "pronunciation" : "≈ нэма проблэма.",
+        "exampleRU" : "— Можешь подождать меня пять минут? — **Без проблем**.",
+        "exampleSR" : "— Možeš li da me sačekaš pet minuta? — **Nema problema**.",
+        "pronunciation" : "≈ нЭма проблЭма.",
         "serbianCyrillic" : "Нема проблема.",
         "serbianLatin" : "Nema problema.",
-        "usage" : "Неформально и дружелюбно."
+        "usage" : "Дружелюбное «без проблем». Сленговые синонимы — «Nema frke», «Opušteno»."
       },
       "reverse" : true,
       "tags" : [
@@ -209,10 +233,12 @@
       "fields" : {
         "cueEN" : "I don't speak Serbian well.",
         "cueRU" : "Я плохо говорю по-сербски.",
-        "pronunciation" : "≈ нэ говорим добро српски.",
+        "exampleRU" : "Извините, **я плохо говорю по-сербски**, можно помедленнее?",
+        "exampleSR" : "Izvinite, **ne govorim dobro srpski**, možete li polako?",
+        "pronunciation" : "≈ нэ гОворим дОбро сРпски.",
         "serbianCyrillic" : "Не говорим добро српски.",
         "serbianLatin" : "Ne govorim dobro srpski.",
-        "usage" : "Честно обозначить уровень языка."
+        "usage" : "Честно обозначает уровень. Сербы радуются любой попытке говорить по-сербски и сразу замедляют речь или переходят на английский/русский."
       },
       "reverse" : true,
       "tags" : [
@@ -226,10 +252,12 @@
       "fields" : {
         "cueEN" : "Do you speak English?",
         "cueRU" : "Вы говорите по-английски?",
-        "pronunciation" : "≈ да ли говоритэ энглэски?",
+        "exampleRU" : "Извините, **вы говорите по-английски**? Я ищу посольство.",
+        "exampleSR" : "Izvinite, **da li govorite engleski**? Tražim ambasadu.",
+        "pronunciation" : "≈ да ли гОворитэ Энглэски?",
         "serbianCyrillic" : "Да ли говорите енглески?",
         "serbianLatin" : "Da li govorite engleski?",
-        "usage" : "Вежливая форма к незнакомому человеку."
+        "usage" : "Вежливо, на «вы». Английский знает большинство молодых белградцев; со старшим поколением чаще выручает русский."
       },
       "reverse" : true,
       "tags" : [
@@ -243,10 +271,12 @@
       "fields" : {
         "cueEN" : "Do you speak Russian?",
         "cueRU" : "Вы говорите по-русски?",
-        "pronunciation" : "≈ да ли говоритэ руски?",
+        "exampleRU" : "**Вы говорите по-русски**? Мой сербский пока слабый.",
+        "exampleSR" : "**Da li govorite ruski**? Moj srpski je još slab.",
+        "pronunciation" : "≈ да ли гОворитэ рУски?",
         "serbianCyrillic" : "Да ли говорите руски?",
         "serbianLatin" : "Da li govorite ruski?",
-        "usage" : "Вежливая форма к незнакомому человеку."
+        "usage" : "Многие сербы старшего поколения учили русский в школе и понимают его лучше, чем английский."
       },
       "reverse" : true,
       "tags" : [
@@ -260,10 +290,12 @@
       "fields" : {
         "cueEN" : "I don't understand.",
         "cueRU" : "Я не понимаю.",
-        "pronunciation" : "≈ нэ разумэм.",
+        "exampleRU" : "Извините, **я не понимаю**, можете повторить?",
+        "exampleSR" : "Izvinite, **ne razumem**, možete li da ponovite?",
+        "pronunciation" : "≈ нэ разУмэм.",
         "serbianCyrillic" : "Не разумем.",
         "serbianLatin" : "Ne razumem.",
-        "usage" : "Коротко и естественно."
+        "usage" : "Коротко и естественно. Про конкретную фразу чаще говорят в прошедшем: «Nisam razumeo» (м.) / «Nisam razumela» (ж.) — я не понял(а)."
       },
       "reverse" : true,
       "tags" : [
@@ -277,10 +309,12 @@
       "fields" : {
         "cueEN" : "I understand.",
         "cueRU" : "Я понимаю.",
-        "pronunciation" : "≈ разумэм.",
+        "exampleRU" : "**Понимаю**, значит, сначала налево, потом прямо.",
+        "exampleSR" : "**Razumem**, znači prvo levo pa pravo.",
+        "pronunciation" : "≈ разУмэм.",
         "serbianCyrillic" : "Разумем.",
         "serbianLatin" : "Razumem.",
-        "usage" : "Подтверждение понимания."
+        "usage" : "Подтверждение понимания. Разговорно — «Jasno» (ясно) или сленговое «Kapiram» (вкурил)."
       },
       "reverse" : true,
       "tags" : [
@@ -294,10 +328,12 @@
       "fields" : {
         "cueEN" : "Could you repeat that?",
         "cueRU" : "Повторите, пожалуйста.",
-        "pronunciation" : "≈ можэтэ ли да поновитэ?",
+        "exampleRU" : "Извините, **можете повторить** адрес?",
+        "exampleSR" : "Izvinite, **možete li da ponovite** adresu?",
+        "pronunciation" : "≈ мОжэтэ ли да понОвитэ?",
         "serbianCyrillic" : "Можете ли да поновите?",
         "serbianLatin" : "Možete li da ponovite?",
-        "usage" : "Вежливая просьба."
+        "usage" : "«Možete li da + глагол» — стандартная вежливая просьба на «вы». На «ты»: «Možeš li da ponoviš?»"
       },
       "reverse" : true,
       "tags" : [
@@ -311,10 +347,12 @@
       "fields" : {
         "cueEN" : "Could you speak more slowly?",
         "cueRU" : "Говорите, пожалуйста, медленнее.",
-        "pronunciation" : "≈ можэтэ ли да говоритэ спорийэ?",
+        "exampleRU" : "**Можете говорить медленнее**? Я только учу сербский.",
+        "exampleSR" : "**Možete li da govorite sporije**? Tek učim srpski.",
+        "pronunciation" : "≈ мОжэтэ ли да гОворитэ спОрийэ?",
         "serbianCyrillic" : "Можете ли да говорите спорије?",
         "serbianLatin" : "Možete li da govorite sporije?",
-        "usage" : "Если речь слишком быстрая."
+        "usage" : "«Sporije» — сравнительная степень от «spor» (медленный). Ещё проще — «Polako, molim vas»: поймут сразу."
       },
       "reverse" : true,
       "tags" : [
@@ -328,10 +366,12 @@
       "fields" : {
         "cueEN" : "How do you say this in Serbian?",
         "cueRU" : "Как это сказать по-сербски?",
-        "pronunciation" : "≈ како сэ ово кажэ на српском?",
+        "exampleRU" : "**Как это сказать по-сербски**? Вот это зелёное, для салата.",
+        "exampleSR" : "**Kako se ovo kaže na srpskom**? Ovo zeleno, za salatu.",
+        "pronunciation" : "≈ кАко сэ Ово кАжэ на сРпском?",
         "serbianCyrillic" : "Како се ово каже на српском?",
         "serbianLatin" : "Kako se ovo kaže na srpskom?",
-        "usage" : "Показать на предмет или фразу."
+        "usage" : "Покажите на предмет — получите слово. Сербы обожают учить иностранцев, особенно крепким выражениям, — будьте готовы."
       },
       "reverse" : true,
       "tags" : [
@@ -345,10 +385,12 @@
       "fields" : {
         "cueEN" : "What does this word mean?",
         "cueRU" : "Что означает это слово?",
-        "pronunciation" : "≈ шта значи ова рэч?",
+        "exampleRU" : "**Что значит это слово** в меню — «каймак»?",
+        "exampleSR" : "**Šta znači ova reč** na meniju, «kajmak»?",
+        "pronunciation" : "≈ шта знАчи Ова рэч?",
         "serbianCyrillic" : "Шта значи ова реч?",
         "serbianLatin" : "Šta znači ova reč?",
-        "usage" : "Для уточнения значения."
+        "usage" : "«Reč» — слово (ж. р.: ova reč). Ложный друг: русская «речь» по-сербски — «govor»."
       },
       "reverse" : true,
       "tags" : [
@@ -362,10 +404,12 @@
       "fields" : {
         "cueEN" : "Could you write it down for me?",
         "cueRU" : "Можете мне это написать?",
-        "pronunciation" : "≈ можэтэ ли да ми то напишэтэ?",
+        "exampleRU" : "Я не всё запомнил, **можете мне это написать**?",
+        "exampleSR" : "Nisam sve zapamtio, **možete li da mi to napišete**?",
+        "pronunciation" : "≈ мОжэтэ ли да ми то напИшэтэ?",
         "serbianCyrillic" : "Можете ли да ми то напишете?",
         "serbianLatin" : "Možete li da mi to napišete?",
-        "usage" : "Полезно для адреса, цены или имени."
+        "usage" : "Спасает с адресами, ценами и именами. Если пишут кириллицей, а удобнее латиница, попросите «latinicom»."
       },
       "reverse" : true,
       "tags" : [
@@ -379,10 +423,12 @@
       "fields" : {
         "cueEN" : "How much does this cost?",
         "cueRU" : "Сколько это стоит?",
-        "pronunciation" : "≈ колико ово кошта?",
+        "exampleRU" : "**Сколько это стоит** — вот эта красная куртка?",
+        "exampleSR" : "**Koliko ovo košta**, ova crvena jakna?",
+        "pronunciation" : "≈ кОлико Ово кОшта?",
         "serbianCyrillic" : "Колико ово кошта?",
         "serbianLatin" : "Koliko ovo košta?",
-        "usage" : "Универсальный вопрос о цене."
+        "usage" : "Универсальный вопрос о цене. На рынке (pijaca) ещё говорят «Po čemu je...?» — «почём...?»."
       },
       "reverse" : true,
       "tags" : [
@@ -396,10 +442,12 @@
       "fields" : {
         "cueEN" : "Can I pay by card?",
         "cueRU" : "Можно заплатить картой?",
-        "pronunciation" : "≈ да ли могу да платим картицом?",
+        "exampleRU" : "**Можно заплатить картой**, или только наличными?",
+        "exampleSR" : "**Da li mogu da platim karticom**, ili samo keš?",
+        "pronunciation" : "≈ да ли мОгу да плАтим кАртицом?",
         "serbianCyrillic" : "Да ли могу да платим картицом?",
         "serbianLatin" : "Da li mogu da platim karticom?",
-        "usage" : "В магазине, кафе или такси."
+        "usage" : "Творительный падеж: kartica → karticom. Картой платят почти везде, но в маленьких кафанах, на рынке (pijaca) и в части такси — только наличные."
       },
       "reverse" : true,
       "tags" : [
@@ -413,10 +461,12 @@
       "fields" : {
         "cueEN" : "Can I pay in cash?",
         "cueRU" : "Можно заплатить наличными?",
-        "pronunciation" : "≈ да ли могу да платим готовином?",
+        "exampleRU" : "**Можно заплатить наличными**? У меня нет с собой карты.",
+        "exampleSR" : "**Da li mogu da platim gotovinom**? Nemam karticu kod sebe.",
+        "pronunciation" : "≈ да ли мОгу да плАтим готОвином?",
         "serbianCyrillic" : "Да ли могу да платим готовином?",
         "serbianLatin" : "Da li mogu da platim gotovinom?",
-        "usage" : "Когда способ оплаты неясен."
+        "usage" : "«Gotovina» — наличные, разговорно «keš». На рынке и в маленьких лавках наличные даже удобнее."
       },
       "reverse" : true,
       "tags" : [
@@ -430,10 +480,12 @@
       "fields" : {
         "cueEN" : "Do you have change?",
         "cueRU" : "У вас есть сдача?",
-        "pronunciation" : "≈ иматэ ли ситно?",
+        "exampleRU" : "Извините, **у вас будет сдача** с пяти тысяч?",
+        "exampleSR" : "Izvinite, **imate li sitno** od pet hiljada?",
+        "pronunciation" : "≈ Иматэ ли сИтно?",
         "serbianCyrillic" : "Имате ли ситно?",
         "serbianLatin" : "Imate li sitno?",
-        "usage" : "Когда платите крупной купюрой."
+        "usage" : "«Sitno» — мелочь и мелкие купюры. Кассиры и таксисты сами спросят это, если дать им 2000 или 5000 динаров."
       },
       "reverse" : true,
       "tags" : [
@@ -447,10 +499,12 @@
       "fields" : {
         "cueEN" : "I need a receipt.",
         "cueRU" : "Мне нужен чек.",
-        "pronunciation" : "≈ трэба ми рачун.",
+        "exampleRU" : "**Мне нужен чек** для фирмы, пожалуйста.",
+        "exampleSR" : "**Treba mi račun** za firmu, molim vas.",
+        "pronunciation" : "≈ трЭба ми рАчун.",
         "serbianCyrillic" : "Треба ми рачун.",
         "serbianLatin" : "Treba mi račun.",
-        "usage" : "В магазине; в ресторане эта же фраза значит «счёт»."
+        "usage" : "«Račun» — и чек в магазине, и счёт в ресторане, и банковский счёт. «Treba mi» = «мне нужно», как в русском: treba mi lekar, treba mi pomoć."
       },
       "reverse" : true,
       "tags" : [
@@ -464,10 +518,12 @@
       "fields" : {
         "cueEN" : "What time is it?",
         "cueRU" : "Который час?",
-        "pronunciation" : "≈ колико йэ сати?",
+        "exampleRU" : "Извините, **который час**? У меня сел телефон.",
+        "exampleSR" : "Izvinite, **koliko je sati**? Telefon mi se ispraznio.",
+        "pronunciation" : "≈ кОлико йэ сАти?",
         "serbianCyrillic" : "Колико је сати?",
         "serbianLatin" : "Koliko je sati?",
-        "usage" : "Нейтральный вопрос о времени."
+        "usage" : "Ответ: «Dva sata», «Pola tri» — это 2:30, как русское «полтретьего»."
       },
       "reverse" : true,
       "tags" : [
@@ -481,10 +537,12 @@
       "fields" : {
         "cueEN" : "What time do you open?",
         "cueRU" : "Во сколько вы открываетесь?",
-        "pronunciation" : "≈ у колико сати отваратэ?",
+        "exampleRU" : "**Во сколько вы открываетесь** в воскресенье?",
+        "exampleSR" : "**U koliko sati otvarate** u nedelju?",
+        "pronunciation" : "≈ у кОлико сАти Отваратэ?",
         "serbianCyrillic" : "У колико сати отварате?",
         "serbianLatin" : "U koliko sati otvarate?",
-        "usage" : "К магазину, кафе или сервису."
+        "usage" : "«U» + время: u osam — в восемь. Многие магазины открываются в 7–8 утра, по воскресеньям работают короче."
       },
       "reverse" : true,
       "tags" : [
@@ -498,10 +556,12 @@
       "fields" : {
         "cueEN" : "What time do you close?",
         "cueRU" : "Во сколько вы закрываетесь?",
-        "pronunciation" : "≈ у колико сати затваратэ?",
+        "exampleRU" : "**Во сколько вы закрываетесь** сегодня вечером?",
+        "exampleSR" : "**U koliko sati zatvarate** večeras?",
+        "pronunciation" : "≈ у кОлико сАти зАтваратэ?",
         "serbianCyrillic" : "У колико сати затварате?",
         "serbianLatin" : "U koliko sati zatvarate?",
-        "usage" : "К магазину, кафе или сервису."
+        "usage" : "Пара к «otvarate». Кафаны и бары по выходным работают допоздна — до 1–2 ночи."
       },
       "reverse" : true,
       "tags" : [
@@ -515,10 +575,12 @@
       "fields" : {
         "cueEN" : "I need this today.",
         "cueRU" : "Мне нужно это сегодня.",
-        "pronunciation" : "≈ трэба ми ово данас.",
+        "exampleRU" : "Можете починить телефон? **Мне это нужно сегодня**.",
+        "exampleSR" : "Da li možete da popravite telefon? **Treba mi ovo danas**.",
+        "pronunciation" : "≈ трЭба ми Ово дАнас.",
         "serbianCyrillic" : "Треба ми ово данас.",
         "serbianLatin" : "Treba mi ovo danas.",
-        "usage" : "Срок выполнения или покупки."
+        "usage" : "Сроки: danas — сегодня, sutra — завтра, prekosutra — послезавтра. С поправкой на балканское «polako»: «danas» может значить «к вечеру»."
       },
       "reverse" : true,
       "tags" : [
@@ -532,10 +594,12 @@
       "fields" : {
         "cueEN" : "I need this tomorrow.",
         "cueRU" : "Мне нужно это завтра.",
-        "pronunciation" : "≈ трэба ми ово сутра.",
+        "exampleRU" : "Не срочно, **мне это нужно завтра** до полудня.",
+        "exampleSR" : "Nije hitno, **treba mi ovo sutra** do podne.",
+        "pronunciation" : "≈ трЭба ми Ово сУтра.",
         "serbianCyrillic" : "Треба ми ово сутра.",
         "serbianLatin" : "Treba mi ovo sutra.",
-        "usage" : "Срок выполнения или покупки."
+        "usage" : "«Sutra ujutru» — завтра утром, «sutra do podne» — завтра до полудня."
       },
       "reverse" : true,
       "tags" : [
@@ -549,10 +613,12 @@
       "fields" : {
         "cueEN" : "I need this now.",
         "cueRU" : "Мне нужно это сейчас.",
-        "pronunciation" : "≈ трэба ми ово сада.",
+        "exampleRU" : "Простите, что тороплю, но **мне это нужно сейчас**.",
+        "exampleSR" : "Izvinite što žurim, ali **treba mi ovo sada**.",
+        "pronunciation" : "≈ трЭба ми Ово сАда.",
         "serbianCyrillic" : "Треба ми ово сада.",
         "serbianLatin" : "Treba mi ovo sada.",
-        "usage" : "Только когда действительно срочно."
+        "usage" : "Только когда реально срочно. Разговорно — «odmah» (сразу) или короткое «sad»."
       },
       "reverse" : true,
       "tags" : [
@@ -566,10 +632,12 @@
       "fields" : {
         "cueEN" : "Please wait five minutes.",
         "cueRU" : "Подождите пять минут, пожалуйста.",
-        "pronunciation" : "≈ сачэкайтэ пэт минута, молим.",
+        "exampleRU" : "**Подождите пять минут, пожалуйста**, я сейчас вернусь.",
+        "exampleSR" : "**Sačekajte pet minuta, molim**, odmah se vraćam.",
+        "pronunciation" : "≈ сачЭкайтэ пэт мИнута, мОлим.",
         "serbianCyrillic" : "Сачекајте пет минута, молим.",
         "serbianLatin" : "Sačekajte pet minuta, molim.",
-        "usage" : "Вежливая форма к незнакомому человеку."
+        "usage" : "Вежливо на «вы»; на «ты» — «Sačekaj». После чисел от 5 — родительный мн. ч.: pet minuta, deset dinara."
       },
       "reverse" : true,
       "tags" : [
@@ -583,10 +651,12 @@
       "fields" : {
         "cueEN" : "See you tomorrow.",
         "cueRU" : "Увидимся завтра.",
-        "pronunciation" : "≈ видимо сэ сутра.",
+        "exampleRU" : "Договорились, **увидимся завтра** у факультета.",
+        "exampleSR" : "Važi, **vidimo se sutra** ispred fakulteta.",
+        "pronunciation" : "≈ вИдимо сэ сУтра.",
         "serbianCyrillic" : "Видимо се сутра.",
         "serbianLatin" : "Vidimo se sutra.",
-        "usage" : "Неформальное прощание."
+        "usage" : "Неформальное прощание. Короче — «Vidimo se!», или «Čujemo se!» — спишемся/созвонимся."
       },
       "reverse" : true,
       "tags" : [
@@ -600,10 +670,12 @@
       "fields" : {
         "cueEN" : "A table for one, please.",
         "cueRU" : "Столик на одного, пожалуйста.",
-        "pronunciation" : "≈ сто за йэдну особу, молим.",
+        "exampleRU" : "Добрый день, **столик на одного, пожалуйста**, по возможности на улице.",
+        "exampleSR" : "Dobar dan, **sto za jednu osobu, molim**, po mogućstvu napolju.",
+        "pronunciation" : "≈ сто за йЭдну Особу, мОлим.",
         "serbianCyrillic" : "Сто за једну особу, молим.",
         "serbianLatin" : "Sto za jednu osobu, molim.",
-        "usage" : "В ресторане или кафе."
+        "usage" : "«Sto» — стол (ложный друг русского «сто»). На компанию: «za dvoje», «za troje» — на двоих, на троих."
       },
       "reverse" : true,
       "tags" : [
@@ -617,10 +689,12 @@
       "fields" : {
         "cueEN" : "Do you have a free table?",
         "cueRU" : "У вас есть свободный столик?",
-        "pronunciation" : "≈ иматэ ли слободан сто?",
+        "exampleRU" : "**У вас есть свободный столик** на веранде?",
+        "exampleSR" : "**Imate li slobodan sto** u bašti?",
+        "pronunciation" : "≈ Иматэ ли слОбодан сто?",
         "serbianCyrillic" : "Имате ли слободан сто?",
         "serbianLatin" : "Imate li slobodan sto?",
-        "usage" : "При входе в кафе или ресторан."
+        "usage" : "Летом спрашивайте «u bašti» (в летнем саду) или «napolju» (на улице) — в Белграде это лучшие места."
       },
       "reverse" : true,
       "tags" : [
@@ -634,10 +708,12 @@
       "fields" : {
         "cueEN" : "Could I have the menu, please?",
         "cueRU" : "Можно меню, пожалуйста?",
-        "pronunciation" : "≈ могу ли да добийэм йэловник, молим?",
+        "exampleRU" : "**Можно меню, пожалуйста**? И на английском, если есть.",
+        "exampleSR" : "**Mogu li da dobijem jelovnik, molim**? I na engleskom, ako imate.",
+        "pronunciation" : "≈ мОгу ли да дОбийэм йЭловник, мОлим?",
         "serbianCyrillic" : "Могу ли да добијем јеловник, молим?",
         "serbianLatin" : "Mogu li da dobijem jelovnik, molim?",
-        "usage" : "Нейтральная вежливая просьба."
+        "usage" : "«Mogu li da dobijem...» — «можно мне...», универсальная вежливая формула. Меню называют и «jelovnik», и «meni»."
       },
       "reverse" : true,
       "tags" : [
@@ -651,10 +727,12 @@
       "fields" : {
         "cueEN" : "What do you recommend?",
         "cueRU" : "Что вы рекомендуете?",
-        "pronunciation" : "≈ шта прэпоручуйэтэ?",
+        "exampleRU" : "Я здесь впервые, **что вы посоветуете**?",
+        "exampleSR" : "Prvi put sam ovde, **šta preporučujete**?",
+        "pronunciation" : "≈ шта прэпорУчуйэтэ?",
         "serbianCyrillic" : "Шта препоручујете?",
         "serbianLatin" : "Šta preporučujete?",
-        "usage" : "К официанту или продавцу."
+        "usage" : "К официанту или продавцу. В кафане обычно советуют домашнее: ćevapi, sarma, karađorđeva šnicla."
       },
       "reverse" : true,
       "tags" : [
@@ -668,10 +746,12 @@
       "fields" : {
         "cueEN" : "I would like a coffee.",
         "cueRU" : "Я бы хотел кофе.",
-        "pronunciation" : "≈ жэлэо бих кафу.",
+        "exampleRU" : "**Я бы хотел кофе** с молоком, пожалуйста.",
+        "exampleSR" : "**Želeo bih kafu** sa mlekom, molim.",
+        "pronunciation" : "≈ жЭлэо бих кАфу.",
         "serbianCyrillic" : "Желео бих кафу.",
         "serbianLatin" : "Želeo bih kafu.",
-        "usage" : "Форма от мужчины; женщина говорит «Želela bih»."
+        "usage" : "Вежливое «я бы хотел»: мужчина — «želeo bih», женщина — «želela bih». Просто «kafa» часто значит крепкий «domaća» (по-турецки) — для эспрессо уточните «espreso»."
       },
       "reverse" : true,
       "tags" : [
@@ -685,10 +765,12 @@
       "fields" : {
         "cueEN" : "One coffee, please.",
         "cueRU" : "Один кофе, пожалуйста.",
-        "pronunciation" : "≈ йэдну кафу, молим.",
+        "exampleRU" : "**Один кофе, пожалуйста**, с собой.",
+        "exampleSR" : "**Jednu kafu, molim**, za poneti.",
+        "pronunciation" : "≈ йЭдну кАфу, мОлим.",
         "serbianCyrillic" : "Једну кафу, молим.",
         "serbianLatin" : "Jednu kafu, molim.",
-        "usage" : "Короткий естественный заказ."
+        "usage" : "Винительный падеж: kafa → jednu kafu. Кофе с собой — «za poneti»."
       },
       "reverse" : true,
       "tags" : [
@@ -702,10 +784,12 @@
       "fields" : {
         "cueEN" : "One beer, please.",
         "cueRU" : "Одно пиво, пожалуйста.",
-        "pronunciation" : "≈ йэдно пиво, молим.",
+        "exampleRU" : "**Одно пиво, пожалуйста**, большое и холодное.",
+        "exampleSR" : "**Jedno pivo, molim**, veliko i hladno.",
+        "pronunciation" : "≈ йЭдно пИво, мОлим.",
         "serbianCyrillic" : "Једно пиво, молим.",
         "serbianLatin" : "Jedno pivo, molim.",
-        "usage" : "Короткий естественный заказ."
+        "usage" : "«Pivo» — среднего рода, поэтому «jedno». Размеры: malo (0,33) и veliko (0,5). Местные марки — Jelen, Lav, Zaječarsko."
       },
       "reverse" : true,
       "tags" : [
@@ -719,10 +803,12 @@
       "fields" : {
         "cueEN" : "A glass of water, please.",
         "cueRU" : "Стакан воды, пожалуйста.",
-        "pronunciation" : "≈ чашу водэ, молим.",
+        "exampleRU" : "**Стакан воды, пожалуйста**, обычной, из-под крана.",
+        "exampleSR" : "**Čašu vode, molim**, obične, iz česme.",
+        "pronunciation" : "≈ чАшу вОдэ, мОлим.",
         "serbianCyrillic" : "Чашу воде, молим.",
         "serbianLatin" : "Čašu vode, molim.",
-        "usage" : "Обычная вода; газированную уточняют отдельно."
+        "usage" : "Обычная вода — «obična voda» или «iz česme» (из-под крана); газированная — «kisela voda». К кофе воду часто приносят бесплатно."
       },
       "reverse" : true,
       "tags" : [
@@ -736,10 +822,12 @@
       "fields" : {
         "cueEN" : "Without sugar, please.",
         "cueRU" : "Без сахара, пожалуйста.",
-        "pronunciation" : "≈ бэз шэчэра, молим.",
+        "exampleRU" : "Один кофе по-турецки, **без сахара, пожалуйста**.",
+        "exampleSR" : "Jednu domaću kafu, **bez šećera, molim**.",
+        "pronunciation" : "≈ бэз шЭчэра, мОлим.",
         "serbianCyrillic" : "Без шећера, молим.",
         "serbianLatin" : "Bez šećera, molim.",
-        "usage" : "К напитку или блюду."
+        "usage" : "«Bez» + родительный: šećer → bez šećera, mleko → bez mleka. Домашний кофе иногда сразу варят сладким — говорите заранее."
       },
       "reverse" : true,
       "tags" : [
@@ -753,10 +841,12 @@
       "fields" : {
         "cueEN" : "No ice, please.",
         "cueRU" : "Без льда, пожалуйста.",
-        "pronunciation" : "≈ бэз лэда, молим.",
+        "exampleRU" : "Лимонад, **без льда, пожалуйста**.",
+        "exampleSR" : "Limunadu, **bez leda, molim**.",
+        "pronunciation" : "≈ бэз лЭда, мОлим.",
         "serbianCyrillic" : "Без леда, молим.",
         "serbianLatin" : "Bez leda, molim.",
-        "usage" : "К напитку."
+        "usage" : "«Led» — лёд, «bez leda» — без льда. Летом лёд кладут почти во все холодные напитки."
       },
       "reverse" : true,
       "tags" : [
@@ -770,10 +860,12 @@
       "fields" : {
         "cueEN" : "Is this spicy?",
         "cueRU" : "Это острое?",
-        "pronunciation" : "≈ да ли йэ ово льуто?",
+        "exampleRU" : "**Это острое**? Я плохо переношу острое.",
+        "exampleSR" : "**Da li je ovo ljuto**? Ne podnosim mnogo ljuto.",
+        "pronunciation" : "≈ да ли йэ Ово льУто?",
         "serbianCyrillic" : "Да ли је ово љуто?",
         "serbianLatin" : "Da li je ovo ljuto?",
-        "usage" : "О еде."
+        "usage" : "«Ljuto» — острое; «ljut» ещё значит «злой, сердитый». «Ljuti ajvar» и «ljute papričice» действительно жгучие."
       },
       "reverse" : true,
       "tags" : [
@@ -787,10 +879,12 @@
       "fields" : {
         "cueEN" : "I don't eat meat.",
         "cueRU" : "Я не ем мясо.",
-        "pronunciation" : "≈ нэ йэдэм мэсо.",
+        "exampleRU" : "**Я не ем мясо**, у вас есть что-нибудь постное?",
+        "exampleSR" : "**Ne jedem meso**, imate li nešto posno?",
+        "pronunciation" : "≈ нэ йЭдэм мЭсо.",
         "serbianCyrillic" : "Не једем месо.",
         "serbianLatin" : "Ne jedem meso.",
-        "usage" : "Не означает автоматически «веган»."
+        "usage" : "Не значит «веган». В кафане ищите «posno» (постное): без мяса, а часто и без молочного."
       },
       "reverse" : true,
       "tags" : [
@@ -804,10 +898,12 @@
       "fields" : {
         "cueEN" : "I'm allergic to nuts.",
         "cueRU" : "У меня аллергия на орехи.",
-        "pronunciation" : "≈ алэргичан сам на орашастэ плодовэ.",
+        "exampleRU" : "**У меня аллергия на орехи**, в этом пирожном есть орехи?",
+        "exampleSR" : "**Alergičan sam na orašaste plodove**, da li ima oraha u ovom kolaču?",
+        "pronunciation" : "≈ алЭргичан сам на орАшастэ плОдовэ.",
         "serbianCyrillic" : "Алергичан сам на орашасте плодове.",
         "serbianLatin" : "Alergičan sam na orašaste plodove.",
-        "usage" : "Форма от мужчины; женщина говорит «Alergična sam»."
+        "usage" : "Женщина говорит «alergična sam». После «na» — винительный падеж; разговорно часто просто «na orahe»."
       },
       "reverse" : true,
       "tags" : [
@@ -821,10 +917,12 @@
       "fields" : {
         "cueEN" : "The bill, please.",
         "cueRU" : "Счёт, пожалуйста.",
-        "pronunciation" : "≈ рачун, молим.",
+        "exampleRU" : "Извините, **счёт, пожалуйста**, мы немного торопимся.",
+        "exampleSR" : "Izvinite, **račun, molim**, malo žurimo.",
+        "pronunciation" : "≈ рАчун, мОлим.",
         "serbianCyrillic" : "Рачун, молим.",
         "serbianLatin" : "Račun, molim.",
-        "usage" : "Стандартная просьба в кафе или ресторане."
+        "usage" : "Счёт сам не принесут: торопить гостя у сербов невежливо, за кофе сидят часами. Нужно попросить — фразой или жестом «пишу в воздухе»."
       },
       "reverse" : true,
       "tags" : [
@@ -838,10 +936,12 @@
       "fields" : {
         "cueEN" : "Is service included?",
         "cueRU" : "Обслуживание включено?",
-        "pronunciation" : "≈ да ли йэ услуга укльучэна?",
+        "exampleRU" : "**Обслуживание включено** в цену?",
+        "exampleSR" : "**Da li je usluga uključena** u cenu?",
+        "pronunciation" : "≈ да ли йэ Услуга Укльучэна?",
         "serbianCyrillic" : "Да ли је услуга укључена?",
         "serbianLatin" : "Da li je usluga uključena?",
-        "usage" : "Уточнение перед чаевыми."
+        "usage" : "Чаевые не обязательны: округляют сумму или оставляют ~10%. Дать чаевые — сказать «Neka ostane» («оставьте себе»)."
       },
       "reverse" : true,
       "tags" : [
@@ -855,10 +955,12 @@
       "fields" : {
         "cueEN" : "I'm looking for this.",
         "cueRU" : "Я ищу это.",
-        "pronunciation" : "≈ тражим ово.",
+        "exampleRU" : "**Я ищу вот это** — у вас есть такая зарядка?",
+        "exampleSR" : "**Tražim ovo**, imate li ovakav punjač?",
+        "pronunciation" : "≈ трАжим Ово.",
         "serbianCyrillic" : "Тражим ово.",
         "serbianLatin" : "Tražim ovo.",
-        "usage" : "Можно показать фото или предмет."
+        "usage" : "«Tražiti» — искать (а не «требовать»). Покажите фото — фразу поймут в любом магазине."
       },
       "reverse" : true,
       "tags" : [
@@ -872,10 +974,12 @@
       "fields" : {
         "cueEN" : "Do you have another size?",
         "cueRU" : "У вас есть другой размер?",
-        "pronunciation" : "≈ иматэ ли другу вэличину?",
+        "exampleRU" : "Эти брюки мне тесноваты, **у вас есть другой размер**?",
+        "exampleSR" : "Ove pantalone su mi tesne, **imate li drugu veličinu**?",
+        "pronunciation" : "≈ Иматэ ли дрУгу вЭличину?",
         "serbianCyrillic" : "Имате ли другу величину?",
         "serbianLatin" : "Imate li drugu veličinu?",
-        "usage" : "Одежда или обувь."
+        "usage" : "«Veličina» — размер одежды; для обуви говорят «broj»: «Imate li broj veći?» — на размер больше?"
       },
       "reverse" : true,
       "tags" : [
@@ -889,10 +993,12 @@
       "fields" : {
         "cueEN" : "Can I try it on?",
         "cueRU" : "Можно примерить?",
-        "pronunciation" : "≈ могу ли да пробам?",
+        "exampleRU" : "Красивая куртка, **можно примерить**?",
+        "exampleSR" : "Lepa je ova jakna, **mogu li da probam**?",
+        "pronunciation" : "≈ мОгу ли да прОбам?",
         "serbianCyrillic" : "Могу ли да пробам?",
         "serbianLatin" : "Mogu li da probam?",
-        "usage" : "В магазине одежды."
+        "usage" : "«Probati» — и примерить, и попробовать на вкус. На рынке продавцы сами зовут: «Probajte!»"
       },
       "reverse" : true,
       "tags" : [
@@ -906,10 +1012,12 @@
       "fields" : {
         "cueEN" : "Where is the fitting room?",
         "cueRU" : "Где примерочная?",
-        "pronunciation" : "≈ гдэ йэ кабина за прэсвлачэньэ?",
+        "exampleRU" : "Извините, **где примерочная**?",
+        "exampleSR" : "Izvinite, **gde je kabina za presvlačenje**?",
+        "pronunciation" : "≈ гдэ йэ кабИна за прэсвлАчэньэ?",
         "serbianCyrillic" : "Где је кабина за пресвлачење?",
         "serbianLatin" : "Gde je kabina za presvlačenje?",
-        "usage" : "В магазине одежды."
+        "usage" : "Буквально «кабина для переодевания». В магазине поймут и коротко: «Gde je kabina?»"
       },
       "reverse" : true,
       "tags" : [
@@ -923,10 +1031,12 @@
       "fields" : {
         "cueEN" : "This is too small for me.",
         "cueRU" : "Это мне мало.",
-        "pronunciation" : "≈ ово ми йэ мало.",
+        "exampleRU" : "**Это мне мало**, мне нужен размер побольше.",
+        "exampleSR" : "**Ovo mi je malo**, treba mi veći broj.",
+        "pronunciation" : "≈ Ово ми йэ мАло.",
         "serbianCyrillic" : "Ово ми је мало.",
         "serbianLatin" : "Ovo mi je malo.",
-        "usage" : "Об одежде или обуви."
+        "usage" : "Дательный «mi» + наречие — как русское «мне мало». Про обувь естественнее «Tesne su mi» — жмут."
       },
       "reverse" : true,
       "tags" : [
@@ -940,10 +1050,12 @@
       "fields" : {
         "cueEN" : "This is too big for me.",
         "cueRU" : "Это мне велико.",
-        "pronunciation" : "≈ ово ми йэ вэлико.",
+        "exampleRU" : "**Это мне велико**, у вас есть размер поменьше?",
+        "exampleSR" : "**Ovo mi je veliko**, imate li manji broj?",
+        "pronunciation" : "≈ Ово ми йэ вЭлико.",
         "serbianCyrillic" : "Ово ми је велико.",
         "serbianLatin" : "Ovo mi je veliko.",
-        "usage" : "Об одежде или обуви."
+        "usage" : "Пара к «malo». Широко — «široko», длинно — «dugačko»."
       },
       "reverse" : true,
       "tags" : [
@@ -957,10 +1069,12 @@
       "fields" : {
         "cueEN" : "I'll take this.",
         "cueRU" : "Я возьму это.",
-        "pronunciation" : "≈ узэчу ово.",
+        "exampleRU" : "Хорошо, **я возьму это**, и один пакет, пожалуйста.",
+        "exampleSR" : "Dobro, **uzeću ovo**, i jednu kesu, molim.",
+        "pronunciation" : "≈ узЭчу Ово.",
         "serbianCyrillic" : "Узећу ово.",
         "serbianLatin" : "Uzeću ovo.",
-        "usage" : "Когда решили купить."
+        "usage" : "Слитное будущее время: uzeti + ću → uzeću. Звучит решительно и естественно на кассе."
       },
       "reverse" : true,
       "tags" : [
@@ -974,10 +1088,12 @@
       "fields" : {
         "cueEN" : "I'm just looking.",
         "cueRU" : "Я только смотрю.",
-        "pronunciation" : "≈ само глэдам.",
+        "exampleRU" : "Спасибо, **я пока только смотрю**.",
+        "exampleSR" : "Hvala, **samo gledam** za sada.",
+        "pronunciation" : "≈ сАмо глЭдам.",
         "serbianCyrillic" : "Само гледам.",
         "serbianLatin" : "Samo gledam.",
-        "usage" : "Вежливый ответ продавцу."
+        "usage" : "Вежливый ответ на «Mogu li da vam pomognem?». С «hvala» — и вас спокойно оставят смотреть."
       },
       "reverse" : true,
       "tags" : [
@@ -991,10 +1107,12 @@
       "fields" : {
         "cueEN" : "Do you have a bag?",
         "cueRU" : "У вас есть пакет?",
-        "pronunciation" : "≈ иматэ ли кэсу?",
+        "exampleRU" : "Я забыл сумку, **у вас есть пакет**?",
+        "exampleSR" : "Zaboravio sam torbu, **imate li kesu**?",
+        "pronunciation" : "≈ Иматэ ли кЭсу?",
         "serbianCyrillic" : "Имате ли кесу?",
         "serbianLatin" : "Imate li kesu?",
-        "usage" : "На кассе."
+        "usage" : "«Kesa» — пакет; в супермаркетах он платный, кассир спросит сам: «Treba li vam kesa?»"
       },
       "reverse" : true,
       "tags" : [
@@ -1008,10 +1126,12 @@
       "fields" : {
         "cueEN" : "Can I return this?",
         "cueRU" : "Можно это вернуть?",
-        "pronunciation" : "≈ могу ли да вратим ово?",
+        "exampleRU" : "**Можно это вернуть**? У меня есть чек.",
+        "exampleSR" : "**Mogu li da vratim ovo**? Imam račun.",
+        "pronunciation" : "≈ мОгу ли да врАтим Ово?",
         "serbianCyrillic" : "Могу ли да вратим ово?",
         "serbianLatin" : "Mogu li da vratim ovo?",
-        "usage" : "Возврат покупки."
+        "usage" : "Для возврата почти всегда нужен «račun» (чек); часто предлагают обмен или ваучер вместо денег."
       },
       "reverse" : true,
       "tags" : [
@@ -1025,10 +1145,12 @@
       "fields" : {
         "cueEN" : "I need a SIM card.",
         "cueRU" : "Мне нужна SIM-карта.",
-        "pronunciation" : "≈ трэба ми сим картица.",
+        "exampleRU" : "**Мне нужна SIM-карта** с интернетом на месяц.",
+        "exampleSR" : "**Treba mi SIM kartica** sa internetom za mesec dana.",
+        "pronunciation" : "≈ трЭба ми сим кАртица.",
         "serbianCyrillic" : "Треба ми СИМ картица.",
         "serbianLatin" : "Treba mi SIM kartica.",
-        "usage" : "В салоне связи или киоске."
+        "usage" : "Предоплаченные SIM продают операторы (mts, Yettel, A1) и киоски, нужен паспорт. Пополнение счёта — «dopuna»."
       },
       "reverse" : true,
       "tags" : [
@@ -1042,10 +1164,12 @@
       "fields" : {
         "cueEN" : "Can you help me?",
         "cueRU" : "Можете мне помочь?",
-        "pronunciation" : "≈ можэтэ ли да ми помогнэтэ?",
+        "exampleRU" : "Извините, **можете мне помочь** с этим чемоданом?",
+        "exampleSR" : "Izvinite, **možete li da mi pomognete** sa ovim koferom?",
+        "pronunciation" : "≈ мОжэтэ ли да ми пОмогнэтэ?",
         "serbianCyrillic" : "Можете ли да ми помогнете?",
         "serbianLatin" : "Možete li da mi pomognete?",
-        "usage" : "Универсальная вежливая просьба."
+        "usage" : "Универсальная вежливая просьба; «mi» — мне (дательный). На «ты»: «Možeš li da mi pomogneš?»"
       },
       "reverse" : true,
       "tags" : [
@@ -1059,10 +1183,12 @@
       "fields" : {
         "cueEN" : "Where is the city center?",
         "cueRU" : "Где находится центр?",
-        "pronunciation" : "≈ гдэ йэ цэнтар?",
+        "exampleRU" : "Извините, **где центр** — я в правильную сторону иду?",
+        "exampleSR" : "Izvinite, **gde je centar**, da li idem na pravu stranu?",
+        "pronunciation" : "≈ гдэ йэ цЭнтар?",
         "serbianCyrillic" : "Где је центар?",
         "serbianLatin" : "Gde je centar?",
-        "usage" : "Базовый вопрос о направлении."
+        "usage" : "В Белграде центр — Knez Mihailova, Terazije, Trg Republike; в Нови-Саде — Zmaj Jovina и Trg slobode. «Idem u grad» тоже значит «еду в центр»."
       },
       "reverse" : true,
       "tags" : [
@@ -1076,10 +1202,12 @@
       "fields" : {
         "cueEN" : "How do I get to the station?",
         "cueRU" : "Как добраться до вокзала?",
-        "pronunciation" : "≈ како да стигнэм до станицэ?",
+        "exampleRU" : "**Как добраться до вокзала** Прокоп отсюда?",
+        "exampleSR" : "**Kako da stignem do stanice** Prokop odavde?",
+        "pronunciation" : "≈ кАко да стИгнэм до стАницэ?",
         "serbianCyrillic" : "Како да стигнем до станице?",
         "serbianLatin" : "Kako da stignem do stanice?",
-        "usage" : "«Stanica» уточняется контекстом: автобусная или железнодорожная."
+        "usage" : "«Stanica» — и вокзал, и остановка; уточняйте: železnička (ж/д) или autobuska. Главный ж/д вокзал Белграда сейчас — «Prokop»."
       },
       "reverse" : true,
       "tags" : [
@@ -1093,10 +1221,12 @@
       "fields" : {
         "cueEN" : "Is it far?",
         "cueRU" : "Это далеко?",
-        "pronunciation" : "≈ да ли йэ далэко?",
+        "exampleRU" : "До крепости **далеко**?",
+        "exampleSR" : "**Da li je daleko** do tvrđave?",
+        "pronunciation" : "≈ да ли йэ далЭко?",
         "serbianCyrillic" : "Да ли је далеко?",
         "serbianLatin" : "Da li je daleko?",
-        "usage" : "После вопроса о месте."
+        "usage" : "Часто ответят «Ma blizu je, pet minuta» — сербские «пять минут» бывают и пятнадцатью."
       },
       "reverse" : true,
       "tags" : [
@@ -1110,10 +1240,12 @@
       "fields" : {
         "cueEN" : "Can I walk there?",
         "cueRU" : "Можно дойти пешком?",
-        "pronunciation" : "≈ да ли могу пэшкэ?",
+        "exampleRU" : "**Можно дойти пешком** до Калемегдана?",
+        "exampleSR" : "**Da li mogu peške** do Kalemegdana?",
+        "pronunciation" : "≈ да ли мОгу пЭшкэ?",
         "serbianCyrillic" : "Да ли могу пешке?",
         "serbianLatin" : "Da li mogu peške?",
-        "usage" : "Уточнение расстояния."
+        "usage" : "«Peške» — пешком. Ответ «Možete, ali je uzbrdo» — можно, но в гору: Белград холмистый."
       },
       "reverse" : true,
       "tags" : [
@@ -1127,10 +1259,12 @@
       "fields" : {
         "cueEN" : "To the left.",
         "cueRU" : "Налево.",
-        "pronunciation" : "≈ лэво.",
+        "exampleRU" : "На светофоре поверните **налево**.",
+        "exampleSR" : "Na semaforu skrenite **levo**.",
+        "pronunciation" : "≈ лЭво.",
         "serbianCyrillic" : "Лево.",
         "serbianLatin" : "Levo.",
-        "usage" : "Понимать или давать направление."
+        "usage" : "Налево/слева. Это сербский экавский вариант; в Боснии и Хорватии — «lijevo»."
       },
       "reverse" : true,
       "tags" : [
@@ -1144,10 +1278,12 @@
       "fields" : {
         "cueEN" : "To the right.",
         "cueRU" : "Направо.",
-        "pronunciation" : "≈ дэсно.",
+        "exampleRU" : "Аптека сразу **справа** от пекарни.",
+        "exampleSR" : "Apoteka je odmah **desno** od pekare.",
+        "pronunciation" : "≈ дЭсно.",
         "serbianCyrillic" : "Десно.",
         "serbianLatin" : "Desno.",
-        "usage" : "Понимать или давать направление."
+        "usage" : "Направо/справа: «skrenite desno» — поверните направо, «desno od» — справа от."
       },
       "reverse" : true,
       "tags" : [
@@ -1161,10 +1297,12 @@
       "fields" : {
         "cueEN" : "Straight ahead.",
         "cueRU" : "Прямо.",
-        "pronunciation" : "≈ право.",
+        "exampleRU" : "Идите **прямо** до конца улицы.",
+        "exampleSR" : "Idite **pravo** do kraja ulice.",
+        "pronunciation" : "≈ прАво.",
         "serbianCyrillic" : "Право.",
         "serbianLatin" : "Pravo.",
-        "usage" : "Понимать или давать направление."
+        "usage" : "«Samo pravo» — всё время прямо. Ещё «pravo» — право (юридическое) и разговорное «правильно, честно»."
       },
       "reverse" : true,
       "tags" : [
@@ -1178,10 +1316,12 @@
       "fields" : {
         "cueEN" : "At the next corner.",
         "cueRU" : "На следующем углу.",
-        "pronunciation" : "≈ на слэдэчэм углу.",
+        "exampleRU" : "Остановите **на следующем углу**, пожалуйста.",
+        "exampleSR" : "Stanite **na sledećem uglu**, molim vas.",
+        "pronunciation" : "≈ на слЭдэчэм Углу.",
         "serbianCyrillic" : "На следећем углу.",
         "serbianLatin" : "Na sledećem uglu.",
-        "usage" : "Ориентир в маршруте."
+        "usage" : "Местный падеж: ugao → na uglu. Удобно таксисту, чтобы остановил там, где надо."
       },
       "reverse" : true,
       "tags" : [
@@ -1195,10 +1335,12 @@
       "fields" : {
         "cueEN" : "Which bus goes to the center?",
         "cueRU" : "Какой автобус идёт в центр?",
-        "pronunciation" : "≈ койи аутобус идэ до цэнтра?",
+        "exampleRU" : "Извините, **какой автобус идёт в центр** отсюда?",
+        "exampleSR" : "Izvinite, **koji autobus ide do centra** odavde?",
+        "pronunciation" : "≈ кОйи Аутобус Идэ до цЭнтра?",
         "serbianCyrillic" : "Који аутобус иде до центра?",
         "serbianLatin" : "Koji autobus ide do centra?",
-        "usage" : "Вопрос о маршруте."
+        "usage" : "«Do» + родительный: centar → do centra. Городской транспорт в Белграде с 2025 года бесплатный — билет не нужен."
       },
       "reverse" : true,
       "tags" : [
@@ -1212,10 +1354,12 @@
       "fields" : {
         "cueEN" : "Where is the bus stop?",
         "cueRU" : "Где автобусная остановка?",
-        "pronunciation" : "≈ гдэ йэ аутобуска станица?",
+        "exampleRU" : "Извините, **где автобусная остановка** двадцать шестого маршрута?",
+        "exampleSR" : "Izvinite, **gde je autobuska stanica** za liniju dvadeset šest?",
+        "pronunciation" : "≈ гдэ йэ Аутобуска стАница?",
         "serbianCyrillic" : "Где је аутобуска станица?",
         "serbianLatin" : "Gde je autobuska stanica?",
-        "usage" : "Для городского транспорта."
+        "usage" : "Двусмысленно: и городская остановка, и автовокзал. Для остановки достаточно «stanica», для автовокзала — «glavna autobuska stanica»."
       },
       "reverse" : true,
       "tags" : [
@@ -1229,10 +1373,12 @@
       "fields" : {
         "cueEN" : "One ticket to Novi Sad, please.",
         "cueRU" : "Один билет до Нови-Сада, пожалуйста.",
-        "pronunciation" : "≈ йэдну карту до новог сада, молим.",
+        "exampleRU" : "**Один билет до Нови-Сада, пожалуйста**, на поезд в десять.",
+        "exampleSR" : "**Jednu kartu do Novog Sada, molim**, za voz u deset.",
+        "pronunciation" : "≈ йЭдну кАрту до нОвог сАда, мОлим.",
         "serbianCyrillic" : "Једну карту до Новог Сада, молим.",
         "serbianLatin" : "Jednu kartu do Novog Sada, molim.",
-        "usage" : "Название города меняет форму после «do»."
+        "usage" : "«Novi Sad» склоняется целиком: do Novog Sada, u Novom Sadu. Скоростной поезд Белград — Нови-Сад идёт около 35 минут."
       },
       "reverse" : true,
       "tags" : [
@@ -1246,10 +1392,12 @@
       "fields" : {
         "cueEN" : "Does this bus go to the center?",
         "cueRU" : "Этот автобус идёт до центра?",
-        "pronunciation" : "≈ да ли овай аутобус идэ до цэнтра?",
+        "exampleRU" : "Извините, **этот автобус идёт до центра**?",
+        "exampleSR" : "Izvinite, **da li ovaj autobus ide do centra**?",
+        "pronunciation" : "≈ да ли Овай Аутобус Идэ до цЭнтра?",
         "serbianCyrillic" : "Да ли овај аутобус иде до центра?",
         "serbianLatin" : "Da li ovaj autobus ide do centra?",
-        "usage" : "Перед посадкой."
+        "usage" : "Спросите водителя перед посадкой. Ответ «Ide, ide» — типичное сербское двойное «да-да»."
       },
       "reverse" : true,
       "tags" : [
@@ -1263,10 +1411,12 @@
       "fields" : {
         "cueEN" : "Where should I get off?",
         "cueRU" : "Где мне выходить?",
-        "pronunciation" : "≈ гдэ трэба да изаджэм?",
+        "exampleRU" : "Мне до Славии, **где мне выходить**?",
+        "exampleSR" : "Idem do Slavije, **gde treba da izađem**?",
+        "pronunciation" : "≈ гдэ трЭба да Изаджэм?",
         "serbianCyrillic" : "Где треба да изађем?",
         "serbianLatin" : "Gde treba da izađem?",
-        "usage" : "Попросить подсказать остановку."
+        "usage" : "«Izaći» — выйти. Попросите заранее: «Recite mi kad treba da izađem» — скажите, когда выходить."
       },
       "reverse" : true,
       "tags" : [
@@ -1280,10 +1430,12 @@
       "fields" : {
         "cueEN" : "Please call me a taxi.",
         "cueRU" : "Вызовите мне такси, пожалуйста.",
-        "pronunciation" : "≈ позовитэ ми такси, молим.",
+        "exampleRU" : "**Вызовите мне такси, пожалуйста**, я еду в аэропорт.",
+        "exampleSR" : "**Pozovite mi taksi, molim**, idem na aerodrom.",
+        "pronunciation" : "≈ позОвитэ ми тАкси, мОлим.",
         "serbianCyrillic" : "Позовите ми такси, молим.",
         "serbianLatin" : "Pozovite mi taksi, molim.",
-        "usage" : "В отеле или ресторане."
+        "usage" : "Такси в Белграде лучше вызывать через диспетчера или приложение: у вокзала и аэропорта «уличные» таксисты часто завышают цену."
       },
       "reverse" : true,
       "tags" : [
@@ -1297,10 +1449,12 @@
       "fields" : {
         "cueEN" : "I have a reservation under the name Artem.",
         "cueRU" : "У меня бронь на имя Артём.",
-        "pronunciation" : "≈ имам рэзэрвацийу на имэ артйом.",
+        "exampleRU" : "Добрый день, **у меня бронь на имя Артём**, на три ночи.",
+        "exampleSR" : "Dobar dan, **imam rezervaciju na ime Artjom**, za tri noći.",
+        "pronunciation" : "≈ Имам рэзэрвАцийу на Имэ артйОм.",
         "serbianCyrillic" : "Имам резервацију на име Артјом.",
         "serbianLatin" : "Imam rezervaciju na ime Artjom.",
-        "usage" : "Замените имя при необходимости."
+        "usage" : "«Na ime» + имя — на имя. Непривычное имя часто переспросят по буквам: «Kako se piše?»"
       },
       "reverse" : true,
       "tags" : [
@@ -1314,10 +1468,12 @@
       "fields" : {
         "cueEN" : "Can I check in?",
         "cueRU" : "Можно заселиться?",
-        "pronunciation" : "≈ да ли могу да сэ прийавим?",
+        "exampleRU" : "Я приехал раньше — **можно заселиться** сейчас?",
+        "exampleSR" : "Stigao sam ranije, **da li mogu da se prijavim** sada?",
+        "pronunciation" : "≈ да ли мОгу да сэ прИйавим?",
         "serbianCyrillic" : "Да ли могу да се пријавим?",
         "serbianLatin" : "Da li mogu da se prijavim?",
-        "usage" : "В отеле или апартаментах."
+        "usage" : "«Prijaviti se» — и заселиться, и зарегистрироваться. Иностранца нужно зарегистрировать (prijava boravka) в течение 24 часов — в отеле это делают за вас."
       },
       "reverse" : true,
       "tags" : [
@@ -1331,10 +1487,12 @@
       "fields" : {
         "cueEN" : "What time is check-out?",
         "cueRU" : "Во сколько выезд?",
-        "pronunciation" : "≈ у колико сати йэ одйава?",
+        "exampleRU" : "**Во сколько выезд** в воскресенье?",
+        "exampleSR" : "**U koliko sati je odjava** u nedelju?",
+        "pronunciation" : "≈ у кОлико сАти йэ Одйава?",
         "serbianCyrillic" : "У колико сати је одјава?",
         "serbianLatin" : "U koliko sati je odjava?",
-        "usage" : "Уточнить правила проживания."
+        "usage" : "«Odjava» — выезд, «prijava» — заселение. В апартаментах время часто гибкое — спросите хозяина."
       },
       "reverse" : true,
       "tags" : [
@@ -1348,10 +1506,12 @@
       "fields" : {
         "cueEN" : "What is the Wi-Fi password?",
         "cueRU" : "Какой пароль от Wi-Fi?",
-        "pronunciation" : "≈ койа йэ лозинка за вай-фай?",
+        "exampleRU" : "Извините, **какой пароль от Wi-Fi**?",
+        "exampleSR" : "Izvinite, **koja je lozinka za Wi-Fi**?",
+        "pronunciation" : "≈ кОйа йэ лОзинка за вай-фай?",
         "serbianCyrillic" : "Која је лозинка за Wi-Fi?",
         "serbianLatin" : "Koja je lozinka za Wi-Fi?",
-        "usage" : "В жилье, кафе или офисе."
+        "usage" : "«Lozinka» — пароль, разговорно — «šifra». В кафе пароль часто напечатан на чеке."
       },
       "reverse" : true,
       "tags" : [
@@ -1365,10 +1525,12 @@
       "fields" : {
         "cueEN" : "The air conditioning isn't working.",
         "cueRU" : "Кондиционер не работает.",
-        "pronunciation" : "≈ клима нэ ради.",
+        "exampleRU" : "Извините, в номере двести три **не работает кондиционер**.",
+        "exampleSR" : "Izvinite, **klima ne radi** u sobi dvesta tri.",
+        "pronunciation" : "≈ клИма нэ рАди.",
         "serbianCyrillic" : "Клима не ради.",
         "serbianLatin" : "Klima ne radi.",
-        "usage" : "Сообщить хозяину или на ресепшен."
+        "usage" : "«Klima» — кондиционер. «Ne radi» — не работает: подходит для лифта, душа, банкомата, чего угодно."
       },
       "reverse" : true,
       "tags" : [
@@ -1382,10 +1544,12 @@
       "fields" : {
         "cueEN" : "There is no hot water.",
         "cueRU" : "Нет горячей воды.",
-        "pronunciation" : "≈ нэма топлэ водэ.",
+        "exampleRU" : "**Нет горячей воды** с утра — бойлер включён?",
+        "exampleSR" : "**Nema tople vode** od jutros, da li je bojler uključen?",
+        "pronunciation" : "≈ нЭма тОплэ вОдэ.",
         "serbianCyrillic" : "Нема топле воде.",
         "serbianLatin" : "Nema tople vode.",
-        "usage" : "Сообщить о проблеме."
+        "usage" : "«Nema» + родительный: topla voda → nema tople vode. В старых домах воду греет «bojler» — сначала проверьте, включён ли он."
       },
       "reverse" : true,
       "tags" : [
@@ -1399,10 +1563,12 @@
       "fields" : {
         "cueEN" : "Could you send someone?",
         "cueRU" : "Можете кого-нибудь прислать?",
-        "pronunciation" : "≈ можэтэ ли да пошальэтэ нэкога?",
+        "exampleRU" : "В ванной течёт вода, **можете кого-нибудь прислать**?",
+        "exampleSR" : "Curi voda u kupatilu, **možete li da pošaljete nekoga**?",
+        "pronunciation" : "≈ мОжэтэ ли да пОшальэтэ нЭкога?",
         "serbianCyrillic" : "Можете ли да пошаљете некога?",
         "serbianLatin" : "Možete li da pošaljete nekoga?",
-        "usage" : "Чтобы устранить проблему в номере."
+        "usage" : "«Nekoga» — кого-нибудь (винительный). Для ресепшена, хозяина квартиры или сервиса."
       },
       "reverse" : true,
       "tags" : [
@@ -1416,10 +1582,12 @@
       "fields" : {
         "cueEN" : "I need a doctor.",
         "cueRU" : "Мне нужен врач.",
-        "pronunciation" : "≈ трэба ми лэкар.",
+        "exampleRU" : "Я плохо себя чувствую, **мне нужен врач**.",
+        "exampleSR" : "Ne osećam se dobro, **treba mi lekar**.",
+        "pronunciation" : "≈ трЭба ми лЭкар.",
         "serbianCyrillic" : "Треба ми лекар.",
         "serbianLatin" : "Treba mi lekar.",
-        "usage" : "При проблеме со здоровьем."
+        "usage" : "«Lekar» — врач, разговорно «doktor». С несерьёзным недугом сначала зайдите в аптеку — фармацевты охотно советуют."
       },
       "reverse" : true,
       "tags" : [
@@ -1433,10 +1601,12 @@
       "fields" : {
         "cueEN" : "My stomach hurts.",
         "cueRU" : "У меня болит живот.",
-        "pronunciation" : "≈ боли мэ стомак.",
+        "exampleRU" : "**У меня болит живот** с утра, у вас есть что-нибудь от этого?",
+        "exampleSR" : "**Boli me stomak** od jutros, imate li nešto za to?",
+        "pronunciation" : "≈ бОли мэ стОмак.",
         "serbianCyrillic" : "Боли ме стомак.",
         "serbianLatin" : "Boli me stomak.",
-        "usage" : "Можно заменить часть тела."
+        "usage" : "«Boli me» + часть тела: boli me glava, boli me grlo; во мн. ч. — «bole me leđa»."
       },
       "reverse" : true,
       "tags" : [
@@ -1450,10 +1620,12 @@
       "fields" : {
         "cueEN" : "I feel sick.",
         "cueRU" : "Мне плохо.",
-        "pronunciation" : "≈ лошэ ми йэ.",
+        "exampleRU" : "**Мне плохо**, мне надо сесть.",
+        "exampleSR" : "**Loše mi je**, moram da sednem.",
+        "pronunciation" : "≈ лОшэ ми йэ.",
         "serbianCyrillic" : "Лоше ми је.",
         "serbianLatin" : "Loše mi je.",
-        "usage" : "Общее плохое самочувствие."
+        "usage" : "Дательный «mi» + наречие, как русское «мне плохо». Тошнит — «Muka mi je»."
       },
       "reverse" : true,
       "tags" : [
@@ -1467,10 +1639,12 @@
       "fields" : {
         "cueEN" : "I'm allergic to penicillin.",
         "cueRU" : "У меня аллергия на пенициллин.",
-        "pronunciation" : "≈ алэргичан сам на пэницилин.",
+        "exampleRU" : "Просто чтобы вы знали: **у меня аллергия на пенициллин**.",
+        "exampleSR" : "Samo da znate, **alergičan sam na penicilin**.",
+        "pronunciation" : "≈ алЭргичан сам на пэницИлин.",
         "serbianCyrillic" : "Алергичан сам на пеницилин.",
         "serbianLatin" : "Alergičan sam na penicilin.",
-        "usage" : "Форма от мужчины; женщина говорит «Alergična sam»."
+        "usage" : "Женщина говорит «alergična sam». Скажите это врачу и в аптеке до того, как вам что-то выпишут."
       },
       "reverse" : true,
       "tags" : [
@@ -1484,10 +1658,12 @@
       "fields" : {
         "cueEN" : "Call an ambulance!",
         "cueRU" : "Вызовите скорую помощь!",
-        "pronunciation" : "≈ позовитэ хитну помоч!",
+        "exampleRU" : "Человек упал, **вызовите скорую**!",
+        "exampleSR" : "Čovek je pao, **pozovite hitnu pomoć**!",
+        "pronunciation" : "≈ позОвитэ хИтну пОмоч!",
         "serbianCyrillic" : "Позовите хитну помоћ!",
         "serbianLatin" : "Pozovite hitnu pomoć!",
-        "usage" : "Экстренная ситуация."
+        "usage" : "Скорая — 194, полиция — 192, пожарные — 193. Разговорно скорую называют просто «Hitna»."
       },
       "reverse" : true,
       "tags" : [
@@ -1501,10 +1677,12 @@
       "fields" : {
         "cueEN" : "I lost my passport.",
         "cueRU" : "Я потерял паспорт.",
-        "pronunciation" : "≈ изгубио сам пасош.",
+        "exampleRU" : "**Я потерял паспорт**, где ближайший полицейский участок?",
+        "exampleSR" : "**Izgubio sam pasoš**, gde je najbliža policijska stanica?",
+        "pronunciation" : "≈ изгУбио сам пАсош.",
         "serbianCyrillic" : "Изгубио сам пасош.",
         "serbianLatin" : "Izgubio sam pasoš.",
-        "usage" : "Форма от мужчины; женщина говорит «Izgubila sam»."
+        "usage" : "Женщина говорит «izgubila sam». Сначала — в полицию за справкой, потом в посольство за документом на возвращение."
       },
       "reverse" : true,
       "tags" : [
@@ -1518,10 +1696,12 @@
       "fields" : {
         "cueEN" : "Call the police!",
         "cueRU" : "Позовите полицию!",
-        "pronunciation" : "≈ позовитэ полицийу!",
+        "exampleRU" : "У меня украли кошелёк, **позовите полицию**!",
+        "exampleSR" : "Neko mi je ukrao novčanik, **pozovite policiju**!",
+        "pronunciation" : "≈ позОвитэ полИцийу!",
         "serbianCyrillic" : "Позовите полицију!",
         "serbianLatin" : "Pozovite policiju!",
-        "usage" : "Только при реальной угрозе или происшествии."
+        "usage" : "Полиция — 192. Повелительное на «вы»; на «ты» — «Pozovi policiju!»."
       },
       "reverse" : true,
       "tags" : [
@@ -1532,12 +1712,12 @@
       ]
     }
   ],
-  "exportedAt" : "2026-07-12T20:40:00Z",
+  "exportedAt" : "2026-12-04T12:00:00Z",
   "formatVersion" : 2,
   "name" : "Сербский 01 — Поездка и бытовые ситуации",
   "newCardsPerDayLimit" : 10,
   "noteTypeID" : "language.serbian.travel",
   "reviewsPerDayLimit" : 0,
   "schedulerType" : "language",
-  "summary" : "90 двусторонних фраз для вежливости, кафе, магазинов, транспорта, жилья и экстренных ситуаций. RU + EN → сербская кириллица + Latinica + озвучка."
+  "summary" : "90 двусторонних фраз для вежливости, кафе, магазинов, транспорта, жилья и экстренных ситуаций. Каждая карточка: кириллица + Latinica, чтение с ударением, живой пример из Белграда с переводом и пояснение."
 }

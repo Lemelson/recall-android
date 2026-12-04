@@ -140,6 +140,34 @@ data class ReviewLog(
 )
 
 @Serializable
+enum class AIProvider(val rawValue: String, val displayName: String) {
+    @SerialName("anthropic")
+    ANTHROPIC("anthropic", "Claude API (Anthropic)"),
+
+    @SerialName("openrouter")
+    OPENROUTER("openrouter", "OpenRouter");
+
+    companion object {
+        fun fromRaw(raw: String): AIProvider =
+            entries.firstOrNull { it.rawValue.equals(raw, ignoreCase = true) } ?: ANTHROPIC
+    }
+}
+
+@Serializable
+enum class TranscriptionProvider(val rawValue: String, val displayName: String) {
+    @SerialName("deepgram")
+    DEEPGRAM("deepgram", "Deepgram Nova-3 (Spokenly)"),
+
+    @SerialName("whisper")
+    OPENROUTER_WHISPER("whisper", "OpenRouter Whisper");
+
+    companion object {
+        fun fromRaw(raw: String): TranscriptionProvider =
+            entries.firstOrNull { it.rawValue.equals(raw, ignoreCase = true) } ?: DEEPGRAM
+    }
+}
+
+@Serializable
 data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val useDynamicColor: Boolean = true,
@@ -155,10 +183,18 @@ data class UserSettings(
     val hapticsEnabled: Boolean = true,
     val ttsAutoPlay: Boolean = false,
     val allowPublishing: Boolean = false,
+    val aiProvider: AIProvider = AIProvider.ANTHROPIC,
+    val anthropicModel: String = DEFAULT_ANTHROPIC_MODEL,
+    val transcriptionProvider: TranscriptionProvider = TranscriptionProvider.DEEPGRAM,
+    val deepgramModel: String = DEFAULT_DEEPGRAM_MODEL,
+    val deepgramLanguageHints: String = DEFAULT_DEEPGRAM_LANGUAGE_HINTS,
 ) {
     companion object {
         const val DEFAULT_OPENROUTER_MODEL = "deepseek/deepseek-v4-flash-0731"
         const val DEFAULT_TRANSCRIPTION_MODEL = "openai/whisper-large-v3-turbo"
+        const val DEFAULT_ANTHROPIC_MODEL = "claude-opus-5-5"
+        const val DEFAULT_DEEPGRAM_MODEL = "nova-3"
+        const val DEFAULT_DEEPGRAM_LANGUAGE_HINTS = "ru,en,sr"
     }
 }
 

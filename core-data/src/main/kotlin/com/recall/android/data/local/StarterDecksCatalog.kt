@@ -23,9 +23,10 @@ object StarterDecksCatalog {
     private data class SerbianDeckSpec(
         val id: String,
         val resourcePath: String,
-        val expectedCount: Int,
+        val expectedCount: Int? = null,
         val symbol: String,
         val tintHex: Long,
+        val optionalResource: Boolean = false,
     )
 
     private val serbianSpecs = listOf(
@@ -50,6 +51,22 @@ object StarterDecksCatalog {
             symbol = "heart.fill",
             tintHex = 0xE8537AL,
         ),
+        SerbianDeckSpec(
+            id = "serbian-04-city-life",
+            resourcePath = "serbian_decks/Serbian-04-CityLife.recalldeck",
+            expectedCount = null,
+            symbol = "building.2.fill",
+            tintHex = 0x10B981L,
+            optionalResource = true,
+        ),
+        SerbianDeckSpec(
+            id = "serbian-05-slang-and-flow",
+            resourcePath = "serbian_decks/Serbian-05-SlangAndFlow.recalldeck",
+            expectedCount = null,
+            symbol = "flame.fill",
+            tintHex = 0xF59E0BL,
+            optionalResource = true,
+        ),
     )
 
     val categories: List<CatalogCategory> = listOf(
@@ -70,7 +87,12 @@ object StarterDecksCatalog {
         for (spec in serbianSpecs) {
             try {
                 val stream = classLoader?.getResourceAsStream(spec.resourcePath)
-                    ?: error("Missing bundled resource ${spec.resourcePath}")
+                if (stream == null) {
+                    if (!spec.optionalResource) {
+                        failures += spec.id
+                    }
+                    continue
+                }
                 val rawJson = stream.bufferedReader(Charsets.UTF_8).use { it.readText() }
                 val payload = RecallDeckCodec.decodeFromString(rawJson)
                 validateSerbianPayload(payload, spec)
@@ -263,8 +285,15 @@ object StarterDecksCatalog {
         require(payload.schedulerType == SchedulerIdentifier.LANGUAGE.rawValue) {
             "Unexpected scheduler ${payload.schedulerType}"
         }
-        require(payload.cards.size == spec.expectedCount) {
-            "Expected ${spec.expectedCount} cards, found ${payload.cards.size}"
+        val expectedCount = spec.expectedCount
+        if (expectedCount != null) {
+            require(payload.cards.size == expectedCount) {
+                "Expected $expectedCount cards, found ${payload.cards.size}"
+            }
+        } else {
+            require(payload.cards.isNotEmpty()) {
+                "Expected non-empty deck for ${spec.id}"
+            }
         }
         val blueprint = requireNotNull(NoteTypeRegistry.shared.blueprint(NoteTypeIdentifier.SERBIAN_TRAVEL))
         val requiredKeys = blueprint.fields.filter { it.isRequired }.map { it.key }

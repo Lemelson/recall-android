@@ -5,10 +5,12 @@
       "fields" : {
         "cueEN" : "What's your name?",
         "cueRU" : "Как тебя зовут?",
-        "pronunciation" : "≈ како сэ зовэш?",
+        "exampleRU" : "Привет, я Марко. **Как тебя зовут**?",
+        "exampleSR" : "Ćao, ja sam Marko. **Kako se zoveš**?",
+        "pronunciation" : "≈ кАко сэ зОвэш?",
         "serbianCyrillic" : "Како се зовеш?",
         "serbianLatin" : "Kako se zoveš?",
-        "usage" : "К одному человеку на «ты»."
+        "usage" : "На «ты»; вежливо — «Kako se zovete?». Буквально «как ты себя зовёшь» — с возвратным «se»."
       },
       "reverse" : true,
       "tags" : [
@@ -22,10 +24,12 @@
       "fields" : {
         "cueEN" : "My name is Artem.",
         "cueRU" : "Меня зовут Артём.",
-        "pronunciation" : "≈ зовэм сэ артйом.",
+        "exampleRU" : "**Меня зовут Артём**, а это моя подруга Ана.",
+        "exampleSR" : "**Zovem se Artjom**, a ovo je moja drugarica Ana.",
+        "pronunciation" : "≈ зОвэм сэ артйОм.",
         "serbianCyrillic" : "Зовем се Артјом.",
         "serbianLatin" : "Zovem se Artjom.",
-        "usage" : "Замените имя при необходимости."
+        "usage" : "Можно проще: «Ja sam Artjom». Сербы любят сокращать имена: Marko станет «Mare», Ivan — «Ivke»."
       },
       "reverse" : true,
       "tags" : [
@@ -39,10 +43,12 @@
       "fields" : {
         "cueEN" : "Nice to meet you.",
         "cueRU" : "Очень приятно.",
-        "pronunciation" : "≈ драго ми йэ.",
+        "exampleRU" : "— Я Елена. — **Очень приятно**, Артём.",
+        "exampleSR" : "— Ja sam Jelena. — **Drago mi je**, Artjom.",
+        "pronunciation" : "≈ дрАго ми йэ.",
         "serbianCyrillic" : "Драго ми је.",
         "serbianLatin" : "Drago mi je.",
-        "usage" : "Стандартная реакция при знакомстве."
+        "usage" : "Стандартная реакция при знакомстве, с рукопожатием. Ответ — «I meni» (мне тоже)."
       },
       "reverse" : true,
       "tags" : [
@@ -56,10 +62,12 @@
       "fields" : {
         "cueEN" : "Where are you from?",
         "cueRU" : "Откуда ты?",
-        "pronunciation" : "≈ одаклэ си?",
+        "exampleRU" : "У тебя интересный акцент, **откуда ты**?",
+        "exampleSR" : "Imaš zanimljiv akcenat, **odakle si**?",
+        "pronunciation" : "≈ Одаклэ си?",
         "serbianCyrillic" : "Одакле си?",
         "serbianLatin" : "Odakle si?",
-        "usage" : "Неформально."
+        "usage" : "На «ты»; на «вы» — «Odakle ste?». Следом почти наверняка спросят, как вам Сербия."
       },
       "reverse" : true,
       "tags" : [
@@ -73,10 +81,12 @@
       "fields" : {
         "cueEN" : "I'm from Russia.",
         "cueRU" : "Я из России.",
-        "pronunciation" : "≈ йа сам из русийэ.",
+        "exampleRU" : "**Я из России**, но уже год живу в Нови-Саде.",
+        "exampleSR" : "**Ja sam iz Rusije**, ali već godinu dana živim u Novom Sadu.",
+        "pronunciation" : "≈ йа сам из рУсийэ.",
         "serbianCyrillic" : "Ја сам из Русије.",
         "serbianLatin" : "Ja sam iz Rusije.",
-        "usage" : "Нейтральный ответ."
+        "usage" : "«Iz» + родительный: Rusija → iz Rusije. Разговор обычно продолжается вопросом, нравится ли вам здесь."
       },
       "reverse" : true,
       "tags" : [
@@ -90,10 +100,12 @@
       "fields" : {
         "cueEN" : "Are you from Belgrade?",
         "cueRU" : "Ты из Белграда?",
-        "pronunciation" : "≈ да ли си из бэограда?",
+        "exampleRU" : "Ты говоришь как настоящий белградец, **ты из Белграда**?",
+        "exampleSR" : "Pričaš kao pravi Beograđanin, **da li si iz Beograda**?",
+        "pronunciation" : "≈ да ли си из бЭограда?",
         "serbianCyrillic" : "Да ли си из Београда?",
         "serbianLatin" : "Da li si iz Beograda?",
-        "usage" : "Неформально."
+        "usage" : "Разговорнее — «Jesi li iz Beograda?». Коренные гордо говорят: «Ja sam rođeni Beograđanin»."
       },
       "reverse" : true,
       "tags" : [
@@ -107,10 +119,12 @@
       "fields" : {
         "cueEN" : "I'm new to Serbia.",
         "cueRU" : "Я недавно в Сербии.",
-        "pronunciation" : "≈ нэдавно сам дошао у србийу.",
+        "exampleRU" : "**Я недавно приехал в Сербию**, поэтому ещё учу язык.",
+        "exampleSR" : "**Nedavno sam došao u Srbiju**, pa još učim jezik.",
+        "pronunciation" : "≈ нЭдавно сам дОшао у сРбийу.",
         "serbianCyrillic" : "Недавно сам дошао у Србију.",
         "serbianLatin" : "Nedavno sam došao u Srbiju.",
-        "usage" : "Форма от мужчины; женщина говорит «došla»."
+        "usage" : "Женщина говорит «došla sam». Куда — «u» + винительный (u Srbiju), где — местный (u Srbiji)."
       },
       "reverse" : true,
       "tags" : [
@@ -124,10 +138,12 @@
       "fields" : {
         "cueEN" : "I'm learning Serbian.",
         "cueRU" : "Я учу сербский.",
-        "pronunciation" : "≈ учим српски.",
+        "exampleRU" : "**Я учу сербский** уже три месяца, но падежей очень много!",
+        "exampleSR" : "**Učim srpski** već tri meseca, ali ima mnogo padeža!",
+        "pronunciation" : "≈ Учим сРпски.",
         "serbianCyrillic" : "Учим српски.",
         "serbianLatin" : "Učim srpski.",
-        "usage" : "Хороший мост к дальнейшему разговору."
+        "usage" : "Волшебная фраза: собеседник сразу замедлится и начнёт хвалить: «Super pričaš!»"
       },
       "reverse" : true,
       "tags" : [
@@ -141,10 +157,12 @@
       "fields" : {
         "cueEN" : "I only speak a little so far.",
         "cueRU" : "Я пока немного говорю.",
-        "pronunciation" : "≈ за сада говорим само мало.",
+        "exampleRU" : "Извини, **я пока говорю совсем немного**, но понимаю больше.",
+        "exampleSR" : "Izvini, **za sada govorim samo malo**, ali razumem više.",
+        "pronunciation" : "≈ за сАда гОворим сАмо мАло.",
         "serbianCyrillic" : "За сада говорим само мало.",
         "serbianLatin" : "Za sada govorim samo malo.",
-        "usage" : "Честно обозначить уровень."
+        "usage" : "«Za sada» — пока. В живой речи «pričati» часто вытесняет «govoriti»: «Pričam samo malo»."
       },
       "reverse" : true,
       "tags" : [
@@ -158,10 +176,12 @@
       "fields" : {
         "cueEN" : "I'm glad to meet you.",
         "cueRU" : "Рад познакомиться с тобой.",
-        "pronunciation" : "≈ драго ми йэ што смо сэ упознали.",
+        "exampleRU" : "Мне пора, **рад, что мы познакомились**!",
+        "exampleSR" : "Moram da idem, **drago mi je što smo se upoznali**!",
+        "pronunciation" : "≈ дрАго ми йэ што смо сэ упОзнали.",
         "serbianCyrillic" : "Драго ми је што смо се упознали.",
         "serbianLatin" : "Drago mi je što smo se upoznali.",
-        "usage" : "Тёплая завершающая фраза знакомства."
+        "usage" : "Тёплое прощание после знакомства. «Što» здесь — союз «что» (причина), а не вопрос."
       },
       "reverse" : true,
       "tags" : [
@@ -175,10 +195,12 @@
       "fields" : {
         "cueEN" : "Where do you live?",
         "cueRU" : "Где ты живёшь?",
-        "pronunciation" : "≈ гдэ живиш?",
+        "exampleRU" : "**Где ты живёшь** — на Врачаре или где-то дальше?",
+        "exampleSR" : "**Gde živiš**, na Vračaru ili negde dalje?",
+        "pronunciation" : "≈ гдэ жИвиш?",
         "serbianCyrillic" : "Где живиш?",
         "serbianLatin" : "Gde živiš?",
-        "usage" : "Неформально."
+        "usage" : "Отвечают обычно районом, часто с «na»: na Vračaru, na Dorćolu, na Novom Beogradu."
       },
       "reverse" : true,
       "tags" : [
@@ -192,10 +214,12 @@
       "fields" : {
         "cueEN" : "I live in Belgrade.",
         "cueRU" : "Я живу в Белграде.",
-        "pronunciation" : "≈ живим у бэограду.",
+        "exampleRU" : "**Я живу в Белграде**, но работаю на фирму из Берлина.",
+        "exampleSR" : "**Živim u Beogradu**, ali radim za firmu iz Berlina.",
+        "pronunciation" : "≈ жИвим у бЭограду.",
         "serbianCyrillic" : "Живим у Београду.",
         "serbianLatin" : "Živim u Beogradu.",
-        "usage" : "После «u» город стоит в местном падеже."
+        "usage" : "После «u» — местный падеж: Beograd → u Beogradu, Novi Sad → u Novom Sadu."
       },
       "reverse" : true,
       "tags" : [
@@ -209,10 +233,12 @@
       "fields" : {
         "cueEN" : "How long have you lived here?",
         "cueRU" : "Как давно ты здесь живёшь?",
-        "pronunciation" : "≈ колико дуго живиш овдэ?",
+        "exampleRU" : "**Как давно ты здесь живёшь**? Уже говоришь как местный!",
+        "exampleSR" : "**Koliko dugo živiš ovde**? Već pričaš kao lokalac!",
+        "pronunciation" : "≈ кОлико дУго жИвиш Овдэ?",
         "serbianCyrillic" : "Колико дуго живиш овде?",
         "serbianLatin" : "Koliko dugo živiš ovde?",
-        "usage" : "Неформальный small talk."
+        "usage" : "Ответы: «Godinu dana» — год, «Pola godine» — полгода, «Tek mesec dana» — всего месяц."
       },
       "reverse" : true,
       "tags" : [
@@ -226,10 +252,12 @@
       "fields" : {
         "cueEN" : "What do you do?",
         "cueRU" : "Чем ты занимаешься?",
-        "pronunciation" : "≈ чимэ сэ бавиш?",
+        "exampleRU" : "**Чем ты занимаешься**? Я программист.",
+        "exampleSR" : "**Čime se baviš**? Ja sam programer.",
+        "pronunciation" : "≈ чИмэ сэ бАвиш?",
         "serbianCyrillic" : "Чиме се бавиш?",
         "serbianLatin" : "Čime se baviš?",
-        "usage" : "О работе или основной деятельности."
+        "usage" : "Буквально «чем ты занимаешься» (творительный «čime»). Один из первых вопросов при знакомстве; вежливо — «Čime se bavite?»."
       },
       "reverse" : true,
       "tags" : [
@@ -243,10 +271,12 @@
       "fields" : {
         "cueEN" : "I'm working on my own project.",
         "cueRU" : "Я работаю над своим проектом.",
-        "pronunciation" : "≈ радим на свом пройэкту.",
+        "exampleRU" : "Я не в компании, **я работаю над своим проектом** — приложением для изучения языков.",
+        "exampleSR" : "Ne radim u firmi, **radim na svom projektu**, aplikaciji za učenje jezika.",
+        "pronunciation" : "≈ рАдим на свОм прОйэкту.",
         "serbianCyrillic" : "Радим на свом пројекту.",
         "serbianLatin" : "Radim na svom projektu.",
-        "usage" : "Нейтральный рассказ о себе."
+        "usage" : "«Raditi na» + местный падеж — работать над чем-то. Синонимы: «imam svoj biznis», «radim za sebe»."
       },
       "reverse" : true,
       "tags" : [
@@ -260,10 +290,12 @@
       "fields" : {
         "cueEN" : "I work remotely.",
         "cueRU" : "Я работаю удалённо.",
-        "pronunciation" : "≈ радим на дальину.",
+        "exampleRU" : "**Я работаю удалённо**, поэтому могу жить где угодно.",
+        "exampleSR" : "**Radim na daljinu**, pa mogu da živim bilo gde.",
+        "pronunciation" : "≈ рАдим на дальИну.",
         "serbianCyrillic" : "Радим на даљину.",
         "serbianLatin" : "Radim na daljinu.",
-        "usage" : "О формате работы."
+        "usage" : "Буквально «работаю на расстоянии». Синоним — «radim od kuće» (из дома); в IT-среде — «radim remote»."
       },
       "reverse" : true,
       "tags" : [
@@ -277,10 +309,12 @@
       "fields" : {
         "cueEN" : "Do you like Belgrade?",
         "cueRU" : "Тебе нравится Белград?",
-        "pronunciation" : "≈ да ли ти сэ свиджа бэоград?",
+        "exampleRU" : "Ты здесь уже месяц — **тебе нравится Белград**?",
+        "exampleSR" : "Već si mesec dana ovde, **da li ti se sviđa Beograd**?",
+        "pronunciation" : "≈ да ли ти сэ свИджа бЭоград?",
         "serbianCyrillic" : "Да ли ти се свиђа Београд?",
         "serbianLatin" : "Da li ti se sviđa Beograd?",
-        "usage" : "Неформально."
+        "usage" : "«Sviđati se» устроено как «нравиться»: кому — дательный (ti), что — именительный. Лучший ответ: «Obožavam ga!»"
       },
       "reverse" : true,
       "tags" : [
@@ -294,10 +328,12 @@
       "fields" : {
         "cueEN" : "How do you like Serbia?",
         "cueRU" : "Как тебе Сербия?",
-        "pronunciation" : "≈ како ти сэ свиджа србийа?",
+        "exampleRU" : "Ну, **как тебе Сербия** через месяц?",
+        "exampleSR" : "Pa, **kako ti se sviđa Srbija** posle mesec dana?",
+        "pronunciation" : "≈ кАко ти сэ свИджа сРбийа?",
         "serbianCyrillic" : "Како ти се свиђа Србија?",
         "serbianLatin" : "Kako ti se sviđa Srbija?",
-        "usage" : "Частый дружелюбный вопрос."
+        "usage" : "Самый частый вопрос иностранцу. Беспроигрышные ответы — про людей и еду: «Ljudi su super», «Hrana je odlična»."
       },
       "reverse" : true,
       "tags" : [
@@ -311,10 +347,12 @@
       "fields" : {
         "cueEN" : "Do you come here often?",
         "cueRU" : "Ты часто бываешь здесь?",
-        "pronunciation" : "≈ да ли чэсто долазиш овдэ?",
+        "exampleRU" : "Кофе отличный — **ты часто сюда приходишь**?",
+        "exampleSR" : "Kafa je odlična, **da li često dolaziš ovde**?",
+        "pronunciation" : "≈ да ли чЭсто дОлазиш Овдэ?",
         "serbianCyrillic" : "Да ли често долазиш овде?",
         "serbianLatin" : "Da li često dolaziš ovde?",
-        "usage" : "О месте, кафе или районе; без пикап-интонации."
+        "usage" : "Нормальный small talk о месте, кафе или районе; с подмигиванием звучит как клише-подкат."
       },
       "reverse" : true,
       "tags" : [
@@ -328,10 +366,12 @@
       "fields" : {
         "cueEN" : "How was your day?",
         "cueRU" : "Как прошёл твой день?",
-        "pronunciation" : "≈ како ти йэ прошао дан?",
+        "exampleRU" : "Привет, **как прошёл твой день** на работе?",
+        "exampleSR" : "Ćao, **kako ti je prošao dan** na poslu?",
+        "pronunciation" : "≈ кАко ти йэ прОшао дан?",
         "serbianCyrillic" : "Како ти је прошао дан?",
         "serbianLatin" : "Kako ti je prošao dan?",
-        "usage" : "Неформально и заботливо."
+        "usage" : "Заботливый вопрос другу или партнёру. Ответы: «Naporno» — тяжело, «Opušteno» — спокойно."
       },
       "reverse" : true,
       "tags" : [
@@ -345,10 +385,12 @@
       "fields" : {
         "cueEN" : "What do you like doing in your free time?",
         "cueRU" : "Что ты любишь делать в свободное время?",
-        "pronunciation" : "≈ шта волиш да радиш у слободно врэмэ?",
+        "exampleRU" : "**Что ты любишь делать в свободное время**? Я играю в баскетбол.",
+        "exampleSR" : "**Šta voliš da radiš u slobodno vreme**? Ja igram basket.",
+        "pronunciation" : "≈ шта вОлиш да рАдиш у слОбодно врЭмэ?",
         "serbianCyrillic" : "Шта волиш да радиш у слободно време?",
         "serbianLatin" : "Šta voliš da radiš u slobodno vreme?",
-        "usage" : "Открытый вопрос."
+        "usage" : "«Voleti da + глагол» — любить что-то делать. «Vreme» — и время, и погода."
       },
       "reverse" : true,
       "tags" : [
@@ -362,10 +404,12 @@
       "fields" : {
         "cueEN" : "What kind of music do you like?",
         "cueRU" : "Какая музыка тебе нравится?",
-        "pronunciation" : "≈ какву музику волиш?",
+        "exampleRU" : "**Какую музыку ты любишь** — рок или народняк?",
+        "exampleSR" : "**Kakvu muziku voliš**, rok ili narodnjake?",
+        "pronunciation" : "≈ кАкву мУзику вОлиш?",
         "serbianCyrillic" : "Какву музику волиш?",
         "serbianLatin" : "Kakvu muziku voliš?",
-        "usage" : "Неформально."
+        "usage" : "Винительный: muzika → kakvu muziku. Готовьтесь к спору о «narodnjaci» и турбо-фолке — их на Балканах любят и ненавидят одновременно."
       },
       "reverse" : true,
       "tags" : [
@@ -379,10 +423,12 @@
       "fields" : {
         "cueEN" : "What kind of movies do you like?",
         "cueRU" : "Какие фильмы ты любишь?",
-        "pronunciation" : "≈ каквэ филмовэ волиш?",
+        "exampleRU" : "**Какие фильмы ты любишь**? Давай что-нибудь посмотрим вечером.",
+        "exampleSR" : "**Kakve filmove voliš**? Hajde da gledamo nešto večeras.",
+        "pronunciation" : "≈ кАквэ фИлмовэ вОлиш?",
         "serbianCyrillic" : "Какве филмове волиш?",
         "serbianLatin" : "Kakve filmove voliš?",
-        "usage" : "Неформально."
+        "usage" : "Винительный мн. ч.: filmovi → filmove. Фильмы в Сербии показывают с субтитрами, без дубляжа."
       },
       "reverse" : true,
       "tags" : [
@@ -396,10 +442,12 @@
       "fields" : {
         "cueEN" : "Do you have any hobbies?",
         "cueRU" : "У тебя есть хобби?",
-        "pronunciation" : "≈ имаш ли нэки хоби?",
+        "exampleRU" : "Кроме работы, **у тебя есть какое-нибудь хобби**?",
+        "exampleSR" : "Osim posla, **imaš li neki hobi**?",
+        "pronunciation" : "≈ Имаш ли нЭки хОби?",
         "serbianCyrillic" : "Имаш ли неки хоби?",
         "serbianLatin" : "Imaš li neki hobi?",
-        "usage" : "Неформально."
+        "usage" : "«Neki» — какой-нибудь. Частые ответы: «teretana» (качалка), «fudbal», «pecanje» (рыбалка)."
       },
       "reverse" : true,
       "tags" : [
@@ -413,10 +461,12 @@
       "fields" : {
         "cueEN" : "I like traveling.",
         "cueRU" : "Я люблю путешествовать.",
-        "pronunciation" : "≈ волим да путуйэм.",
+        "exampleRU" : "**Я люблю путешествовать**, в следующем году еду в Черногорию.",
+        "exampleSR" : "**Volim da putujem**, sledeće godine idem u Crnu Goru.",
+        "pronunciation" : "≈ вОлим да пУтуйэм.",
         "serbianCyrillic" : "Волим да путујем.",
         "serbianLatin" : "Volim da putujem.",
-        "usage" : "Рассказ о себе."
+        "usage" : "«Da + настоящее время» вместо инфинитива — типично сербское: «volim da putujem» (в Хорватии — «volim putovati»)."
       },
       "reverse" : true,
       "tags" : [
@@ -430,10 +480,12 @@
       "fields" : {
         "cueEN" : "I like live music.",
         "cueRU" : "Я люблю живую музыку.",
-        "pronunciation" : "≈ волим музику уживо.",
+        "exampleRU" : "**Я люблю живую музыку** — пойдём в пятницу на сплав?",
+        "exampleSR" : "**Volim muziku uživo**, idemo li u petak na splav?",
+        "pronunciation" : "≈ вОлим мУзику Уживо.",
         "serbianCyrillic" : "Волим музику уживо.",
         "serbianLatin" : "Volim muziku uživo.",
-        "usage" : "Рассказ о себе."
+        "usage" : "«Uživo» — вживую. Летом живая музыка в Белграде — на «splavovi», плавучих клубах на Саве и Дунае."
       },
       "reverse" : true,
       "tags" : [
@@ -447,10 +499,12 @@
       "fields" : {
         "cueEN" : "I like trying new places.",
         "cueRU" : "Я люблю пробовать новые места.",
-        "pronunciation" : "≈ волим да откривам нова мэста.",
+        "exampleRU" : "**Я люблю открывать новые места** на Дорчоле.",
+        "exampleSR" : "**Volim da otkrivam nova mesta** po Dorćolu.",
+        "pronunciation" : "≈ вОлим да Откривам нОва мЭста.",
         "serbianCyrillic" : "Волим да откривам нова места.",
         "serbianLatin" : "Volim da otkrivam nova mesta.",
-        "usage" : "Естественнее буквального «пробовать места»."
+        "usage" : "«Otkrivati» — открывать для себя. Естественнее буквального «пробовать места»; «mesto» — и место, и заведение."
       },
       "reverse" : true,
       "tags" : [
@@ -464,10 +518,12 @@
       "fields" : {
         "cueEN" : "What's your favorite place in Belgrade?",
         "cueRU" : "Какое твоё любимое место в Белграде?",
-        "pronunciation" : "≈ койэ йэ твойэ омильэно мэсто у бэограду?",
+        "exampleRU" : "**Какое твоё любимое место в Белграде** для кофе?",
+        "exampleSR" : "**Koje je tvoje omiljeno mesto u Beogradu** za kafu?",
+        "pronunciation" : "≈ кОйэ йэ твОйэ Омильэно мЭсто у бЭограду?",
         "serbianCyrillic" : "Које је твоје омиљено место у Београду?",
         "serbianLatin" : "Koje je tvoje omiljeno mesto u Beogradu?",
-        "usage" : "Просьба о личной рекомендации."
+        "usage" : "«Omiljen» — любимый. Ожидайте Kalemegdan, Adu Ciganliju, Skadarliju или «мою кафану за углом»."
       },
       "reverse" : true,
       "tags" : [
@@ -481,10 +537,12 @@
       "fields" : {
         "cueEN" : "What would you recommend seeing?",
         "cueRU" : "Что посоветуешь посмотреть?",
-        "pronunciation" : "≈ шта прэпоручуйэш да видим?",
+        "exampleRU" : "У меня всего один день в Нови-Саде, **что посоветуешь посмотреть**?",
+        "exampleSR" : "Imam samo jedan dan u Novom Sadu, **šta preporučuješ da vidim**?",
+        "pronunciation" : "≈ шта прэпорУчуйэш да вИдим?",
         "serbianCyrillic" : "Шта препоручујеш да видим?",
         "serbianLatin" : "Šta preporučuješ da vidim?",
-        "usage" : "Неформально."
+        "usage" : "На «ты». Местные советуют неочевидное — спрашивайте их, а не путеводитель."
       },
       "reverse" : true,
       "tags" : [
@@ -498,10 +556,12 @@
       "fields" : {
         "cueEN" : "Tell me about it.",
         "cueRU" : "Расскажи мне об этом.",
-        "pronunciation" : "≈ причай ми о томэ.",
+        "exampleRU" : "Ты был на Exit? **Расскажи мне об этом**!",
+        "exampleSR" : "Bio si na Exitu? **Pričaj mi o tome**!",
+        "pronunciation" : "≈ прИчай ми о тОмэ.",
         "serbianCyrillic" : "Причај ми о томе.",
         "serbianLatin" : "Pričaj mi o tome.",
-        "usage" : "Показывает интерес к собеседнику."
+        "usage" : "«Pričati» — рассказывать; «o» + местный: o tome. Простой способ показать интерес и дать человеку говорить."
       },
       "reverse" : true,
       "tags" : [
@@ -515,10 +575,12 @@
       "fields" : {
         "cueEN" : "Really?",
         "cueRU" : "Правда?",
-        "pronunciation" : "≈ стварно?",
+        "exampleRU" : "— Я получил работу в Белграде! — **Правда**? Поздравляю!",
+        "exampleSR" : "— Dobio sam posao u Beogradu! — **Stvarno**? Čestitam!",
+        "pronunciation" : "≈ ствАрно?",
         "serbianCyrillic" : "Стварно?",
         "serbianLatin" : "Stvarno?",
-        "usage" : "Удивление или интерес."
+        "usage" : "Удивление или интерес. Синонимы в разговоре: «Ma daj?» (да ладно?), «Je l' moguće?»"
       },
       "reverse" : true,
       "tags" : [
@@ -532,10 +594,12 @@
       "fields" : {
         "cueEN" : "Seriously?",
         "cueRU" : "Серьёзно?",
-        "pronunciation" : "≈ озбильно?",
+        "exampleRU" : "**Серьёзно**? Ты никогда не пробовал чевапи?",
+        "exampleSR" : "**Ozbiljno**? Nikad nisi probao ćevape?",
+        "pronunciation" : "≈ Озбильно?",
         "serbianCyrillic" : "Озбиљно?",
         "serbianLatin" : "Ozbiljno?",
-        "usage" : "Сильнее, чем «Stvarno?»."
+        "usage" : "Сильнее, чем «Stvarno?», с ноткой недоверия. Утвердительное «Ozbiljno!» — «серьёзно, без шуток»."
       },
       "reverse" : true,
       "tags" : [
@@ -549,10 +613,12 @@
       "fields" : {
         "cueEN" : "Great!",
         "cueRU" : "Классно!",
-        "pronunciation" : "≈ супэр!",
+        "exampleRU" : "— В субботу едем на Аду. — **Классно**, я тоже!",
+        "exampleSR" : "— Idemo na Adu u subotu. — **Super**, idem i ja!",
+        "pronunciation" : "≈ сУпэр!",
         "serbianCyrillic" : "Супер!",
         "serbianLatin" : "Super!",
-        "usage" : "Очень частая положительная реакция."
+        "usage" : "Самая частая положительная реакция. По-белградски ещё «Gotivno!», «Kul!», «Odlično!»."
       },
       "reverse" : true,
       "tags" : [
@@ -566,10 +632,12 @@
       "fields" : {
         "cueEN" : "That's very interesting.",
         "cueRU" : "Очень интересно.",
-        "pronunciation" : "≈ баш занимльиво.",
+        "exampleRU" : "**Очень интересно**, я не знал, что у Белграда такая богатая история.",
+        "exampleSR" : "**Baš zanimljivo**, nisam znao da Beograd ima toliko istorije.",
+        "pronunciation" : "≈ баш занИмльиво.",
         "serbianCyrillic" : "Баш занимљиво.",
         "serbianLatin" : "Baš zanimljivo.",
-        "usage" : "Поддержать разговор."
+        "usage" : "«Baš» — усилитель «очень, прямо, вот прям»; одно из ключевых сербских словечек: baš lepo, baš dobro."
       },
       "reverse" : true,
       "tags" : [
@@ -581,12 +649,14 @@
     },
     {
       "fields" : {
-        "cueEN" : "I understand.",
-        "cueRU" : "Я понимаю.",
-        "pronunciation" : "≈ разумэм.",
-        "serbianCyrillic" : "Разумем.",
-        "serbianLatin" : "Razumem.",
-        "usage" : "Нейтральное подтверждение."
+        "cueEN" : "That makes sense.",
+        "cueRU" : "Логично. / Имеет смысл.",
+        "exampleRU" : "— Лучше пойдём пешком, везде пробки. — **Логично**.",
+        "exampleSR" : "— Bolje da idemo peške, svuda je gužva. — **Ima smisla**.",
+        "pronunciation" : "≈ Има смИсла.",
+        "serbianCyrillic" : "Има смисла.",
+        "serbianLatin" : "Ima smisla.",
+        "usage" : "Нейтральное согласие с доводом собеседника. Короче и разговорнее — «Logično» или «Jasno»."
       },
       "reverse" : true,
       "tags" : [
@@ -600,10 +670,12 @@
       "fields" : {
         "cueEN" : "Me too.",
         "cueRU" : "Я тоже.",
-        "pronunciation" : "≈ и йа.",
+        "exampleRU" : "— Обожаю бурек на завтрак. — **Я тоже**!",
+        "exampleSR" : "— Obožavam burek za doručak. — **I ja**!",
+        "pronunciation" : "≈ и йА.",
         "serbianCyrillic" : "И ја.",
         "serbianLatin" : "I ja.",
-        "usage" : "Согласие с опытом или предпочтением."
+        "usage" : "Согласие с опытом или вкусом. На отрицание — «Ni ja» (я тоже нет)."
       },
       "reverse" : true,
       "tags" : [
@@ -617,10 +689,12 @@
       "fields" : {
         "cueEN" : "Maybe.",
         "cueRU" : "Возможно.",
-        "pronunciation" : "≈ можда.",
+        "exampleRU" : "**Может быть**, загляну позже, посмотрим.",
+        "exampleSR" : "**Možda** svratim kasnije, videćemo.",
+        "pronunciation" : "≈ мОжда.",
         "serbianCyrillic" : "Можда.",
         "serbianLatin" : "Možda.",
-        "usage" : "Мягкий неопределённый ответ."
+        "usage" : "Мягкий неопределённый ответ. На приглашение «možda» нередко значит вежливое «нет»."
       },
       "reverse" : true,
       "tags" : [
@@ -634,10 +708,12 @@
       "fields" : {
         "cueEN" : "It depends.",
         "cueRU" : "Зависит от ситуации.",
-        "pronunciation" : "≈ зависи од ситуацийэ.",
+        "exampleRU" : "— Белград дорогой? — **Зависит от ситуации**, аренда — да.",
+        "exampleSR" : "— Da li je Beograd skup? — **Zavisi od situacije**, kirije jesu.",
+        "pronunciation" : "≈ зАвиси од ситуАцийэ.",
         "serbianCyrillic" : "Зависи од ситуације.",
         "serbianLatin" : "Zavisi od situacije.",
-        "usage" : "Когда нет простого ответа."
+        "usage" : "«Zavisiti od» + родительный, как в русском. Разговорно короче — «Zavisi»."
       },
       "reverse" : true,
       "tags" : [
@@ -651,10 +727,12 @@
       "fields" : {
         "cueEN" : "What are you doing this weekend?",
         "cueRU" : "Что ты делаешь на выходных?",
-        "pronunciation" : "≈ шта радиш за викэнд?",
+        "exampleRU" : "**Что делаешь на выходных**? Поедем на Фрушка-Гору?",
+        "exampleSR" : "**Šta radiš za vikend**? Idemo na Frušku goru?",
+        "pronunciation" : "≈ шта рАдиш за вИкэнд?",
         "serbianCyrillic" : "Шта радиш за викенд?",
         "serbianLatin" : "Šta radiš za vikend?",
-        "usage" : "Неформально."
+        "usage" : "«Za vikend» — на выходные. Ответ «Ništa posebno» (ничего особенного) — открытая дверь для приглашения."
       },
       "reverse" : true,
       "tags" : [
@@ -668,10 +746,12 @@
       "fields" : {
         "cueEN" : "Would you like to get coffee?",
         "cueRU" : "Хочешь выпить кофе?",
-        "pronunciation" : "≈ хочэш на кафу?",
+        "exampleRU" : "У меня перерыв в три — **пойдём на кофе**?",
+        "exampleSR" : "Imam pauzu u tri, **hoćeš na kafu**?",
+        "pronunciation" : "≈ хОчэш на кАфу?",
         "serbianCyrillic" : "Хоћеш на кафу?",
         "serbianLatin" : "Hoćeš na kafu?",
-        "usage" : "Естественное неформальное приглашение."
+        "usage" : "«Ići na kafu» — главный социальный ритуал: «на кофе» значит посидеть часа два и поговорить. Глагол «идти» опускают."
       },
       "reverse" : true,
       "tags" : [
@@ -685,10 +765,12 @@
       "fields" : {
         "cueEN" : "Are you free tomorrow?",
         "cueRU" : "Ты свободна завтра?",
-        "pronunciation" : "≈ да ли си слободна сутра?",
+        "exampleRU" : "**Ты свободна завтра** после работы?",
+        "exampleSR" : "**Da li si slobodna sutra** posle posla?",
+        "pronunciation" : "≈ да ли си слОбодна сУтра?",
         "serbianCyrillic" : "Да ли си слободна сутра?",
         "serbianLatin" : "Da li si slobodna sutra?",
-        "usage" : "К девушке; к мужчине «slobodan»."
+        "usage" : "К девушке; к мужчине — «slobodan». Мягче: «Imaš li vremena sutra?» — у тебя есть время завтра?"
       },
       "reverse" : true,
       "tags" : [
@@ -702,10 +784,12 @@
       "fields" : {
         "cueEN" : "We can text later.",
         "cueRU" : "Можем списаться позже.",
-        "pronunciation" : "≈ можэмо да сэ чуйэмо каснийэ.",
+        "exampleRU" : "Я сейчас занят, **можем списаться позже**?",
+        "exampleSR" : "Sad sam u gužvi, **možemo da se čujemo kasnije**?",
+        "pronunciation" : "≈ мОжэмо да сэ чУйэмо кАснийэ.",
         "serbianCyrillic" : "Можемо да се чујемо касније.",
         "serbianLatin" : "Možemo da se čujemo kasnije.",
-        "usage" : "Буквально шире: созвониться или списаться."
+        "usage" : "«Čuti se» — буквально «слышаться»: созвониться или списаться. «Čujemo se!» — типичная концовка разговора."
       },
       "reverse" : true,
       "tags" : [
@@ -719,10 +803,12 @@
       "fields" : {
         "cueEN" : "How can I find you on Instagram?",
         "cueRU" : "Как тебя найти в Instagram?",
-        "pronunciation" : "≈ како да тэ наджэм на инстаграму?",
+        "exampleRU" : "Было классно, **как тебя найти в Instagram**?",
+        "exampleSR" : "Bilo je super, **kako da te nađem na Instagramu**?",
+        "pronunciation" : "≈ кАко да тэ нАджэм на Инстаграму?",
         "serbianCyrillic" : "Како да те нађем на Инстаграму?",
         "serbianLatin" : "Kako da te nađem na Instagramu?",
-        "usage" : "Неформальный обмен контактами."
+        "usage" : "«Naći» — найти. В Сербии Instagram — главный способ обменяться контактами, раньше номера телефона."
       },
       "reverse" : true,
       "tags" : [
@@ -736,10 +822,12 @@
       "fields" : {
         "cueEN" : "Here's my number.",
         "cueRU" : "Вот мой номер.",
-        "pronunciation" : "≈ эво мог бройа.",
+        "exampleRU" : "**Вот мой номер**, напиши, когда будешь в городе.",
+        "exampleSR" : "**Evo mog broja**, javi se kad budeš u gradu.",
+        "pronunciation" : "≈ Эво мог брОйа.",
         "serbianCyrillic" : "Ево мог броја.",
         "serbianLatin" : "Evo mog broja.",
-        "usage" : "Передать контакт."
+        "usage" : "«Evo» — «вот» (передаю тебе). Родственные: «eto» — вот видишь, «eno» — вон там."
       },
       "reverse" : true,
       "tags" : [
@@ -753,10 +841,12 @@
       "fields" : {
         "cueEN" : "See you later.",
         "cueRU" : "Увидимся позже.",
-        "pronunciation" : "≈ видимо сэ каснийэ.",
+        "exampleRU" : "Схожу в магазин, **увидимся позже**!",
+        "exampleSR" : "Idem do prodavnice, **vidimo se kasnije**!",
+        "pronunciation" : "≈ вИдимо сэ кАснийэ.",
         "serbianCyrillic" : "Видимо се касније.",
         "serbianLatin" : "Vidimo se kasnije.",
-        "usage" : "Дружелюбное прощание."
+        "usage" : "Дружелюбное прощание. Ещё: «Vidimo se!», «Ćao, ćao!», «Pozdrav!»."
       },
       "reverse" : true,
       "tags" : [
@@ -767,12 +857,12 @@
       ]
     }
   ],
-  "exportedAt" : "2026-07-12T20:40:00Z",
+  "exportedAt" : "2026-12-04T12:00:00Z",
   "formatVersion" : 2,
   "name" : "Сербский 02 — Знакомства и small talk",
   "newCardsPerDayLimit" : 6,
   "noteTypeID" : "language.serbian.travel",
   "reviewsPerDayLimit" : 0,
   "schedulerType" : "language",
-  "summary" : "45 двусторонних разговорных фраз для знакомства, рассказа о себе, интересов, реакций, планов и обмена контактами. RU + EN → Serbian."
+  "summary" : "45 двусторонних разговорных фраз для знакомства, рассказа о себе, интересов, реакций, планов и обмена контактами. С примерами из живой речи, переводом и грамматическими подсказками."
 }

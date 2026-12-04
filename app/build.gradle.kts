@@ -1,7 +1,22 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+}
+
+// Optional gitignored local developer keys (never committed; Release builds always ship empty).
+val localSecrets = Properties().apply {
+    val file = file("secrets.properties")
+    if (file.isFile) {
+        file.inputStream().use { load(it) }
+    }
+}
+fun secretField(key: String): String {
+    val raw = localSecrets.getProperty(key, "").trim()
+    val escaped = raw.replace("\\", "\\\\").replace("\"", "\\\"")
+    return "\"$escaped\""
 }
 
 android {
@@ -18,7 +33,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "LOCAL_ANTHROPIC_API_KEY", secretField("ANTHROPIC_API_KEY"))
+            buildConfigField("String", "LOCAL_DEEPGRAM_API_KEY", secretField("DEEPGRAM_API_KEY"))
+            buildConfigField("String", "LOCAL_OPENROUTER_API_KEY", secretField("OPENROUTER_API_KEY"))
+        }
         release {
+            buildConfigField("String", "LOCAL_ANTHROPIC_API_KEY", "\"\"")
+            buildConfigField("String", "LOCAL_DEEPGRAM_API_KEY", "\"\"")
+            buildConfigField("String", "LOCAL_OPENROUTER_API_KEY", "\"\"")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

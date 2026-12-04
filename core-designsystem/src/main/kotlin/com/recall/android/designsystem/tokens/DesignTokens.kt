@@ -79,17 +79,18 @@ data class RatingColors(
 ) {
     companion object {
         val Light = RatingColors(
-            again = Color(red = 0.83f, green = 0.24f, blue = 0.27f),
-            hard = Color(red = 0.85f, green = 0.48f, blue = 0.09f),
-            good = Color(red = 0.12f, green = 0.55f, blue = 0.82f),
-            easy = Color(red = 0.15f, green = 0.60f, blue = 0.34f),
+            again = Color(0xFFD42B45),
+            hard = Color(0xFFC86A06),
+            good = Color(0xFF1277DC),
+            easy = Color(0xFF0E9460),
         )
 
+        // Jewel tones tuned for the obsidian canvas: ruby / amber / sapphire / emerald.
         val Dark = RatingColors(
-            again = Color(red = 0.94f, green = 0.36f, blue = 0.38f),
-            hard = Color(red = 0.96f, green = 0.62f, blue = 0.26f),
-            good = Color(red = 0.30f, green = 0.72f, blue = 0.95f),
-            easy = Color(red = 0.30f, green = 0.80f, blue = 0.50f),
+            again = Color(0xFFFF5F74),
+            hard = Color(0xFFFFAB45),
+            good = Color(0xFF4DB8FF),
+            easy = Color(0xFF3ADB93),
         )
     }
 }
@@ -133,64 +134,80 @@ data class RecallPalette(
     val auroraPrimary: Color,
     val auroraSecondary: Color,
     val auroraTertiary: Color,
+    // Upper stop of the canvas gradient ([background] is the lower, deeper stop).
+    val backgroundTop: Color = background,
+    // Hairline that separates glass from the canvas (dark ink on light, faint light on dark).
+    val glassEdge: Color = separator,
 ) {
     companion object {
+        /**
+         * Light: a cool editorial canvas (#E9EEF5) so bright frosted-white glass reads as a
+         * distinct, lifted layer instead of blending into a near-white page.
+         */
         val Light = RecallPalette(
             isDark = false,
-            background = Color(red = 0.958f, green = 0.960f, blue = 0.972f),
-            surface = Color.White,
-            surfaceElevated = Color(red = 0.922f, green = 0.928f, blue = 0.945f),
-            separator = Color.Black.copy(alpha = 0.10f),
-            textPrimary = Color.Black.copy(alpha = 0.88f),
-            textSecondary = Color.Black.copy(alpha = 0.55f),
-            textTertiary = Color.Black.copy(alpha = 0.36f),
-            accent = Color(red = 0.180f, green = 0.460f, blue = 0.960f),
+            background = Color(0xFFE9EEF5),
+            surface = Color(0xFFFFFFFF),
+            surfaceElevated = Color(0xFFE4E9F2),
+            separator = Color(0xFF14203A).copy(alpha = 0.11f),
+            textPrimary = Color(0xFF0A1020).copy(alpha = 0.94f),
+            textSecondary = Color(0xFF18223C).copy(alpha = 0.66f),
+            textTertiary = Color(0xFF18223C).copy(alpha = 0.46f),
+            accent = Color(0xFF2563EB),
             onAccent = Color.White,
-            success = Color(red = 0.13f, green = 0.62f, blue = 0.29f),
-            error = Color(red = 0.86f, green = 0.20f, blue = 0.20f),
-            warning = Color(red = 0.85f, green = 0.48f, blue = 0.09f),
-            notStudied = Color(red = 0.50f, green = 0.51f, blue = 0.55f),
-            learning = Color(red = 0.13f, green = 0.62f, blue = 0.29f),
-            mastered = Color(red = 0.13f, green = 0.44f, blue = 0.92f),
+            success = Color(0xFF0E9460),
+            error = Color(0xFFD42B45),
+            warning = Color(0xFFC86A06),
+            notStudied = Color(0xFF7C869B),
+            learning = Color(0xFF0E9460),
+            mastered = Color(0xFF2563EB),
             rating = RatingColors.Light,
-            glassSurface = Color.White.copy(alpha = 0.66f),
-            glassSurfaceElevated = Color.White.copy(alpha = 0.80f),
-            glassPillSurface = Color.White.copy(alpha = 0.72f),
-            glassSpecularTop = Color.White.copy(alpha = 0.92f),
-            glassSpecularBottom = Color(red = 0.12f, green = 0.16f, blue = 0.28f).copy(alpha = 0.10f),
-            glassShadow = Color(red = 0.10f, green = 0.15f, blue = 0.30f).copy(alpha = 0.10f),
-            auroraPrimary = Color(red = 0.24f, green = 0.54f, blue = 0.98f).copy(alpha = 0.14f),
-            auroraSecondary = Color(red = 0.48f, green = 0.36f, blue = 0.96f).copy(alpha = 0.10f),
-            auroraTertiary = Color(red = 0.14f, green = 0.74f, blue = 0.66f).copy(alpha = 0.09f),
+            glassSurface = Color.White.copy(alpha = 0.84f),
+            glassSurfaceElevated = Color.White.copy(alpha = 0.94f),
+            glassPillSurface = Color.White.copy(alpha = 0.90f),
+            glassSpecularTop = Color.White,
+            glassSpecularBottom = Color(0xFF14203A).copy(alpha = 0.10f),
+            glassShadow = Color(0xFF1B2B52).copy(alpha = 0.20f),
+            auroraPrimary = Color(0xFF3B82F6).copy(alpha = 0.20f),
+            auroraSecondary = Color(0xFF8B5CF6).copy(alpha = 0.15f),
+            auroraTertiary = Color(0xFF22B8CF).copy(alpha = 0.13f),
+            backgroundTop = Color(0xFFEEF2F8),
+            glassEdge = Color(0xFF14203A).copy(alpha = 0.10f),
         )
 
+        /**
+         * Dark: obsidian / midnight-ink canvas (#0B0E17 → #07090F) with ink-navy glass, a crisp
+         * specular rim and saturated jewel accents. No neutral grays, which read as milky.
+         */
         val Dark = RecallPalette(
             isDark = true,
-            background = Color(red = 0.043f, green = 0.047f, blue = 0.055f),
-            surface = Color(red = 0.106f, green = 0.110f, blue = 0.125f),
-            surfaceElevated = Color(red = 0.149f, green = 0.153f, blue = 0.169f),
-            separator = Color.White.copy(alpha = 0.08f),
-            textPrimary = Color.White.copy(alpha = 0.95f),
-            textSecondary = Color.White.copy(alpha = 0.58f),
-            textTertiary = Color.White.copy(alpha = 0.38f),
-            accent = Color(red = 0.380f, green = 0.620f, blue = 1.000f),
+            background = Color(0xFF07090F),
+            surface = Color(0xFF10141F),
+            surfaceElevated = Color(0xFF1A2032),
+            separator = Color(0xFFBFCBFF).copy(alpha = 0.10f),
+            textPrimary = Color(0xFFF4F6FF).copy(alpha = 0.96f),
+            textSecondary = Color(0xFFC9D2F0).copy(alpha = 0.68f),
+            textTertiary = Color(0xFFC9D2F0).copy(alpha = 0.44f),
+            accent = Color(0xFF5E96FF),
             onAccent = Color.White,
-            success = Color(red = 0.30f, green = 0.80f, blue = 0.42f),
-            error = Color(red = 1.00f, green = 0.42f, blue = 0.42f),
-            warning = Color(red = 0.96f, green = 0.62f, blue = 0.26f),
-            notStudied = Color(red = 0.56f, green = 0.57f, blue = 0.60f),
-            learning = Color(red = 0.30f, green = 0.80f, blue = 0.42f),
-            mastered = Color(red = 0.32f, green = 0.60f, blue = 1.00f),
+            success = Color(0xFF3ADB93),
+            error = Color(0xFFFF6B7D),
+            warning = Color(0xFFFFAB45),
+            notStudied = Color(0xFF8792AD),
+            learning = Color(0xFF3ADB93),
+            mastered = Color(0xFF5E96FF),
             rating = RatingColors.Dark,
-            glassSurface = Color(red = 0.13f, green = 0.14f, blue = 0.18f).copy(alpha = 0.62f),
-            glassSurfaceElevated = Color(red = 0.18f, green = 0.19f, blue = 0.24f).copy(alpha = 0.74f),
-            glassPillSurface = Color(red = 0.16f, green = 0.17f, blue = 0.22f).copy(alpha = 0.70f),
-            glassSpecularTop = Color.White.copy(alpha = 0.28f),
-            glassSpecularBottom = Color.White.copy(alpha = 0.06f),
-            glassShadow = Color.Black.copy(alpha = 0.50f),
-            auroraPrimary = Color(red = 0.24f, green = 0.48f, blue = 0.98f).copy(alpha = 0.22f),
-            auroraSecondary = Color(red = 0.54f, green = 0.28f, blue = 0.92f).copy(alpha = 0.16f),
-            auroraTertiary = Color(red = 0.10f, green = 0.66f, blue = 0.58f).copy(alpha = 0.13f),
+            glassSurface = Color(0xFF121827).copy(alpha = 0.74f),
+            glassSurfaceElevated = Color(0xFF182036).copy(alpha = 0.84f),
+            glassPillSurface = Color(0xFF1B2440).copy(alpha = 0.80f),
+            glassSpecularTop = Color.White.copy(alpha = 0.34f),
+            glassSpecularBottom = Color.White.copy(alpha = 0.05f),
+            glassShadow = Color.Black.copy(alpha = 0.62f),
+            auroraPrimary = Color(0xFF2456F0).copy(alpha = 0.34f),
+            auroraSecondary = Color(0xFF7A3CF0).copy(alpha = 0.24f),
+            auroraTertiary = Color(0xFF1B6FD8).copy(alpha = 0.18f),
+            backgroundTop = Color(0xFF0B0E17),
+            glassEdge = Color(0xFFBFCBFF).copy(alpha = 0.12f),
         )
     }
 }

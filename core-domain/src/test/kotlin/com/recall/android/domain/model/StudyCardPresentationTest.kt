@@ -8,27 +8,61 @@ import org.junit.Test
 
 class StudyCardPresentationTest {
     @Test
-    fun serbianTravelForwardAndReverseProjectionsHideHintsOnReversePrompt() {
+    fun serbianTravelForwardAndReverseProjectionsIncludeExamplesAndHideHintsOnReversePrompt() {
         val values: CardFieldValues = mapOf(
             "cueRU" to CardContent.text("Спасибо"),
             "cueEN" to CardContent.text("Thank you"),
+            "exampleRU" to CardContent.text("Спасибо большое за помощь!"),
             "serbianCyrillic" to CardContent.text("Хвала"),
             "serbianLatin" to CardContent.text("Hvala"),
+            "exampleSR" to CardContent.text("Hvala puno na pomoći!"),
             "pronunciation" to CardContent.text("Хва́ла"),
             "usage" to CardContent.text("Универсальное спасибо"),
         )
 
         val forward = StudyCardPresentation.create(NoteTypeBlueprint.SERBIAN_TRAVEL, values, ReviewDirection.FORWARD)
-        assertEquals(listOf("cueRU", "cueEN"), forward.promptFace.fieldKeys)
+        assertEquals(listOf("cueRU", "cueEN", "exampleRU"), forward.promptFace.fieldKeys)
+        assertEquals(
+            listOf("serbianCyrillic", "serbianLatin", "exampleSR", "pronunciation", "usage"),
+            forward.answerFace.fieldKeys,
+        )
         assertEquals(listOf("Хвала", "Hvala"), forward.acceptedAnswers)
         assertNull(forward.promptSpeech)
-        assertEquals(StudyCardPresentation.Speech("Hvala", "sr-RS"), forward.answerSpeech)
+        assertEquals(
+            StudyCardPresentation.Speech("Hvala\nHvala puno na pomoći!", "sr-RS"),
+            forward.answerSpeech,
+        )
 
         val reverse = StudyCardPresentation.create(NoteTypeBlueprint.SERBIAN_TRAVEL, values, ReviewDirection.REVERSE)
-        assertEquals(listOf("serbianCyrillic", "serbianLatin"), reverse.promptFace.fieldKeys)
+        assertEquals(listOf("serbianCyrillic", "serbianLatin", "exampleSR"), reverse.promptFace.fieldKeys)
+        assertEquals(listOf("cueRU", "cueEN", "exampleRU"), reverse.answerFace.fieldKeys)
         assertEquals(listOf("Спасибо", "Thank you"), reverse.acceptedAnswers)
-        assertEquals(StudyCardPresentation.Speech("Hvala", "sr-RS"), reverse.promptSpeech)
+        assertEquals(
+            StudyCardPresentation.Speech("Hvala\nHvala puno na pomoći!", "sr-RS"),
+            reverse.promptSpeech,
+        )
         assertNull(reverse.answerSpeech)
+    }
+
+    @Test
+    fun basicBlueprintSupportsOptionalRichBilingualFields() {
+        val values: CardFieldValues = mapOf(
+            "front" to CardContent.text("Ubiquitous"),
+            "exampleFront" to CardContent.text("Smartphones are ubiquitous today."),
+            "back" to CardContent.text("Вездесущий"),
+            "exampleBack" to CardContent.text("Смартфоны сегодня вездесущи."),
+            "explanation" to CardContent.text("Formal adjective; often paired with technology or trends."),
+        )
+
+        val forward = StudyCardPresentation.create(NoteTypeBlueprint.BASIC, values, ReviewDirection.FORWARD)
+        assertEquals(listOf("front", "exampleFront"), forward.promptFace.fieldKeys)
+        assertEquals(listOf("back", "exampleBack", "explanation"), forward.answerFace.fieldKeys)
+        assertEquals(listOf("Вездесущий"), forward.acceptedAnswers)
+
+        val reverse = StudyCardPresentation.create(NoteTypeBlueprint.BASIC, values, ReviewDirection.REVERSE)
+        assertEquals(listOf("back", "exampleBack"), reverse.promptFace.fieldKeys)
+        assertEquals(listOf("front", "exampleFront"), reverse.answerFace.fieldKeys)
+        assertEquals(listOf("Ubiquitous"), reverse.acceptedAnswers)
     }
 
     @Test

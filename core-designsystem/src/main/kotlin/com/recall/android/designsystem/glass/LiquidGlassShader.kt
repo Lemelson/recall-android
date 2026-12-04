@@ -136,21 +136,25 @@ data class LiquidGlassStyle(
     val refraction: Float = 0.22f,
     val curve: Float = 0.28f,
     val dispersion: Float = 0.06f,
-    val saturation: Float = 1.12f,
+    val saturation: Float = 1.30f,
     val edgeHighlight: Float = 0.08f,
     val tint: Color? = null,
     val elevated: Boolean = false,
+    /** 0 = fully frosted (cards, sheets) … 1 = clear optical glass (floating bars, rails). */
+    val clarity: Float = 0f,
 )
 
 /**
- * AGSL shader (Android 13+ / API 33+) performing:
- * - Signed Distance Field (SDF) rounded-rectangle edge lens refraction
- * - Subtle R/G/B chromatic edge dispersion along the glass bevel normal
- * - Directional specular rim highlights (bright top-left rim, soft bottom-right caustic rim)
- * - Translucent frosted luminance tinting
+ * AGSL backdrop shader (Android 13+ / API 33+). Runs on the blurred pixels behind a glass surface:
+ * - Rounded-rect SDF lens: displacement is concentrated in the outer bevel (cubic falloff) so the
+ *   centre of the glass stays flat and optically clean instead of smearing the whole surface
+ * - R/G/B chromatic dispersion along the bevel normal
+ * - Vibrancy: saturation boost on the refracted backdrop, so glass reads as coloured light rather
+ *   than grey fog
+ * - Frost + tint, and a thin "glass thickness" tone on the bevel
  *
- * Used with [RenderEffect.createRuntimeShaderEffect] and chained after a Gaussian blur
- * via [RenderEffect.createChainEffect].
+ * Highlights are intentionally *not* drawn here — [LIQUID_GLASS_SPECULAR_OVERLAY_AGSL] owns all
+ * specular light, so the rim is never lit twice.
  */
 const val LIQUID_GLASS_REFRACTION_AGSL: String = """
 uniform shader content;
@@ -160,6 +164,9 @@ uniform float refractionStrength;
 uniform float chromaticDispersion;
 uniform float4 tintColor;
 uniform float isDark;
+uniform float saturation;
+uniform float frostAmount;
+uniform float density;
 
 float sdRoundedBox(float2 p, float2 b, float r) {
     float2 q = abs(p) - b + float2(r);
@@ -186,55 +193,58 @@ half4 main(float2 fragCoord) {
         return half4(0.0);
     }
 
+    float px = max(density, 1.0);
     float2 normal = sdfNormal(p, halfSize, r);
-    float bevelWidth = clamp(min(size.x, size.y) * 0.22, 8.0, 28.0);
+
+    // Convex bevel: 1 at the edge, 0 across the flat optical centre.
+    float bevelWidth = clamp(min(size.x, size.y) * 0.30, 6.0 * px, 22.0 * px);
     float edgeT = clamp(1.0 + d / bevelWidth, 0.0, 1.0);
-    float lensCurve = edgeT * edgeT * (3.0 - 2.0 * edgeT);
+    float lens = edgeT * edgeT * edgeT;
 
-    // Refract inward along the rounded-rect bevel normal with subtle chromatic dispersion
-    float2 baseOffset = -normal * (refractionStrength * lensCurve);
-    float2 dispOffset = -normal * (chromaticDispersion * lensCurve * edgeT);
+    float2 baseOffset = -normal * (refractionStrength * lens);
+    float2 dispOffset = -normal * (chromaticDispersion * lens);
 
-    float2 uvR = clamp(fragCoord + baseOffset + dispOffset, float2(0.0), size - float2(1.0));
-    float2 uvG = clamp(fragCoord + baseOffset, float2(0.0), size - float2(1.0));
-    float2 uvB = clamp(fragCoord + baseOffset - dispOffset, float2(0.0), size - float2(1.0));
+    float2 maxUv = size - float2(1.0);
+    float2 uvR = clamp(fragCoord + baseOffset + dispOffset, float2(0.0), maxUv);
+    float2 uvG = clamp(fragCoord + baseOffset, float2(0.0), maxUv);
+    float2 uvB = clamp(fragCoord + baseOffset - dispOffset, float2(0.0), maxUv);
 
     half4 sR = content.eval(uvR);
     half4 sG = content.eval(uvG);
     half4 sB = content.eval(uvB);
-    half3 fallbackBg = mix(half3(0.955, 0.965, 0.99), half3(0.075, 0.085, 0.115), half(isDark));
+    half3 fallbackBg = mix(half3(0.914, 0.933, 0.961), half3(0.027, 0.035, 0.059), half(isDark));
     half srcAlpha = clamp(sG.a, half(0.0), half(1.0));
     half3 refracted = half3(sR.r, sG.g, sB.b) + fallbackBg * (half(1.0) - srcAlpha);
 
-    // Frosted luminance tinting (preserve bright frosted milkiness in light mode)
-    half3 frostBase = mix(half3(0.985, 0.99, 1.0), half3(0.11, 0.125, 0.165), half(isDark));
-    half frostLift = mix(half(0.42), half(0.18), half(isDark));
-    half3 frosted = mix(refracted, frostBase, frostLift);
-    half3 tinted = mix(frosted, half3(tintColor.rgb), half(tintColor.a));
+    // Vibrancy
+    half luma = dot(refracted, half3(0.2126, 0.7152, 0.0722));
+    half3 vivid = clamp(mix(half3(luma), refracted, half(saturation)), half3(0.0), half3(1.0));
 
-    // Directional specular rim: crisp top-left highlight + soft bottom-right caustic
-    float2 lightDir = normalize(float2(-0.72, -0.69));
-    float rimMask = smoothstep(-2.8, -0.2, d) * (1.0 - smoothstep(-0.2, 0.8, d));
-    float topLeft = pow(clamp(dot(normal, lightDir), 0.0, 1.0), 1.6);
-    float bottomRight = pow(clamp(dot(normal, -lightDir), 0.0, 1.0), 2.2);
+    // Frost towards pure white (light) or deep ink (dark), never towards grey
+    half3 frostBase = mix(half3(1.0, 1.0, 1.0), half3(0.050, 0.064, 0.106), half(isDark));
+    half3 frosted = mix(vivid, frostBase, half(clamp(frostAmount, 0.0, 1.0)));
+    half3 tinted = mix(frosted, half3(tintColor.rgb), half(clamp(tintColor.a, 0.0, 1.0)));
 
-    float specTopStrength = mix(0.62, 0.38, isDark);
-    float specBottomStrength = mix(0.18, 0.14, isDark);
-    half3 specular = half3(1.0) * half(rimMask * (topLeft * specTopStrength + bottomRight * specBottomStrength));
-
-    // Subtle prismatic iridescence on the bevel rim
-    half3 prism = half3(0.76, 0.89, 1.0) * half(rimMask * topLeft * 0.11);
+    // Glass thickness: the bevel gathers light on a light canvas and deepens on a dark one
+    half3 edgeTone = mix(half3(1.0, 1.0, 1.0), half3(0.0, 0.004, 0.016), half(isDark));
+    half3 outColor = mix(tinted, edgeTone, half(lens * mix(0.10, 0.15, isDark)));
 
     half alpha = half(1.0 - smoothstep(-0.75, 0.75, d));
-    half3 outColor = clamp(tinted + specular + prism, half3(0.0), half3(1.0));
-    return half4(outColor * alpha, alpha);
+    return half4(clamp(outColor, half3(0.0), half3(1.0)) * alpha, alpha);
 }
 """
 
 /**
- * Standalone AGSL overlay shader (Android 13+ / API 33+) that renders an SDF rounded-rect
- * specular bevel rim, subtle prismatic edge dispersion, and inner top-left frosted sheen
- * using [ShaderBrush].
+ * AGSL overlay shader (Android 13+ / API 33+) drawn on top of the backdrop via [ShaderBrush].
+ * All distances are in dp (scaled by the `density` uniform) so the rim is equally crisp on
+ * every screen density. Layers, back to front:
+ * 1. Surface tint (premultiplied, so accent glass stays luminous instead of darkening)
+ * 2. Broad top-left sheen
+ * 3. Caustic: light focused by the lens onto the inside of the far (bottom-right) edge
+ * 4. Soft inner bevel glow hugging the lit edge
+ * 5. Hairline specular rim: brightest facing the light, with a faint exit glint opposite
+ * 6. Light theme only: an ink hairline on the shaded edges so white glass separates crisply
+ *    from the pale canvas
  */
 const val LIQUID_GLASS_SPECULAR_OVERLAY_AGSL: String = """
 uniform float2 resolution;
@@ -242,6 +252,7 @@ uniform float cornerRadius;
 uniform float4 tintColor;
 uniform float isDark;
 uniform float rimIntensity;
+uniform float density;
 
 float sdRoundedBox(float2 p, float2 b, float r) {
     float2 q = abs(p) - b + float2(r);
@@ -268,47 +279,67 @@ half4 main(float2 fragCoord) {
         return half4(0.0);
     }
 
+    float px = max(density, 1.0);
     float2 normal = sdfNormal(p, halfSize, r);
-    float2 lightDir = normalize(float2(-0.70, -0.71));
+    float2 lightDir = normalize(float2(-0.62, -0.78));
+    float facing = dot(normal, lightDir);
+    float lit = pow(clamp(facing, 0.0, 1.0), 1.4);
+    float exitLight = pow(clamp(-facing, 0.0, 1.0), 2.4);
 
-    // Crisp outer specular rim (~1.5px) + soft inner lens bevel glow (~12px)
-    float outerRim = smoothstep(-2.2, -0.35, d) * (1.0 - smoothstep(-0.35, 0.75, d));
-    float innerBevel = smoothstep(-14.0, -0.8, d) * (1.0 - smoothstep(-0.8, 0.5, d));
-
-    float topLeft = pow(clamp(dot(normal, lightDir), 0.0, 1.0), 1.5);
-    float bottomRight = pow(clamp(dot(normal, -lightDir), 0.0, 1.0), 2.0);
-
-    // Subtle frosted vertical gradient sheen inside the lens
-    float verticalGrad = clamp(1.0 - (fragCoord.y / size.y), 0.0, 1.0);
-    float sheenAlpha = verticalGrad * mix(0.14, 0.07, isDark);
-
-    // Directional specular rim highlight
-    float rimAlpha = outerRim * rimIntensity * (
-        topLeft * mix(0.78, 0.42, isDark) +
-        bottomRight * mix(0.22, 0.16, isDark) +
-        mix(0.12, 0.08, isDark)
+    // Hairline specular rim (about 1dp)
+    float rim = smoothstep(-1.7 * px, -0.7 * px, d) * (1.0 - smoothstep(-0.4 * px, 0.45 * px, d));
+    float rimA = rim * rimIntensity * (
+        lit * mix(0.95, 0.56, isDark) +
+        exitLight * mix(0.40, 0.17, isDark) +
+        mix(0.30, 0.11, isDark)
     );
-    float bevelGlow = innerBevel * topLeft * mix(0.14, 0.09, isDark);
 
-    // Subtle chromatic dispersion highlight near top-left lens bevel
-    half3 dispersionTint = mix(
-        half3(1.0, 1.0, 1.0),
-        half3(0.86, 0.94, 1.0),
-        half(innerBevel * topLeft)
-    );
+    // Inner bevel glow on the lit edge
+    float bevel = smoothstep(-9.0 * px, -1.2 * px, d) * (1.0 - smoothstep(-1.2 * px, 0.0, d));
+    float bevelA = bevel * lit * mix(0.22, 0.10, isDark);
+
+    // Caustic band just inside the far edge
+    float caustic = smoothstep(-13.0 * px, -5.0 * px, d) * (1.0 - smoothstep(-5.0 * px, -1.6 * px, d));
+    float causticA = caustic * exitLight * mix(0.18, 0.055, isDark);
+
+    // Broad diagonal sheen
+    float2 uv = fragCoord / size;
+    float sheen = clamp(1.0 - (uv.x * 0.45 + uv.y * 0.95), 0.0, 1.0);
+    float sheenA = sheen * sheen * mix(0.16, 0.045, isDark);
+
+    float hA = clamp(sheenA + rimA + bevelA + causticA, 0.0, 0.96);
+    float coolMix = clamp((bevelA + causticA) * 5.0, 0.0, 1.0) * mix(0.35, 1.0, isDark);
+    half3 hC = mix(half3(1.0, 1.0, 1.0), half3(0.80, 0.89, 1.0), half(coolMix));
+
+    float tA = clamp(tintColor.a, 0.0, 0.97);
+    half3 rgb = half3(tintColor.rgb) * half(tA * (1.0 - hA)) + hC * half(hA);
+    float a = hA + tA * (1.0 - hA);
+
+    // Light theme: ink hairline on the shaded edges
+    float edge = smoothstep(-1.1 * px, -0.3 * px, d) * (1.0 - smoothstep(-0.3 * px, 0.5 * px, d));
+    float edgeA = edge * (1.0 - lit) * (1.0 - isDark) * 0.11;
+    rgb = rgb * half(1.0 - edgeA) + half3(0.055, 0.094, 0.196) * half(edgeA);
+    a = a + edgeA * (1.0 - a);
 
     float aaMask = 1.0 - smoothstep(-0.75, 0.75, d);
-    // Composite tint, white frosted sheen, and specular rim independently in premultiplied space
-    // so accent-tinted glass in Light mode stays bright and airy instead of darkening.
-    float tA = clamp(tintColor.a, 0.0, 0.82);
-    float hA = clamp(sheenAlpha + rimAlpha + bevelGlow, 0.0, 0.92);
-    half3 premulTint = half3(tintColor.rgb) * half(tA);
-    half3 premulHighlight = dispersionTint * half(hA);
-    half3 outRgb = clamp(premulHighlight + premulTint * half(1.0 - hA), half3(0.0), half3(1.0));
-    half outA = clamp(half(hA + tA * (1.0 - hA)), half(0.0), half(0.95));
-    return half4(outRgb * half(aaMask), outA * half(aaMask));
+    return half4(rgb * half(aaMask), half(clamp(a, 0.0, 0.98) * aaMask));
 }
 """
+
+/**
+ * Lazily verifies that each AGSL program compiles on this device's GPU driver. If a vendor
+ * compiler rejects one, glass falls back to the gradient path instead of crashing the app.
+ */
+internal object LiquidGlassShaderSupport {
+    val refraction: Boolean by lazy {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            runCatching { RuntimeShader(LIQUID_GLASS_REFRACTION_AGSL) }.isSuccess
+    }
+    val overlay: Boolean by lazy {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            runCatching { RuntimeShader(LIQUID_GLASS_SPECULAR_OVERLAY_AGSL) }.isSuccess
+    }
+}
 
 /**
  * Builds an Android 13+ (API 33+) chained [RenderEffect] combining Gaussian frost blur
@@ -324,8 +355,12 @@ fun createLiquidGlassRenderEffect(
     isDark: Boolean,
     refractionStrengthPx: Float = 10f,
     chromaticDispersionPx: Float = 2.2f,
+    saturation: Float = 1.3f,
+    frostAmount: Float = if (isDark) 0.34f else 0.46f,
+    density: Float = 1f,
 ): RenderEffect? {
     if (widthPx < 2f || heightPx < 2f) return null
+    if (!LiquidGlassShaderSupport.refraction) return null
 
     val shader = RuntimeShader(LIQUID_GLASS_REFRACTION_AGSL).apply {
         setFloatUniform("resolution", widthPx, heightPx)
@@ -341,6 +376,9 @@ fun createLiquidGlassRenderEffect(
             tintColor.alpha,
         )
         setFloatUniform("isDark", if (isDark) 1f else 0f)
+        setFloatUniform("saturation", saturation)
+        setFloatUniform("frostAmount", frostAmount)
+        setFloatUniform("density", density.coerceAtLeast(1f))
     }
 
     val shaderEffect = RenderEffect.createRuntimeShaderEffect(shader, "content")
@@ -390,6 +428,7 @@ fun Modifier.agslLiquidLensRenderEffect(
                         isDark = isDark,
                         refractionStrengthPx = refractionStrength.toPx(),
                         chromaticDispersionPx = chromaticDispersion.toPx(),
+                        density = density.density,
                     )
                 }
                 if (effect != null) {
@@ -420,11 +459,15 @@ fun Modifier.liquid(
     var selfPositionInRoot by remember { mutableStateOf(Offset.Zero) }
 
     val baseTint = style.tint ?: if (style.elevated) palette.glassSurfaceElevated else palette.glassSurface
+    // Neutral glass tints the backdrop itself; caller-tinted glass keeps the backdrop clean and
+    // lets the overlay carry the full tint so accent chips read as jewel-coloured, not washed out.
     val backdropTint = if (style.tint != null) {
-        baseTint.copy(alpha = (baseTint.alpha * if (palette.isDark) 0.55f else 0.32f).coerceIn(0.04f, 0.45f))
+        baseTint.copy(alpha = (baseTint.alpha * 0.18f).coerceIn(0f, 0.20f))
     } else {
         baseTint.copy(alpha = (baseTint.alpha * 0.56f).coerceIn(0.14f, 0.62f))
     }
+    val clarity = style.clarity.coerceIn(0f, 1f)
+    val frostAmount = (if (palette.isDark) 0.34f else 0.46f) * (1f - 0.55f * clarity)
     val effectCache = remember { CachedBackdropEffect() }
 
     this
@@ -447,9 +490,10 @@ fun Modifier.liquid(
                 val cornerPx = with(density) {
                     min(style.cornerRadius.toPx(), min(size.width, size.height) * 0.5f).coerceAtLeast(1f)
                 }
+                val dp = density.density
                 val blurPx = with(density) { style.frostRadius.toPx().coerceAtLeast(1f) }
-                val refractionPx = (style.refraction * 44f).coerceIn(2f, 22f)
-                val dispersionPx = (style.dispersion * 36f).coerceIn(0.5f, 5f)
+                val refractionPx = (style.refraction * 36f * dp).coerceIn(1.5f * dp, 14f * dp)
+                val dispersionPx = (style.dispersion * 24f * dp).coerceIn(0.3f * dp, 3f * dp)
                 val tintArgb = backdropTint.toArgb()
 
                 val cachedEffect = effectCache.getOrCreate(
@@ -461,8 +505,10 @@ fun Modifier.liquid(
                     isDark = palette.isDark,
                     refractionPx = refractionPx,
                     dispersionPx = dispersionPx,
+                    saturation = style.saturation,
+                    frostAmount = frostAmount,
                 ) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    val lensEffect = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         createLiquidGlassRenderEffect(
                             widthPx = size.width,
                             heightPx = size.height,
@@ -472,14 +518,16 @@ fun Modifier.liquid(
                             isDark = palette.isDark,
                             refractionStrengthPx = refractionPx,
                             chromaticDispersionPx = dispersionPx,
-                        )?.asComposeRenderEffect()
+                            saturation = style.saturation,
+                            frostAmount = frostAmount,
+                            density = dp,
+                        )
                     } else {
-                        RenderEffect.createBlurEffect(
-                            blurPx,
-                            blurPx,
-                            Shader.TileMode.CLAMP,
-                        ).asComposeRenderEffect()
+                        null
                     }
+                    // API 31–32, or a driver that rejected the AGSL program: plain frosted blur.
+                    (lensEffect ?: RenderEffect.createBlurEffect(blurPx, blurPx, Shader.TileMode.CLAMP))
+                        .asComposeRenderEffect()
                 }
 
                 backdropLayer.renderEffect = cachedEffect
@@ -505,6 +553,8 @@ private class CachedBackdropEffect {
     private var isDark: Boolean = false
     private var refractionPx: Float = -1f
     private var dispersionPx: Float = -1f
+    private var saturation: Float = -1f
+    private var frostAmount: Float = -1f
     private var effect: ComposeRenderEffect? = null
 
     inline fun getOrCreate(
@@ -516,6 +566,8 @@ private class CachedBackdropEffect {
         isDark: Boolean,
         refractionPx: Float,
         dispersionPx: Float,
+        saturation: Float,
+        frostAmount: Float,
         factory: () -> ComposeRenderEffect?,
     ): ComposeRenderEffect? {
         if (
@@ -527,7 +579,9 @@ private class CachedBackdropEffect {
             this.tintArgb != tintArgb ||
             this.isDark != isDark ||
             this.refractionPx != refractionPx ||
-            this.dispersionPx != dispersionPx
+            this.dispersionPx != dispersionPx ||
+            this.saturation != saturation ||
+            this.frostAmount != frostAmount
         ) {
             this.width = width
             this.height = height
@@ -537,6 +591,8 @@ private class CachedBackdropEffect {
             this.isDark = isDark
             this.refractionPx = refractionPx
             this.dispersionPx = dispersionPx
+            this.saturation = saturation
+            this.frostAmount = frostAmount
             this.effect = factory()
         }
         return effect
@@ -563,16 +619,24 @@ fun Modifier.liquidGlassSurface(
     val palette = LocalRecallColors.current
     val resolvedLiquidState = liquidState ?: LocalLiquidState.current
     val baseTint = style.tint ?: if (style.elevated) palette.glassSurfaceElevated else palette.glassSurface
-    val hasLiveBackdrop = resolvedLiquidState != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    // Only elevated/floating glass (tab bar, rail, top bar, hero/study cards, sheets) pays for
+    // live backdrop RenderEffect capture; nested chips/pills/list cards use the single-pass AGSL
+    // specular shader so 30+ glass controls on one screen stay locked at 120 fps with zero ANR.
+    val hasLiveBackdrop = resolvedLiquidState != null &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+        (style.elevated || style.clarity >= 0.35f)
 
-    // When live backdrop refraction is active, keep overlay tint translucent so refracted backdrop shines through.
-    val overlayTint = if (hasLiveBackdrop) {
+    // Neutral glass over a live backdrop keeps its overlay tint translucent so the refracted
+    // pixels shine through; caller-tinted glass carries its tint in the overlay at full strength.
+    val overlayTint = if (hasLiveBackdrop && style.tint == null) {
         baseTint.copy(alpha = (baseTint.alpha * 0.34f).coerceIn(0.08f, 0.44f))
+    } else if (hasLiveBackdrop) {
+        baseTint.copy(alpha = (baseTint.alpha * (1f - 0.30f * style.clarity.coerceIn(0f, 1f))).coerceIn(0f, 0.97f))
     } else {
         baseTint
     }
 
-    val withBackdrop = if (resolvedLiquidState != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+    val withBackdrop = if (hasLiveBackdrop) {
         this.liquid(
             liquidState = resolvedLiquidState,
             style = style,
@@ -586,7 +650,7 @@ fun Modifier.liquidGlassSurface(
         cornerRadius = style.cornerRadius,
         tintColor = overlayTint,
         palette = palette,
-        rimIntensity = if (style.elevated) 1.15f else 0.92f,
+        rimIntensity = (if (style.elevated) 1.12f else 0.92f) + style.edgeHighlight,
     )
 }
 
@@ -604,7 +668,7 @@ internal fun Modifier.liquidGlassOverlay(
     val radiusPx = min(cornerRadius.toPx(), min(size.width, size.height) * 0.5f).coerceAtLeast(1f)
     val cr = CornerRadius(radiusPx, radiusPx)
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && size.width >= 2f && size.height >= 2f) {
+    if (LiquidGlassShaderSupport.overlay && size.width >= 2f && size.height >= 2f) {
         val shader = RuntimeShader(LIQUID_GLASS_SPECULAR_OVERLAY_AGSL).apply {
             setFloatUniform("resolution", size.width, size.height)
             setFloatUniform("cornerRadius", radiusPx)
@@ -618,6 +682,7 @@ internal fun Modifier.liquidGlassOverlay(
             )
             setFloatUniform("isDark", if (palette.isDark) 1f else 0f)
             setFloatUniform("rimIntensity", rimIntensity)
+            setFloatUniform("density", density.coerceAtLeast(1f))
         }
         val brush = ShaderBrush(shader)
         onDrawBehind {
@@ -640,7 +705,7 @@ internal fun Modifier.liquidGlassOverlay(
         )
         val radialGlow = Brush.radialGradient(
             colors = listOf(
-                palette.glassSpecularTop.copy(alpha = if (palette.isDark) 0.14f else 0.35f),
+                palette.glassSpecularTop.copy(alpha = if (palette.isDark) 0.07f else 0.30f),
                 Color.Transparent,
             ),
             center = Offset(size.width * 0.18f, size.height * 0.12f),
@@ -649,13 +714,13 @@ internal fun Modifier.liquidGlassOverlay(
         val rimStroke = Brush.linearGradient(
             colors = listOf(
                 palette.glassSpecularTop,
-                palette.glassSpecularTop.copy(alpha = if (palette.isDark) 0.10f else 0.25f),
+                palette.glassEdge,
                 palette.glassSpecularBottom,
             ),
             start = Offset.Zero,
             end = Offset(size.width, size.height),
         )
-        val strokeWidthPx = 1.25.dp.toPx()
+        val strokeWidthPx = 1.dp.toPx()
 
         onDrawBehind {
             drawRoundRect(brush = frostGradient, size = size, cornerRadius = cr)

@@ -11,7 +11,9 @@ import com.recall.android.domain.ai.AIPrompts
 import com.recall.android.domain.ai.AIQuotaStatus
 import com.recall.android.domain.ai.AIUsageStat
 import com.recall.android.domain.model.AIUsageSummary
+import com.recall.android.domain.model.CardFieldValues
 import com.recall.android.domain.model.FieldDefinition
+import com.recall.android.domain.model.NoteTypeBlueprint
 import com.recall.android.domain.model.UserSettings
 import com.recall.android.domain.repository.AICardService
 import com.recall.android.domain.repository.SecureKeyStore
@@ -208,6 +210,64 @@ class OpenRouterAICardService(
             ),
         )
     }
+
+    override suspend fun editCard(
+        existingFields: CardFieldValues,
+        blueprint: NoteTypeBlueprint,
+        instruction: String,
+    ): CardFieldValues {
+        val apiKey = resolveApiKey() ?: throw AIException.NotConfigured()
+        val now = nowProvider()
+        val usage = usageTracker.currentUsage(now)
+        if (usage.generationRequests >= weeklyGenerationLimit) {
+            throw AIException.Http(
+                429,
+                "Weekly AI card generation limit reached ($weeklyGenerationLimit requests/week).",
+            )
+        }
+
+        val chatModel = modelProvider().trim().ifEmpty { UserSettings.DEFAULT_OPENROUTER_MODEL }
+        val systemPrompt = AIPrompts.cardEditSystemPrompt(blueprint)
+        val userPrompt = AIPrompts.buildCardEditPrompt(existingFields, blueprint, instruction)
+        val bodyJson = buildEditRequestBody(
+            model = chatModel,
+            reasoningEffort = reasoningEffort,
+            systemPrompt = systemPrompt,
+            userPrompt = userPrompt,
+            fields = blueprint.fields,
+        )
+
+        val responseText = postWithRetry(path = "chat/completions", jsonBody = bodyJson, apiKey = apiKey)
+        val decoded = try {
+            json.decodeFromString(ChatCompletionResponse.serializer(), responseText)
+        } catch (e: Exception) {
+            throw AIException.Decoding(e.message ?: e::class.simpleName.orEmpty())
+        }
+
+        val content = decoded.choices.firstOrNull()?.message?.content?.trim()
+        if (content.isNullOrEmpty()) {
+            throw AIException.Empty()
+        }
+
+        val edited = AIPrompts.parseEditedCard(
+            content = content,
+            blueprint = blueprint,
+            existingFields = existingFields,
+            allowsOuterFences = true,
+        )
+
+        val promptTokens = decoded.usage?.promptTokens ?: 0
+        val completionTokens = decoded.usage?.completionTokens ?: 0
+        val totalTokens = decoded.usage?.totalTokens ?: (promptTokens + completionTokens)
+        usageTracker.recordGeneration(tokens = totalTokens, nowMillis = nowProvider())
+
+        return edited
+    }
+
+    suspend fun isConfigured(): Boolean = resolveApiKey() != null
+
+    suspend fun hasPersonalKey(): Boolean =
+        normalizedKey(keyStore.getSecret(SecureKeyStore.KEY_OPENROUTER_API_KEY)) != null
 
     override suspend fun transcribeAudio(audioBytes: ByteArray, mimeType: String): AIDictationResult {
         val apiKey = resolveApiKey() ?: throw AIException.NotConfigured()
@@ -433,6 +493,59 @@ class OpenRouterAICardService(
             return payload.toString()
         }
 
+        internal fun buildEditRequestBody(
+            model: String,
+            reasoningEffort: String,
+            systemPrompt: String,
+            userPrompt: String,
+            fields: List<FieldDefinition>,
+            temperature: Double = 0.3,
+        ): String {
+            val payload = buildJsonObject {
+                put("model", JsonPrimitive(model))
+                put(
+                    "messages",
+                    buildJsonArray {
+                        add(
+                            buildJsonObject {
+                                put("role", JsonPrimitive("system"))
+                                put("content", JsonPrimitive(systemPrompt))
+                            },
+                        )
+                        add(
+                            buildJsonObject {
+                                put("role", JsonPrimitive("user"))
+                                put("content", JsonPrimitive(userPrompt))
+                            },
+                        )
+                    },
+                )
+                put(
+                    "reasoning",
+                    buildJsonObject {
+                        put("effort", JsonPrimitive(reasoningEffort))
+                    },
+                )
+                put("response_format", structuredEditResponseFormat(fields))
+                put(
+                    "provider",
+                    buildJsonObject {
+                        put("require_parameters", JsonPrimitive(true))
+                        put("zdr", JsonPrimitive(true))
+                        put("data_collection", JsonPrimitive("deny"))
+                    },
+                )
+                put("temperature", JsonPrimitive(temperature))
+                put(
+                    "usage",
+                    buildJsonObject {
+                        put("include", JsonPrimitive(true))
+                    },
+                )
+            }
+            return payload.toString()
+        }
+
         internal fun buildTranscriptionRequestBody(
             model: String,
             audioBytes: ByteArray,
@@ -463,8 +576,8 @@ class OpenRouterAICardService(
             return payload.toString()
         }
 
-        private fun structuredResponseFormat(fields: List<FieldDefinition>): JsonObject {
-            val isSerbianTravel = fields.map { it.key }.toSet() == serbianTravelKeys
+        private fun structuredFieldObject(fields: List<FieldDefinition>): JsonObject {
+            val isSerbianTravel = fields.map { it.key }.toSet().containsAll(serbianTravelKeys)
             val fieldProperties = buildJsonObject {
                 for (field in fields) {
                     val desc = buildString {
@@ -481,19 +594,25 @@ class OpenRouterAICardService(
                         field.key,
                         buildJsonObject {
                             put("type", JsonPrimitive("string"))
-                            put("minLength", JsonPrimitive(1))
+                            if (field.isRequired) {
+                                put("minLength", JsonPrimitive(1))
+                            }
                             put("description", JsonPrimitive(desc))
                         },
                     )
                 }
             }
             val requiredKeys = JsonArray(fields.filter { it.isRequired }.map { JsonPrimitive(it.key) })
-            val fieldObject = buildJsonObject {
+            return buildJsonObject {
                 put("type", JsonPrimitive("object"))
                 put("properties", fieldProperties)
                 put("required", requiredKeys)
                 put("additionalProperties", JsonPrimitive(false))
             }
+        }
+
+        private fun structuredResponseFormat(fields: List<FieldDefinition>): JsonObject {
+            val fieldObject = structuredFieldObject(fields)
             val rowObject = buildJsonObject {
                 put("type", JsonPrimitive("object"))
                 put("properties", buildJsonObject { put("fields", fieldObject) })
@@ -524,6 +643,27 @@ class OpenRouterAICardService(
                     "json_schema",
                     buildJsonObject {
                         put("name", JsonPrimitive("recall_flashcards"))
+                        put("strict", JsonPrimitive(true))
+                        put("schema", rootSchema)
+                    },
+                )
+            }
+        }
+
+        private fun structuredEditResponseFormat(fields: List<FieldDefinition>): JsonObject {
+            val fieldObject = structuredFieldObject(fields)
+            val rootSchema = buildJsonObject {
+                put("type", JsonPrimitive("object"))
+                put("properties", buildJsonObject { put("fields", fieldObject) })
+                put("required", JsonArray(listOf(JsonPrimitive("fields"))))
+                put("additionalProperties", JsonPrimitive(false))
+            }
+            return buildJsonObject {
+                put("type", JsonPrimitive("json_schema"))
+                put(
+                    "json_schema",
+                    buildJsonObject {
+                        put("name", JsonPrimitive("recall_flashcard_edit"))
                         put("strict", JsonPrimitive(true))
                         put("schema", rootSchema)
                     },

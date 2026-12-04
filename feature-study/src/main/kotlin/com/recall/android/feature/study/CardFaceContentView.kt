@@ -11,7 +11,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,14 +20,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Stop
@@ -40,6 +39,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -105,30 +108,19 @@ fun CardFaceContentView(
             revealed = isRevealed,
             palette = palette,
         )
-        Text(
-            text = styled,
-            style = if (isPrompt) {
-                RecallTypography.screenTitle.copy(
-                    fontSize = 27.sp,
-                    lineHeight = 35.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-            } else {
-                RecallTypography.sectionTitle.copy(
-                    fontSize = 23.sp,
-                    lineHeight = 31.sp,
-                    fontWeight = FontWeight.SemiBold,
-                )
-            },
-            color = palette.textPrimary,
-            textAlign = TextAlign.Center,
-            modifier = modifier.fillMaxWidth(),
+        HeroCardText(
+            content = styled,
+            isPrompt = isPrompt,
+            modifier = modifier,
         )
         return
     }
 
     val isSerbianTravel = blueprint.id == NoteTypeIdentifier.SERBIAN_TRAVEL
     val isLanguageTriple = blueprint.id == NoteTypeIdentifier.LANGUAGE_TRIPLE
+
+    // The first field that is neither an example nor a note is the face's headline.
+    val heroKey = nonEmptyKeys.firstOrNull { supportingRoleFor(it) == null }
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -158,14 +150,25 @@ fun CardFaceContentView(
                     )
                 }
 
-                // Supporting usage context or cloze back extra
-                key == "usage" || key == "extra" -> {
-                    SupportingHintCallout(
+                // Example sentence / translation: quoted reading block
+                supportingRoleFor(key) == SupportingRole.EXAMPLE -> {
+                    SupportingDetailBlock(
                         label = label,
                         content = annotated,
-                        icon = Icons.Rounded.Info,
+                        icon = Icons.Rounded.FormatQuote,
+                        tint = palette.accent,
+                        accented = true,
+                    )
+                }
+
+                // Explanation, usage context, notes, cloze back extra
+                supportingRoleFor(key) == SupportingRole.NOTE -> {
+                    SupportingDetailBlock(
+                        label = label,
+                        content = annotated,
+                        icon = Icons.Rounded.Lightbulb,
                         tint = palette.textSecondary,
-                        isItalic = false,
+                        accented = false,
                     )
                 }
 
@@ -179,7 +182,12 @@ fun CardFaceContentView(
                     )
                 }
 
-                // Generic multi-field template (1:1 iOS labeled lines)
+                // Headline field of a generic template: no label, just the word or phrase
+                key == heroKey -> {
+                    HeroCardText(content = annotated, isPrompt = isPrompt)
+                }
+
+                // Remaining generic fields: quiet caption label over the value
                 else -> {
                     GenericLabeledField(
                         label = label,
@@ -238,6 +246,61 @@ private fun LanguageFieldBlock(
     }
 }
 
+private enum class SupportingRole { EXAMPLE, NOTE }
+
+/** Classifies supporting fields by key so new note types pick up the right treatment. */
+private fun supportingRoleFor(key: String): SupportingRole? {
+    val k = key.lowercase(Locale.ROOT)
+    return when {
+        "example" in k -> SupportingRole.EXAMPLE
+        "explanation" in k || "note" in k || "usage" in k || "extra" in k || "hint" in k -> SupportingRole.NOTE
+        else -> null
+    }
+}
+
+/**
+ * Headline text of a card face. The size steps down as the text gets longer, so a single word
+ * feels like a title while a full sentence still fits comfortably without shrinking to body.
+ */
+@Composable
+private fun HeroCardText(
+    content: AnnotatedString,
+    isPrompt: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val palette = LocalRecallColors.current
+    val length = content.length
+    val style = when {
+        length <= 28 -> RecallTypography.screenTitle.copy(
+            fontSize = if (isPrompt) 30.sp else 28.sp,
+            lineHeight = if (isPrompt) 38.sp else 36.sp,
+            letterSpacing = (-0.5).sp,
+            fontWeight = FontWeight.Bold,
+        )
+        length <= 90 -> RecallTypography.sectionTitle.copy(
+            fontSize = 24.sp,
+            lineHeight = 32.sp,
+            letterSpacing = (-0.3).sp,
+            fontWeight = FontWeight.SemiBold,
+        )
+        length <= 220 -> RecallTypography.sectionTitle.copy(
+            fontSize = 20.sp,
+            lineHeight = 29.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        else -> RecallTypography.body.copy(fontSize = 17.sp, lineHeight = 26.sp)
+    }
+    Text(
+        text = content,
+        style = style,
+        color = palette.textPrimary,
+        // Long passages read better ranged left than centred
+        textAlign = if (length <= 220) TextAlign.Center else TextAlign.Start,
+        modifier = modifier.fillMaxWidth(),
+    )
+}
+
+/** Phonetic reading / pronunciation hint: a compact centred accent callout. */
 @Composable
 private fun SupportingHintCallout(
     label: String,
@@ -247,55 +310,108 @@ private fun SupportingHintCallout(
     isItalic: Boolean,
 ) {
     val palette = LocalRecallColors.current
-    val bgColor = if (tint == palette.accent) {
-        palette.accent.copy(alpha = if (palette.isDark) 0.13f else 0.08f)
-    } else {
-        palette.surfaceElevated.copy(alpha = if (palette.isDark) 0.65f else 0.78f)
-    }
-    val borderColor = if (tint == palette.accent) {
-        palette.accent.copy(alpha = if (palette.isDark) 0.28f else 0.18f)
-    } else {
-        palette.separator
-    }
+    val shape = RoundedCornerShape(RecallRadii.small + 2.dp)
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(RecallRadii.small))
-            .background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(RecallRadii.small))
+            .clip(shape)
+            .background(tint.copy(alpha = if (palette.isDark) 0.13f else 0.07f))
             .padding(horizontal = RecallSpacing.m, vertical = RecallSpacing.s),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.size(14.dp),
-            )
-            Text(
-                text = label,
-                style = RecallTypography.caption2.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.4.sp,
-                ),
-                color = tint,
-            )
-        }
+        SupportingLabel(label = label, icon = icon, tint = tint)
         Text(
             text = content,
             style = RecallTypography.callout.copy(
+                lineHeight = 24.sp,
                 fontStyle = if (isItalic) FontStyle.Italic else FontStyle.Normal,
-                fontWeight = if (isItalic) FontWeight.Medium else FontWeight.Normal,
             ),
-            color = palette.textPrimary.copy(alpha = 0.90f),
+            color = palette.textPrimary.copy(alpha = 0.92f),
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/**
+ * Example sentence or explanation: a ranged-left reading block with a small caps label.
+ * [accented] blocks (examples) get a leading accent bar, like a pull quote; notes stay neutral
+ * so a card with both reads as headline → example → footnote.
+ */
+@Composable
+private fun SupportingDetailBlock(
+    label: String,
+    content: AnnotatedString,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: Color,
+    accented: Boolean,
+) {
+    val palette = LocalRecallColors.current
+    val shape = RoundedCornerShape(RecallRadii.small + 2.dp)
+    val background = if (accented) {
+        tint.copy(alpha = if (palette.isDark) 0.12f else 0.065f)
+    } else {
+        palette.textTertiary.copy(alpha = if (palette.isDark) 0.13f else 0.10f)
+    }
+    val barColor = tint.copy(alpha = if (palette.isDark) 0.85f else 0.75f)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(background)
+            .drawBehind {
+                if (accented) {
+                    val barWidth = 3.dp.toPx()
+                    val inset = 10.dp.toPx()
+                    drawRoundRect(
+                        color = barColor,
+                        topLeft = Offset(0f, inset),
+                        size = Size(barWidth, (size.height - inset * 2).coerceAtLeast(0f)),
+                        cornerRadius = CornerRadius(barWidth, barWidth),
+                    )
+                }
+            }
+            .padding(horizontal = 14.dp, vertical = RecallSpacing.s),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        SupportingLabel(label = label, icon = icon, tint = tint)
+        Text(
+            text = content,
+            style = RecallTypography.body.copy(fontSize = 16.sp, lineHeight = 24.sp),
+            color = palette.textPrimary.copy(alpha = if (accented) 0.94f else 0.86f),
+            textAlign = TextAlign.Start,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun SupportingLabel(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    tint: Color,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = tint,
+            modifier = Modifier.size(14.dp),
+        )
+        Text(
+            text = label.uppercase(Locale.getDefault()),
+            style = RecallTypography.caption2.copy(
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.7.sp,
+            ),
+            color = tint,
+            maxLines = 1,
         )
     }
 }
@@ -306,19 +422,28 @@ private fun GenericLabeledField(
     content: AnnotatedString,
 ) {
     val palette = LocalRecallColors.current
-    val combined = buildAnnotatedString {
-        withStyle(SpanStyle(color = palette.textSecondary, fontWeight = FontWeight.Medium)) {
-            append("$label: ")
-        }
-        append(content)
-    }
-    Text(
-        text = combined,
-        style = RecallTypography.cardTitle.copy(fontSize = 19.sp, lineHeight = 26.sp),
-        color = palette.textPrimary,
-        textAlign = TextAlign.Center,
+    Column(
         modifier = Modifier.fillMaxWidth(),
-    )
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Text(
+            text = label.uppercase(Locale.getDefault()),
+            style = RecallTypography.caption2.copy(
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.8.sp,
+            ),
+            color = palette.textTertiary,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = content,
+            style = RecallTypography.cardTitle.copy(fontSize = 18.sp, lineHeight = 26.sp),
+            color = palette.textPrimary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
 }
 
 /**

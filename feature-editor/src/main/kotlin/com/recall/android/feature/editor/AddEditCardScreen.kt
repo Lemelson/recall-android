@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.DriveFileMove
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -36,11 +38,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.recall.android.designsystem.components.RecallGlassIconButton
 import com.recall.android.designsystem.components.RecallPrimaryButton
 import com.recall.android.designsystem.glass.LiquidGlassBackground
 import com.recall.android.designsystem.glass.LiquidGlassCard
+import com.recall.android.designsystem.glass.LiquidGlassPill
 import com.recall.android.designsystem.glass.LiquidGlassTopBar
 import com.recall.android.designsystem.tokens.LocalRecallColors
 import com.recall.android.designsystem.tokens.RecallSpacing
@@ -48,9 +53,11 @@ import com.recall.android.designsystem.tokens.RecallTypography
 import com.recall.android.domain.model.CardContent
 import com.recall.android.domain.model.CardFieldValues
 import com.recall.android.domain.model.NoteTypeIdentifier
+import com.recall.android.domain.repository.AICardService
 import com.recall.android.domain.repository.CardRepository
 import com.recall.android.domain.repository.DeckRepository
 import com.recall.android.domain.repository.HapticsService
+import com.recall.android.domain.repository.SettingsRepository
 import kotlinx.coroutines.launch
 
 /**
@@ -59,6 +66,8 @@ import kotlinx.coroutines.launch
  *   increments added badge, clears fields for next card).
  * - Edit mode (`cardId != null`): pre-populates card fields & tags, offers Move Card action,
  *   saves updates and navigates back on success.
+ * - Optional AI Card Editor (`aiCardService != null`): opens [AICardEditSheet] with Spokenly-style
+ *   Deepgram Nova-3 voice dictation & Claude Opus 5.5 editing for both new drafts and existing cards.
  */
 @Composable
 fun AddEditCardScreen(
@@ -70,6 +79,8 @@ fun AddEditCardScreen(
     onNavigateBack: () -> Unit,
     onCardSaved: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    aiCardService: AICardService? = null,
+    settingsRepository: SettingsRepository? = null,
 ) {
     val palette = LocalRecallColors.current
     val scope = rememberCoroutineScope()
@@ -88,6 +99,7 @@ fun AddEditCardScreen(
     var initializedEditCard by remember(cardId) { mutableStateOf(false) }
     var showPreview by remember { mutableStateOf(false) }
     var showMoveSheet by remember { mutableStateOf(false) }
+    var showAIEditSheet by remember { mutableStateOf(false) }
     var addedCount by remember(deckId) { mutableIntStateOf(0) }
     var saving by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -134,11 +146,15 @@ fun AddEditCardScreen(
     fun performSave() {
         val activeBlueprint = blueprint ?: return
         if (!canSave) return
+        val existingContents = existingCardWithStates?.card?.fieldValues.orEmpty()
         val fieldValues: CardFieldValues = buildMap {
             for (field in activeBlueprint.fields) {
                 val trimmed = values[field.key].orEmpty().trim()
+                val existingContent = existingContents[field.key]
                 if (trimmed.isNotEmpty()) {
-                    put(field.key, CardContent.text(trimmed))
+                    put(field.key, existingContent?.copy(text = trimmed) ?: CardContent.text(trimmed))
+                } else if (existingContent != null && !existingContent.copy(text = "").isEmpty) {
+                    put(field.key, existingContent.copy(text = ""))
                 }
             }
         }
@@ -203,6 +219,17 @@ fun AddEditCardScreen(
                     )
                 },
                 actions = {
+                    if (aiCardService != null && blueprint != null) {
+                        RecallGlassIconButton(
+                            icon = Icons.Rounded.AutoAwesome,
+                            contentDescription = "AI Edit card",
+                            tint = if (palette.isDark) Color(0xFFC4A0FF) else Color(0xFF8C4DF2),
+                            onClick = {
+                                showAIEditSheet = true
+                                hapticsService?.selection()
+                            },
+                        )
+                    }
                     if (isEditMode && existingCardWithStates != null) {
                         RecallGlassIconButton(
                             icon = Icons.AutoMirrored.Rounded.DriveFileMove,
@@ -255,6 +282,34 @@ fun AddEditCardScreen(
                         onTogglePreview = {
                             showPreview = !showPreview
                             hapticsService?.selection()
+                        },
+                        headerAction = if (aiCardService != null) {
+                            {
+                                val aiViolet = Color(0xFF8C4DF2)
+                                LiquidGlassPill(
+                                    tint = aiViolet.copy(alpha = if (palette.isDark) 0.28f else 0.14f),
+                                    contentPadding = PaddingValues(horizontal = RecallSpacing.s, vertical = 6.dp),
+                                    onClick = {
+                                        showAIEditSheet = true
+                                        hapticsService?.selection()
+                                    },
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.AutoAwesome,
+                                        contentDescription = null,
+                                        tint = if (palette.isDark) Color(0xFFC4A0FF) else aiViolet,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Spacer(modifier = Modifier.width(5.dp))
+                                    Text(
+                                        text = "AI Edit",
+                                        style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
+                                        color = if (palette.isDark) Color(0xFFD8C2FF) else aiViolet,
+                                    )
+                                }
+                            }
+                        } else {
+                            null
                         },
                     )
 
@@ -334,6 +389,23 @@ fun AddEditCardScreen(
                 }
             }
         }
+    }
+
+    if (showAIEditSheet && aiCardService != null && blueprint != null) {
+        AICardEditSheet(
+            blueprint = blueprint,
+            currentValues = values,
+            existingFieldContents = existingCardWithStates?.card?.fieldValues.orEmpty(),
+            aiCardService = aiCardService,
+            settingsRepository = settingsRepository,
+            hapticsService = hapticsService,
+            onDismiss = { showAIEditSheet = false },
+            onApply = { updatedValues ->
+                values = updatedValues
+                errorMessage = null
+                showAIEditSheet = false
+            },
+        )
     }
 
     if (showMoveSheet && cardId != null && existingCardWithStates != null) {

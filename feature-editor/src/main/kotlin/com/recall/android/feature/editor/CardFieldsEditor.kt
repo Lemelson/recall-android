@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.FormatBold
 import androidx.compose.material.icons.rounded.FormatItalic
 import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.HorizontalDivider
@@ -30,6 +31,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,14 +60,22 @@ import com.recall.android.domain.model.InlineMarkdown
 import com.recall.android.domain.model.NoteTypeBlueprint
 import com.recall.android.domain.model.NoteTypeIdentifier
 
+private val BILINGUAL_CONTEXT_FIELD_KEYS: Set<String> = setOf(
+    "exampleFront",
+    "exampleBack",
+    "explanation",
+    "exampleSR",
+    "exampleRU",
+)
+
 /**
  * Dynamic schema-driven card fields editor powered by [NoteTypeBlueprint].
  *
  * Works seamlessly across:
- * - Basic (Front / Back)
+ * - Basic (Front / Back + grouped optional bilingual Examples & Explanation)
  * - Cloze (with quick `{{c1::...}}` & `{{cN::answer::hint}}` insertion toolbar + blank count)
  * - Language Triple (4 fields)
- * - Serbian Travel (6 fields: По-русски, English, Сербская кириллица, Latinica, Подсказка чтения, Контекст)
+ * - Serbian Travel (6 core fields + grouped optional bilingual Пример SR / Перевод RU)
  *
  * Includes inline Markdown & Cloze live preview toggle plus [TagChipsEditor].
  */
@@ -81,17 +91,35 @@ fun CardFieldsEditor(
     tagSuggestions: List<String> = emptyList(),
     showPreview: Boolean = false,
     onTogglePreview: (() -> Unit)? = null,
+    headerAction: (@Composable () -> Unit)? = null,
 ) {
     val palette = LocalRecallColors.current
     var formattingHelpExpanded by remember { mutableStateOf(false) }
     val isClozeType = blueprint.id == NoteTypeIdentifier.CLOZE
 
+    val primaryFields = remember(blueprint) {
+        blueprint.fields.filterNot { it.key in BILINGUAL_CONTEXT_FIELD_KEYS }
+    }
+    val contextFields = remember(blueprint) {
+        blueprint.fields.filter { it.key in BILINGUAL_CONTEXT_FIELD_KEYS }
+    }
+    val filledContextCount = remember(contextFields, values) {
+        contextFields.count { field -> !values[field.key].orEmpty().trim().isEmpty() }
+    }
+    var contextGroupExpanded by remember(blueprint.id) { mutableStateOf(true) }
+
+    LaunchedEffect(filledContextCount) {
+        if (filledContextCount > 0) {
+            contextGroupExpanded = true
+        }
+    }
+
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(RecallSpacing.m),
     ) {
-        // Optional inline preview toggle strip
-        if (onTogglePreview != null) {
+        // Optional header strip (template name + AI Edit / Live preview pills)
+        if (onTogglePreview != null || headerAction != null) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -101,28 +129,39 @@ fun CardFieldsEditor(
                     text = blueprint.name,
                     style = RecallTypography.caption,
                     color = palette.textSecondary,
+                    modifier = Modifier.weight(1f),
                 )
-                LiquidGlassPill(
-                    tint = if (showPreview) {
-                        palette.accent.copy(alpha = if (palette.isDark) 0.26f else 0.14f)
-                    } else {
-                        palette.surfaceElevated.copy(alpha = 0.65f)
-                    },
-                    contentPadding = PaddingValues(horizontal = RecallSpacing.s, vertical = 6.dp),
-                    onClick = onTogglePreview,
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        imageVector = if (showPreview) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                        contentDescription = null,
-                        tint = if (showPreview) palette.accent else palette.textSecondary,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(
-                        text = if (showPreview) "Hide preview" else "Live preview",
-                        style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
-                        color = if (showPreview) palette.accent else palette.textPrimary,
-                    )
+                    if (headerAction != null) {
+                        headerAction()
+                    }
+                    if (onTogglePreview != null) {
+                        LiquidGlassPill(
+                            tint = if (showPreview) {
+                                palette.accent.copy(alpha = if (palette.isDark) 0.26f else 0.14f)
+                            } else {
+                                palette.surfaceElevated.copy(alpha = 0.65f)
+                            },
+                            contentPadding = PaddingValues(horizontal = RecallSpacing.s, vertical = 6.dp),
+                            onClick = onTogglePreview,
+                        ) {
+                            Icon(
+                                imageVector = if (showPreview) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                                contentDescription = null,
+                                tint = if (showPreview) palette.accent else palette.textSecondary,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = if (showPreview) "Hide preview" else "Live preview",
+                                style = RecallTypography.caption.copy(fontWeight = FontWeight.SemiBold),
+                                color = if (showPreview) palette.accent else palette.textPrimary,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -136,14 +175,95 @@ fun CardFieldsEditor(
             )
         }
 
-        // Dynamic field editors
-        blueprint.fields.forEach { field ->
+        // Core card fields
+        primaryFields.forEach { field ->
             FieldEditorItem(
                 field = field,
                 value = values[field.key].orEmpty(),
                 isClozeField = isClozeType && field.key == "text",
                 onValueChange = { onValueChange(field.key, it) },
             )
+        }
+
+        // Grouped optional bilingual example & explanation fields
+        if (contextFields.isNotEmpty()) {
+            LiquidGlassCard(
+                tint = palette.surfaceElevated.copy(alpha = if (palette.isDark) 0.52f else 0.62f),
+                cornerRadius = RecallRadii.card,
+                contentPadding = PaddingValues(RecallSpacing.m),
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(RecallSpacing.s)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(RecallRadii.small))
+                            .clickable { contextGroupExpanded = !contextGroupExpanded }
+                            .padding(vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xs),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Translate,
+                            contentDescription = null,
+                            tint = palette.accent,
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Examples & Context",
+                                style = RecallTypography.body.copy(fontWeight = FontWeight.SemiBold),
+                                color = palette.textPrimary,
+                            )
+                            if (!contextGroupExpanded) {
+                                Text(
+                                    text = contextFields.joinToString(" · ") { it.displayName },
+                                    style = RecallTypography.caption2,
+                                    color = palette.textTertiary,
+                                )
+                            }
+                        }
+                        LiquidGlassPill(
+                            tint = if (filledContextCount > 0) {
+                                palette.accent.copy(alpha = if (palette.isDark) 0.24f else 0.14f)
+                            } else {
+                                palette.surfaceElevated.copy(alpha = 0.7f)
+                            },
+                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 3.dp),
+                        ) {
+                            Text(
+                                text = if (filledContextCount > 0) {
+                                    "$filledContextCount / ${contextFields.size}"
+                                } else {
+                                    "Optional"
+                                },
+                                style = RecallTypography.caption2.copy(fontWeight = FontWeight.SemiBold),
+                                color = if (filledContextCount > 0) palette.accent else palette.textSecondary,
+                            )
+                        }
+                        Icon(
+                            imageVector = if (contextGroupExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                            contentDescription = null,
+                            tint = palette.textSecondary,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+
+                    AnimatedVisibility(visible = contextGroupExpanded) {
+                        Column(verticalArrangement = Arrangement.spacedBy(RecallSpacing.m)) {
+                            HorizontalDivider(color = palette.separator)
+                            contextFields.forEach { field ->
+                                FieldEditorItem(
+                                    field = field,
+                                    value = values[field.key].orEmpty(),
+                                    isClozeField = false,
+                                    showMarkdownHelpers = false,
+                                    onValueChange = { onValueChange(field.key, it) },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         // Collapsible inline Markdown formatting guide (1:1 iOS `formattingHelp`)
@@ -221,6 +341,7 @@ private fun FieldEditorItem(
     field: FieldDefinition,
     value: String,
     isClozeField: Boolean,
+    showMarkdownHelpers: Boolean = true,
     onValueChange: (String) -> Unit,
 ) {
     val palette = LocalRecallColors.current
@@ -286,97 +407,101 @@ private fun FieldEditorItem(
         )
 
         // Quick helper bar for Cloze deletions + inline markdown formatting
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xxs),
-            verticalArrangement = Arrangement.spacedBy(RecallSpacing.xxs),
-        ) {
-            if (isClozeField) {
-                val sameGroup = (nextClozeGroup - 1).coerceAtLeast(1)
-                LiquidGlassPill(
-                    tint = palette.accent.copy(alpha = if (palette.isDark) 0.24f else 0.14f),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
-                    onClick = {
-                        val snippet = "{{c$nextClozeGroup::answer}}"
-                        onValueChange(appendToken(value, snippet))
-                    },
-                ) {
-                    Text(
-                        text = "+ {{c$nextClozeGroup::…}}",
-                        style = RecallTypography.caption2.copy(
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.Bold,
-                        ),
-                        color = palette.accent,
-                    )
-                }
-                if (clozeCount > 0) {
+        if (showMarkdownHelpers || isClozeField) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(RecallSpacing.xxs),
+                verticalArrangement = Arrangement.spacedBy(RecallSpacing.xxs),
+            ) {
+                if (isClozeField) {
+                    val sameGroup = (nextClozeGroup - 1).coerceAtLeast(1)
                     LiquidGlassPill(
-                        tint = palette.surfaceElevated.copy(alpha = 0.7f),
+                        tint = palette.accent.copy(alpha = if (palette.isDark) 0.24f else 0.14f),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
                         onClick = {
-                            val snippet = "{{c$sameGroup::answer}}"
+                            val snippet = "{{c$nextClozeGroup::answer}}"
                             onValueChange(appendToken(value, snippet))
                         },
                     ) {
                         Text(
-                            text = "+ Same c$sameGroup",
-                            style = RecallTypography.caption2.copy(fontFamily = FontFamily.Monospace),
-                            color = palette.textPrimary,
+                            text = "+ {{c$nextClozeGroup::…}}",
+                            style = RecallTypography.caption2.copy(
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                            color = palette.accent,
+                        )
+                    }
+                    if (clozeCount > 0) {
+                        LiquidGlassPill(
+                            tint = palette.surfaceElevated.copy(alpha = 0.7f),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
+                            onClick = {
+                                val snippet = "{{c$sameGroup::answer}}"
+                                onValueChange(appendToken(value, snippet))
+                            },
+                        ) {
+                            Text(
+                                text = "+ Same c$sameGroup",
+                                style = RecallTypography.caption2.copy(fontFamily = FontFamily.Monospace),
+                                color = palette.textPrimary,
+                            )
+                        }
+                    }
+                    LiquidGlassPill(
+                        tint = palette.surfaceElevated.copy(alpha = 0.7f),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
+                        onClick = {
+                            val snippet = "{{c$nextClozeGroup::answer::hint}}"
+                            onValueChange(appendToken(value, snippet))
+                        },
+                    ) {
+                        Text(
+                            text = "+ With hint",
+                            style = RecallTypography.caption2,
+                            color = palette.textSecondary,
                         )
                     }
                 }
-                LiquidGlassPill(
-                    tint = palette.surfaceElevated.copy(alpha = 0.7f),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp),
-                    onClick = {
-                        val snippet = "{{c$nextClozeGroup::answer::hint}}"
-                        onValueChange(appendToken(value, snippet))
-                    },
-                ) {
-                    Text(
-                        text = "+ With hint",
-                        style = RecallTypography.caption2,
-                        color = palette.textSecondary,
-                    )
-                }
-            }
 
-            // Inline markdown quick helpers
-            LiquidGlassPill(
-                tint = palette.surfaceElevated.copy(alpha = 0.55f),
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                onClick = { onValueChange(appendToken(value, "**bold**")) },
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.FormatBold,
-                    contentDescription = "Insert bold",
-                    tint = palette.textSecondary,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-            LiquidGlassPill(
-                tint = palette.surfaceElevated.copy(alpha = 0.55f),
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                onClick = { onValueChange(appendToken(value, "_italic_")) },
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.FormatItalic,
-                    contentDescription = "Insert italic",
-                    tint = palette.textSecondary,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-            LiquidGlassPill(
-                tint = palette.surfaceElevated.copy(alpha = 0.55f),
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                onClick = { onValueChange(appendToken(value, "`code`")) },
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Code,
-                    contentDescription = "Insert inline code",
-                    tint = palette.textSecondary,
-                    modifier = Modifier.size(14.dp),
-                )
+                if (showMarkdownHelpers) {
+                    // Inline markdown quick helpers
+                    LiquidGlassPill(
+                        tint = palette.surfaceElevated.copy(alpha = 0.55f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        onClick = { onValueChange(appendToken(value, "**bold**")) },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.FormatBold,
+                            contentDescription = "Insert bold",
+                            tint = palette.textSecondary,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    }
+                    LiquidGlassPill(
+                        tint = palette.surfaceElevated.copy(alpha = 0.55f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        onClick = { onValueChange(appendToken(value, "_italic_")) },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.FormatItalic,
+                            contentDescription = "Insert italic",
+                            tint = palette.textSecondary,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    }
+                    LiquidGlassPill(
+                        tint = palette.surfaceElevated.copy(alpha = 0.55f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                        onClick = { onValueChange(appendToken(value, "`code`")) },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Code,
+                            contentDescription = "Insert inline code",
+                            tint = palette.textSecondary,
+                            modifier = Modifier.size(14.dp),
+                        )
+                    }
+                }
             }
         }
     }
@@ -389,10 +514,24 @@ private fun CardLivePreviewCard(
     isClozeType: Boolean,
 ) {
     val palette = LocalRecallColors.current
-    val frontText = blueprint.front.fieldKeys
+    val frontPrimary = blueprint.front.fieldKeys
+        .filterNot { it in BILINGUAL_CONTEXT_FIELD_KEYS }
         .mapNotNull { values[it]?.trim()?.takeIf(String::isNotEmpty) }
         .joinToString("\n")
-    val backText = blueprint.back.fieldKeys
+    val frontContext = blueprint.front.fieldKeys
+        .filter { it in BILINGUAL_CONTEXT_FIELD_KEYS }
+        .mapNotNull { values[it]?.trim()?.takeIf(String::isNotEmpty) }
+        .joinToString("\n")
+    val backPrimary = blueprint.back.fieldKeys
+        .filterNot { it in BILINGUAL_CONTEXT_FIELD_KEYS }
+        .mapNotNull { values[it]?.trim()?.takeIf(String::isNotEmpty) }
+        .joinToString("\n")
+    val backExamples = blueprint.back.fieldKeys
+        .filter { it in BILINGUAL_CONTEXT_FIELD_KEYS && it != "explanation" }
+        .mapNotNull { values[it]?.trim()?.takeIf(String::isNotEmpty) }
+        .joinToString("\n")
+    val backExplanation = blueprint.back.fieldKeys
+        .filter { it == "explanation" }
         .mapNotNull { values[it]?.trim()?.takeIf(String::isNotEmpty) }
         .joinToString("\n")
 
@@ -408,19 +547,31 @@ private fun CardLivePreviewCard(
                 color = palette.accent,
             )
             Text(
-                text = if (frontText.isEmpty()) {
+                text = if (frontPrimary.isEmpty() && frontContext.isEmpty()) {
                     AnnotatedString("Enter text to preview front side")
                 } else {
                     renderEditorStyledText(
-                        source = frontText,
+                        source = frontPrimary.ifEmpty { frontContext },
                         palette = palette,
                         isCloze = isClozeType,
                         revealed = false,
                     )
                 },
                 style = RecallTypography.cardTitle,
-                color = if (frontText.isEmpty()) palette.textTertiary else palette.textPrimary,
+                color = if (frontPrimary.isEmpty() && frontContext.isEmpty()) palette.textTertiary else palette.textPrimary,
             )
+            if (frontPrimary.isNotEmpty() && frontContext.isNotEmpty()) {
+                Text(
+                    text = renderEditorStyledText(
+                        source = frontContext,
+                        palette = palette,
+                        isCloze = false,
+                        revealed = true,
+                    ),
+                    style = RecallTypography.body.copy(fontStyle = FontStyle.Italic),
+                    color = palette.textSecondary,
+                )
+            }
 
             HorizontalDivider(color = palette.separator)
 
@@ -430,19 +581,47 @@ private fun CardLivePreviewCard(
                 color = palette.mastered,
             )
             Text(
-                text = if (backText.isEmpty()) {
+                text = if (backPrimary.isEmpty() && backExamples.isEmpty() && backExplanation.isEmpty()) {
                     AnnotatedString("Enter text to preview back side")
                 } else {
                     renderEditorStyledText(
-                        source = backText,
+                        source = backPrimary.ifEmpty { backExamples.ifEmpty { backExplanation } },
                         palette = palette,
                         isCloze = isClozeType,
                         revealed = true,
                     )
                 },
                 style = RecallTypography.body,
-                color = if (backText.isEmpty()) palette.textTertiary else palette.textPrimary,
+                color = if (backPrimary.isEmpty() && backExamples.isEmpty() && backExplanation.isEmpty()) {
+                    palette.textTertiary
+                } else {
+                    palette.textPrimary
+                },
             )
+            if (backPrimary.isNotEmpty() && backExamples.isNotEmpty()) {
+                Text(
+                    text = renderEditorStyledText(
+                        source = backExamples,
+                        palette = palette,
+                        isCloze = false,
+                        revealed = true,
+                    ),
+                    style = RecallTypography.body.copy(fontStyle = FontStyle.Italic),
+                    color = palette.textSecondary,
+                )
+            }
+            if ((backPrimary.isNotEmpty() || backExamples.isNotEmpty()) && backExplanation.isNotEmpty()) {
+                Text(
+                    text = renderEditorStyledText(
+                        source = backExplanation,
+                        palette = palette,
+                        isCloze = false,
+                        revealed = true,
+                    ),
+                    style = RecallTypography.caption,
+                    color = palette.textSecondary,
+                )
+            }
         }
     }
 }

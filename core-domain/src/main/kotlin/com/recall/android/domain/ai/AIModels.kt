@@ -1,10 +1,124 @@
 package com.recall.android.domain.ai
 
+import com.recall.android.domain.model.AIProvider
 import com.recall.android.domain.model.FieldDefinition
+import com.recall.android.domain.model.NoteTypeBlueprint
+import com.recall.android.domain.model.UserSettings
+import com.recall.android.domain.repository.SecureKeyStore
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import java.text.Normalizer
 import java.util.UUID
+
+/**
+ * Shared AI key identifiers and default model constants accessible across domain, data, and UI modules.
+ */
+object AIConstants {
+    const val KEY_OPENROUTER_API_KEY: String = SecureKeyStore.KEY_OPENROUTER_API_KEY
+    const val KEY_ANTHROPIC_API_KEY: String = SecureKeyStore.KEY_ANTHROPIC_API_KEY
+    const val KEY_DEEPGRAM_API_KEY: String = SecureKeyStore.KEY_DEEPGRAM_API_KEY
+
+    const val DEFAULT_ANTHROPIC_MODEL: String = UserSettings.DEFAULT_ANTHROPIC_MODEL
+    const val DEFAULT_OPENROUTER_MODEL: String = UserSettings.DEFAULT_OPENROUTER_MODEL
+    const val DEFAULT_DEEPGRAM_MODEL: String = UserSettings.DEFAULT_DEEPGRAM_MODEL
+    const val DEFAULT_DEEPGRAM_LANGUAGE_HINTS: String = UserSettings.DEFAULT_DEEPGRAM_LANGUAGE_HINTS
+    const val DEFAULT_TRANSCRIPTION_MODEL: String = UserSettings.DEFAULT_TRANSCRIPTION_MODEL
+}
+
+/**
+ * Selectable LLM model metadata for Settings / model picker UI.
+ */
+@Serializable
+data class AIModelOption(
+    val id: String,
+    val displayName: String,
+    val provider: AIProvider,
+    val description: String = "",
+    val isDefault: Boolean = false,
+)
+
+/**
+ * Verified catalog of Anthropic Claude and OpenRouter models supported by Recall.
+ */
+object AIModelCatalog {
+    const val DEFAULT_ANTHROPIC_MODEL_ID: String = UserSettings.DEFAULT_ANTHROPIC_MODEL
+    const val DEFAULT_OPENROUTER_MODEL_ID: String = UserSettings.DEFAULT_OPENROUTER_MODEL
+    const val DEFAULT_DEEPGRAM_MODEL_ID: String = UserSettings.DEFAULT_DEEPGRAM_MODEL
+
+    val anthropicModels: List<AIModelOption> = listOf(
+        AIModelOption(
+            id = "claude-opus-5-5",
+            displayName = "Claude Opus 5.5",
+            provider = AIProvider.ANTHROPIC,
+            description = "Highest quality bilingual cards, natural examples & nuance (Default)",
+            isDefault = true,
+        ),
+        AIModelOption(
+            id = "claude-sonnet-5-5",
+            displayName = "Claude Sonnet 5.5",
+            provider = AIProvider.ANTHROPIC,
+            description = "Fast, balanced quality for everyday card generation & editing",
+        ),
+        AIModelOption(
+            id = "claude-haiku-5-5",
+            displayName = "Claude Haiku 5.5",
+            provider = AIProvider.ANTHROPIC,
+            description = "Ultra-fast, lightweight card drafts and quick edits",
+        ),
+        AIModelOption(
+            id = "claude-fable-5-2",
+            displayName = "Claude Fable 5.2",
+            provider = AIProvider.ANTHROPIC,
+            description = "Expressive example sentences, storytelling & cultural context",
+        ),
+        AIModelOption(
+            id = "claude-opus-4-6",
+            displayName = "Claude Opus 4.6",
+            provider = AIProvider.ANTHROPIC,
+            description = "Previous-generation flagship reasoning model",
+        ),
+        AIModelOption(
+            id = "claude-sonnet-4-6",
+            displayName = "Claude Sonnet 4.6",
+            provider = AIProvider.ANTHROPIC,
+            description = "Previous-generation balanced model",
+        ),
+    )
+
+    val openRouterModels: List<AIModelOption> = listOf(
+        AIModelOption(
+            id = "deepseek/deepseek-v4-flash-0731",
+            displayName = "DeepSeek V4 Flash",
+            provider = AIProvider.OPENROUTER,
+            description = "Fast reasoning model via OpenRouter (Default)",
+            isDefault = true,
+        ),
+        AIModelOption(
+            id = "anthropic/claude-opus-5-5",
+            displayName = "Claude Opus 5.5 (OpenRouter)",
+            provider = AIProvider.OPENROUTER,
+            description = "Anthropic Claude Opus 5.5 routed via OpenRouter",
+        ),
+        AIModelOption(
+            id = "openai/gpt-4.1-mini",
+            displayName = "GPT-4.1 Mini",
+            provider = AIProvider.OPENROUTER,
+            description = "Compact OpenAI model via OpenRouter",
+        ),
+    )
+
+    val allModels: List<AIModelOption> = anthropicModels + openRouterModels
+
+    fun modelsFor(provider: AIProvider): List<AIModelOption> = when (provider) {
+        AIProvider.ANTHROPIC -> anthropicModels
+        AIProvider.OPENROUTER -> openRouterModels
+    }
+
+    fun defaultModelId(provider: AIProvider): String = when (provider) {
+        AIProvider.ANTHROPIC -> DEFAULT_ANTHROPIC_MODEL_ID
+        AIProvider.OPENROUTER -> DEFAULT_OPENROUTER_MODEL_ID
+    }
+
+    fun findById(id: String): AIModelOption? = allModels.firstOrNull { it.id == id }
+}
 
 @Serializable
 sealed interface AICardGenerationMode {
@@ -26,10 +140,7 @@ data class AICardGenerationRequest(
         get() = desiredCount.coerceIn(1, 100)
 
     companion object {
-        val DEFAULT_BASIC_FIELDS = listOf(
-            FieldDefinition(key = "front", displayName = "Front", isRequired = true),
-            FieldDefinition(key = "back", displayName = "Back", isRequired = true),
-        )
+        val DEFAULT_BASIC_FIELDS: List<FieldDefinition> = NoteTypeBlueprint.BASIC.fields
     }
 }
 
@@ -44,9 +155,32 @@ data class AIGeneratedCard(
     val back: String
         get() = fields["back"].orEmpty()
 
+    val exampleFront: String
+        get() = fields["exampleFront"].orEmpty()
+
+    val exampleBack: String
+        get() = fields["exampleBack"].orEmpty()
+
+    val explanation: String
+        get() = fields["explanation"].orEmpty()
+
     companion object {
-        fun basic(front: String, back: String, id: String = UUID.randomUUID().toString()) =
-            AIGeneratedCard(id = id, fields = mapOf("front" to front, "back" to back))
+        fun basic(
+            front: String,
+            back: String,
+            id: String = UUID.randomUUID().toString(),
+            exampleFront: String? = null,
+            exampleBack: String? = null,
+            explanation: String? = null,
+        ): AIGeneratedCard {
+            val map = LinkedHashMap<String, String>()
+            map["front"] = front
+            map["back"] = back
+            if (!exampleFront.isNullOrBlank()) map["exampleFront"] = exampleFront.trim()
+            if (!exampleBack.isNullOrBlank()) map["exampleBack"] = exampleBack.trim()
+            if (!explanation.isNullOrBlank()) map["explanation"] = explanation.trim()
+            return AIGeneratedCard(id = id, fields = map)
+        }
     }
 }
 
@@ -96,202 +230,4 @@ sealed class AIException(message: String) : Exception(message) {
     class Network(detail: String) : AIException("Network error: $detail")
     class Http(val statusCode: Int, detail: String?) :
         AIException("AI server error ($statusCode)${detail?.let { ": $it" }.orEmpty()}")
-}
-
-/**
- * Prompt construction and strict JSON response validation matching iOS `AIPrompts`.
- */
-object AIPrompts {
-    private val json = Json { ignoreUnknownKeys = true }
-    private val htmlTagRegex = Regex("""</?[A-Za-z][^>]*>""")
-    private val serbianTravelFieldKeys = setOf(
-        "cueRU", "cueEN", "serbianCyrillic", "serbianLatin", "pronunciation", "usage",
-    )
-
-    @Serializable
-    private data class CardsPayload(val cards: List<Row>) {
-        @Serializable
-        data class Row(
-            val fields: Map<String, String>? = null,
-            val front: String? = null,
-            val back: String? = null,
-        )
-    }
-
-    fun systemPrompt(fields: List<FieldDefinition>): String {
-        val fieldLines = fields.joinToString("\n") { field ->
-            val required = if (field.isRequired) "required" else "optional"
-            val hint = field.placeholder?.let { "; expected content: $it" }.orEmpty()
-            "- ${field.key}: ${field.displayName} ($required$hint)"
-        }
-        val shape = fields.joinToString(",") { "\"${it.key}\":\"...\"" }
-        val serbianRules = if (isSerbianTravel(fields)) {
-            """
-
-            Serbian travel-card requirements:
-            - Fill all six fields: Russian meaning, English meaning, accurate Serbian Cyrillic, matching Serbian Latinica, pronunciation, and practical usage/context.
-            - Write usage/context in Russian, the primary learner language; use English only in cueEN.
-            - Pronunciation is a phonetic reading of the Serbian sounds in Russian Cyrillic. Never translate the meaning into Russian. Mark every stressed word with the Unicode combining acute accent U+0301. Do not merely copy the unmarked Serbian Cyrillic field.
-            - Cyrillic and Latinica must express exactly the same Serbian phrase.
-            """.trimIndent()
-        } else {
-            ""
-        }
-
-        return buildString {
-            appendLine("You are an expert flashcard author for a spaced-repetition app. Write atomic, unambiguous cards.")
-            appendLine()
-            appendLine("Destination fields:")
-            appendLine(fieldLines)
-            appendLine()
-            appendLine("Rules:")
-            appendLine("- Fill every required field. Fill optional fields whenever the requested information exists.")
-            appendLine("- Never produce two cards that test the same thing.")
-            appendLine("- For language learning, preserve correct native spelling and diacritics. If separate Cyrillic and Latin fields exist, write the same Serbian phrase accurately in both scripts. A pronunciation field is a short learner-friendly reading hint, not a translation.")
-            appendLine("- Keep usage notes short and practical.")
-            appendLine("- Safe inline Markdown is allowed inside string values only: **bold**, _italic_, and ***bold italic***. Use it sparingly to emphasize the most useful fragments.")
-            appendLine("- No outer Markdown fences and no HTML.")
-            if (serbianRules.isNotEmpty()) {
-                appendLine(serbianRules)
-            }
-            append("- Respond with ONLY valid minified JSON, no surrounding prose, exactly in this shape:\n  {\"cards\":[{\"fields\":{$shape}}]}")
-        }
-    }
-
-    fun userPrompt(request: AICardGenerationRequest): String {
-        val lines = mutableListOf<String>()
-        when (val mode = request.mode) {
-            is AICardGenerationMode.Prompt -> {
-                lines += "Create up to ${request.clampedDesiredCount} flashcards."
-                lines += "Request: ${mode.instruction}"
-            }
-            is AICardGenerationMode.SourceText -> {
-                lines += "Convert the following notes/text into up to ${request.clampedDesiredCount} flashcards."
-                lines += "Extract the key facts; do not copy the text verbatim."
-                lines += "---\n${mode.text}\n---"
-            }
-        }
-        if (request.existingPrompts.isNotEmpty()) {
-            lines += "Avoid duplicating these existing prompts: ${request.existingPrompts.take(40).joinToString(" | ")}"
-        }
-        return lines.joinToString("\n")
-    }
-
-    @Throws(AIException::class)
-    fun parseCards(
-        content: String,
-        fields: List<FieldDefinition> = AICardGenerationRequest.DEFAULT_BASIC_FIELDS,
-        allowsOuterFences: Boolean = false,
-    ): List<AIGeneratedCard> {
-        val trimmed = content.trim()
-        if (!allowsOuterFences && trimmed.startsWith("```")) {
-            throw AIException.Decoding("Outer Markdown fences are not allowed.")
-        }
-        val rawJson = if (allowsOuterFences) stripFences(trimmed) else trimmed
-        val payload = try {
-            json.decodeFromString(CardsPayload.serializer(), rawJson)
-        } catch (e: Exception) {
-            throw AIException.Decoding(e.message ?: e::class.simpleName.orEmpty())
-        }
-
-        if (payload.cards.isEmpty()) throw AIException.Empty()
-
-        val knownKeys = fields.map { it.key }.toSet()
-        val requiredKeys = fields.filter { it.isRequired }.map { it.key }
-        val result = ArrayList<AIGeneratedCard>(payload.cards.size)
-
-        payload.cards.forEachIndexed { offset, row ->
-            val cardNumber = offset + 1
-            val source = LinkedHashMap<String, String>()
-            row.fields?.let { source.putAll(it) }
-            if (source.isEmpty() && fields.size >= 2 && row.front != null && row.back != null) {
-                source[fields[0].key] = row.front
-                source[fields[1].key] = row.back
-            }
-
-            val cleaned = LinkedHashMap<String, String>()
-            for ((k, v) in source) {
-                if (k !in knownKeys) continue
-                val trimmedVal = v.trim()
-                if (trimmedVal.isNotEmpty()) cleaned[k] = trimmedVal
-            }
-
-            val missing = requiredKeys.firstOrNull { cleaned[it].isNullOrEmpty() }
-            if (missing != null) {
-                throw AIException.InvalidCard(cardNumber, "missing required field \"$missing\"")
-            }
-
-            val htmlField = cleaned.entries.firstOrNull { htmlTagRegex.containsMatchIn(it.value) }?.key
-            if (htmlField != null) {
-                throw AIException.InvalidCard(cardNumber, "HTML is not allowed in field \"$htmlField\"")
-            }
-
-            if (isSerbianTravel(fields)) {
-                validateSerbianTravel(cleaned, cardNumber)
-            }
-
-            result += AIGeneratedCard(fields = cleaned)
-        }
-        return result
-    }
-
-    fun stripFences(text: String): String {
-        var result = text.trim()
-        if (result.startsWith("```")) {
-            val firstNewline = result.indexOf('\n')
-            if (firstNewline >= 0) {
-                result = result.substring(firstNewline + 1)
-            }
-            val closingFence = result.lastIndexOf("```")
-            if (closingFence >= 0) {
-                result = result.substring(0, closingFence)
-            }
-        }
-        return result.trim()
-    }
-
-    private fun isSerbianTravel(fields: List<FieldDefinition>): Boolean =
-        fields.map { it.key }.toSet() == serbianTravelFieldKeys
-
-    private fun validateSerbianTravel(values: Map<String, String>, cardNumber: Int) {
-        val pronunciation = values["pronunciation"].orEmpty()
-        val hasCyrillic = pronunciation.codePoints().anyMatch { it in 0x0400..0x052F }
-        if (!hasCyrillic) {
-            throw AIException.InvalidCard(
-                cardNumber,
-                "pronunciation must be a learner-friendly Russian Cyrillic reading hint",
-            )
-        }
-        val hasCombiningAcute = pronunciation.codePoints().anyMatch { it == 0x0301 }
-        if (!hasCombiningAcute) {
-            throw AIException.InvalidCard(
-                cardNumber,
-                "pronunciation must include a marked stress using the combining acute accent",
-            )
-        }
-        val russianCue = values["cueRU"].orEmpty()
-        val serbianCyrillic = values["serbianCyrillic"].orEmpty()
-        if (comparableText(pronunciation) == comparableText(russianCue) &&
-            comparableText(serbianCyrillic) != comparableText(russianCue)
-        ) {
-            throw AIException.InvalidCard(
-                cardNumber,
-                "pronunciation must represent Serbian sounds, not repeat the Russian translation",
-            )
-        }
-    }
-
-    private fun comparableText(value: String): String {
-        val nfd = Normalizer.normalize(value, Normalizer.Form.NFD)
-        val sb = StringBuilder(nfd.length)
-        var i = 0
-        while (i < nfd.length) {
-            val cp = nfd.codePointAt(i)
-            if (cp != 0x0301 && Character.isLetterOrDigit(cp)) {
-                sb.appendCodePoint(cp)
-            }
-            i += Character.charCount(cp)
-        }
-        return sb.toString().lowercase()
-    }
 }
